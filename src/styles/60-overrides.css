@@ -1,0 +1,176 @@
+/* ============================================================================
+   60 · OVERRIDES (late global)
+   Поздние глобальные/кросс-ширинные доводки, которые в исходном каскаде шли ПОСЛЕ мобильного слоя:
+   футер и копирайт, морф аватар-оверлея, переходы барабана, «Время ответа» в контактах,
+   антибандинг зерна, overflow-x: clip. Сохранены здесь, чтобы не менять порядок каскада.
+   ============================================================================ */
+
+/* ============ ПК: футер — прозрачная подпись внизу ============ */
+@media screen and (min-width:1081px){
+  .main-footer{
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    width:100%; max-width:1160px; margin:0 auto;
+    padding:44px 24px 30px;
+    border-top:1px solid rgba(255,255,255,.06);
+    background:none;
+  }
+  .main-footer p{
+    margin:0; text-align:center;
+    font-family:ui-monospace, "SF Mono", Menlo, monospace;
+    font-size:10px; font-weight:400; line-height:1.7;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:rgba(232,240,248,.26);
+  }
+  .main-footer p + p{ color:rgba(232,240,248,.16); }
+}
+
+/* ============ ПК: футер как точка снапа, чтобы до него доходил скролл ============ */
+@media screen and (min-width:1081px){
+  .main-footer{ scroll-snap-align:end; scroll-snap-stop:normal; }
+}
+
+/* ============ Копирайт: в контактах на всех ширинах, без линии ============ */
+.main-footer{ display:none; }
+
+#contact .m-copyright{
+  display:block; margin:32px 0 0; padding:0;
+  border:0; background:none; box-shadow:none;
+  font-family:ui-monospace, "SF Mono", Menlo, monospace;
+  font-size:10px; line-height:1.7; letter-spacing:.12em;
+  text-transform:uppercase; text-align:center;
+  color:rgba(232,240,248,.26) !important;
+}
+
+/* ============ Мобильная фиксация копирайта (после глобальных правил) ============ */
+@media screen and (max-width:1080px){
+  #contact{ display:flex; flex-direction:column; padding-bottom:0; }
+  #contact .m-copyright{
+    position:sticky; bottom:0; margin-top:auto;
+    margin-bottom:0; padding:10px 0 12px; background:none;
+  }
+}
+
+/* ============ ПК: копирайт прибит к низу контактов ============ */
+@media screen and (min-width:1081px){
+  #contact{ display:flex; flex-direction:column; }
+  #contact .m-copyright{
+     margin-bottom:0;
+     align-self:stretch;
+  }
+}
+
+/* ============ ПК: копирайт ближе к нижней кромке контактов ============ */
+@media screen and (min-width:1081px){
+  #contact{ padding-bottom:22px; }
+  #contact .m-copyright{ padding-bottom:0; }
+}
+
+/* ============ ПК: копирайт у нижней кромки окна ============ */
+@media screen and (min-width:1081px){
+  #contact .m-copyright{
+    position:sticky; bottom:18px;
+    margin-top:auto; padding:0;
+  }
+}
+
+/* ============ Просмотр аватара: доводка ============ */
+.avatar-overlay .overlay-backdrop::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 30%, rgba(6,10,16,0), rgba(3,5,9,.55) 70%, rgba(2,4,7,.82));
+}
+.avatar-overlay .overlay-image{
+  cursor:grab; touch-action:none;
+  transition:transform .34s cubic-bezier(.22,1,.36,1);
+}
+.avatar-overlay .overlay-image.is-dragging{ cursor:grabbing; transition:none; }
+
+.avatar-overlay.active .overlay-close{ letter-spacing:.2em; }
+
+/* ============ Просмотр аватара: скрыть мобильную панель ============ */
+html.avatar-open .m-slit{
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease;
+}
+.m-slit{ transition:opacity .25s ease; }
+
+/* ============ Просмотр аватара: крестик без рамки ============ */
+.avatar-overlay .overlay-close{
+  width:32px; height:32px;
+  border:0; background:none; border-radius:0;
+  box-shadow:none; padding:0;
+  display:grid; place-items:center;
+  top:22px; right:22px;
+  color:rgba(236,243,250,.62) !important;
+  transition:color .2s ease, opacity .3s ease !important;
+}
+.avatar-overlay .overlay-close i{ display:inline-block; font-size:17px; }
+.avatar-overlay .overlay-close::after{ content:none; }
+.avatar-overlay .overlay-close:hover{ color:#fff; background:none; }
+
+/* ============ Просмотр аватара: снять ограничение 82vw/82vh ============ */
+html body .avatar-overlay .overlay-image{
+  max-width:none;
+  max-height:none;
+  width:auto;
+}
+
+/* ============ Просмотр аватара: композитный морф ============ */
+.overlay-frame{
+  position:fixed; z-index:2; overflow:hidden; background:#08090d;
+  border-radius:18px; transform-origin:center center;
+  will-change:transform, clip-path; pointer-events:none;
+  backface-visibility:hidden;
+}
+.overlay-frame .overlay-image{
+  position:static; width:100% !important; height:100%;
+  object-fit:cover; object-position:center center;
+  margin:0; border:0; border-radius:0;
+  box-shadow:none; max-width:none; max-height:none;
+  transform:none !important; filter:none;
+}
+.avatar-overlay:not(.active) .overlay-frame{ opacity:0; }
+
+/* ============ Десктопный барабан: мягкая смена активного пункта ============ */
+.nav-menu .nav-link,
+.nav-menu .nav-link i,
+.nav-menu .nav-link .nav-label{
+  transition: color .30s cubic-bezier(.4,0,.2,1), opacity .30s cubic-bezier(.4,0,.2,1),
+              scale .30s cubic-bezier(.4,0,.2,1), transform .30s cubic-bezier(.4,0,.2,1) !important;
+}
+
+/* ============ Контакты: ровные отступы у «Время ответа» ============ */
+#contact .availability-card .avail-time{
+  padding-left:0;
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+}
+#contact .availability-card .avail-time i{
+  flex:0 0 13px;
+  width:13px;
+  margin:0 6px 0 0;
+  text-align:center;
+  font-size:11px;
+}
+#contact .availability-card{ column-gap:12px; }
+@media screen and (max-width:1080px){
+  #contact .availability-card{ column-gap:11px; }
+  #contact .availability-card .avail-time i{ margin:0; }
+}
+
+#contact .availability-card .avail-time::before{ content:none; }
+
+/* ===== АНТИБАНДИНГ ФОНОВЫХ ГРАДИЕНТОВ =====
+   На тёмном фоне авроры расходятся полосами: шага 1/255 хватает, чтобы контур был виден.
+   Шум .bg-grain эти ступени разбивает, но лежал ПОД аврорами — они промотированы
+   в композитные слои (will-change), а обычный элемент остаётся в слое родителя.
+   Поднимаем шум над ними и даём ему чуть больше плотности.
+   Стоимость нулевая: статичная тайловая текстура, в кадре не перерисовывается. */
+.bg-scene .bg-grain{ z-index: 3; opacity: .06; }
+/* шум слегка осветляет сцену — компенсируем базой ровно на ту же величину */
+.bg-scene{ background-color: #07080c; }
+
+/* ===== P0: МОБИЛЬНАЯ ДОСТУПНОСТЬ =====
+   Тап-таргеты до 44px и clip вместо hidden по горизонтали (гейт 34 hallmark):
+   hidden на html ломает position: sticky, clip — нет. */
+html, body{ overflow-x: clip !important; }

@@ -1,0 +1,1578 @@
+/* ============================================================================
+   50 · MOBILE
+   Мобильная версия (max-width:1080px / 768px / 420px): экран-рамка, «щель»-меню,
+   слайдер разделов, мобильный hero, типографика, доступность и фиксы.
+   ============================================================================ */
+
+@media (max-width: 1080px) {
+    .main-nav { width: 74px; padding: 14px 10px; }
+    .nav-header { padding: 2px 0 14px; }
+    .nav-logo { justify-content: center; }
+    .nav-title, .nav-status, .nav-footer { display: none; }
+    .nav-menu { padding: 12px 0; }
+    .nav-link { justify-content: center; padding: 12px; gap: 0; }
+    .nav-link i { font-size: 1.1rem; }
+    .nav-label {
+        position: absolute;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .main-content { margin-left: 112px; }
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 16px; }
+
+    .language-switcher { top: 14px; right: 14px; }
+
+    .main-nav {
+        position: fixed;
+        top: auto !important; bottom: 14px !important;
+        left: 14px; right: 14px;
+        transform: none !important;
+        width: auto;
+        height: 62px !important;
+        max-height: none;
+        flex-direction: row;
+        padding: 8px;
+        border-radius: 22px;
+        background: rgba(13, 15, 22, .7);
+        transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .main-nav.hidden {
+        transform: translateY(calc(100% + 24px)) !important;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .nav-header, .nav-footer { display: none; }
+    .nav-menu {
+        flex-direction: row;
+        justify-content: space-around;
+        /* боковой отступ: крайние пункты не прижимаются к скруглённому краю
+           панели и их выделение (border-radius + глоу) не обрезается */
+        padding: 0 6px;
+        overflow-x: hidden;
+        width: 100%;
+        gap: 0;
+    }
+    .nav-menu li { display: flex; flex: 1 1 0; min-width: 0; }
+    .nav-link {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 0;
+        justify-content: center;
+        gap: 0;
+    }
+    .nav-link i { font-size: 1.05rem; }
+    .nav-link.active { background: linear-gradient(120deg, rgba(103, 232, 249, .2), rgba(52, 211, 153, .14)); }
+    /* Тап: гасим системный прямоугольный тап-хайлайт iOS/Android и двойной тап-зум;
+       состояние нажатия и фокуса всегда скруглено — никаких прямоугольных кадров */
+    .nav-link {
+        border-radius: 14px;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .nav-link:active {
+        background: var(--glass-2);
+        border-radius: 14px;
+    }
+    .nav-link:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px rgba(56, 189, 248, .55);
+        border-radius: 14px;
+    }
+    .nav-label {
+        position: absolute;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 24px 18px calc(96px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+    }
+
+    /* skip-link/nav focus targets: не прятаться под фиксированным свитчером языка */
+    .landing-section, .hero-card { scroll-margin-top: 72px; }
+
+    .hero-card { padding: 26px 20px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .hero-avatar-col { margin: 0 auto; }
+    .hero-stats { width: 100%; max-width: 340px; margin: 0 auto; }
+    .hero-tags, .hero-actions { justify-content: center; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .hero-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+    .avatar-container { width: 204px; height: 204px; }
+
+    /* Сохраняем видимый фокус в верхней части hero-карточки (аватар, стат-пилюли, кнопки):
+       выносим интерактивные элементы выше декор-слоёв .glass и задаём явное кольцо фокуса */
+    .hero-card .avatar-image,
+    .hero-card .stat-pill,
+    .hero-card .btn {
+        position: relative;
+        z-index: 1;
+    }
+    .hero-card .avatar-image:focus-visible {
+        outline: 3px solid var(--spec-2);
+        outline-offset: 5px;
+        border-radius: 50%;
+        border-color: var(--spec-2);
+    }
+    .hero-card .stat-pill:focus-visible,
+    .hero-card .btn:focus-visible {
+        outline: 2px solid var(--spec-2);
+        outline-offset: 3px;
+        box-shadow: 0 0 0 5px rgba(56, 189, 248, .18);
+    }
+
+    .exp-header { flex-direction: column; }
+    .exp-meta { align-items: flex-start; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .vertical-timeline-container { padding-left: 26px; }
+    .timeline-node { left: -19px; }
+
+    .section-title { font-size: 1.7rem; }
+}
+
+@media (max-width: 420px) {
+    .main-content { padding: 20px 14px calc(92px + env(safe-area-inset-bottom, 0px)); }
+    .hero-card { padding: 22px 16px; }
+    .avatar-container { width: 180px; height: 180px; }
+    .hero-actions .btn { padding: 13px 18px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: «ЭКРАН-РАМКА» (вариант B) ============ */
+@media screen and (max-width:1080px){
+  html, body{ height:100%; overflow:hidden !important; }
+
+  /* верхний хром 44px */
+  .site-header{
+     top:0; left:0; right:0;  margin:0;
+    display:flex;   z-index:60;
+    
+  }
+  
+  .language-switcher{
+       
+    display:flex;   z-index:61; margin:0;
+  }
+  
+
+  /* горизонтальный трек разделов */
+  .main-content{
+    position:fixed; top:44px; left:0; right:0;
+    bottom:calc(56px + env(safe-area-inset-bottom, 0px));
+    margin:0; padding:0; max-width:none;
+    display:flex; flex-wrap:nowrap;
+    overflow-x:auto !important; overflow-y:hidden !important;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+     -webkit-overflow-scrolling:touch;
+  }
+  
+
+  .landing-section{
+    flex:0 0 100%; width:100%;
+    height:100%; min-height:0; max-height:none;
+    overflow-y:auto !important; overflow-x:hidden !important;
+    scroll-snap-align:start; scroll-snap-stop:always;
+     margin:0;
+    overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch;
+    scroll-behavior:auto;
+  }
+  
+
+  /* нижняя «Щель» */
+  .main-nav{
+    position:fixed;   bottom:0;
+    height:calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+    padding:0 0 env(safe-area-inset-bottom, 0px);
+    margin:0; border:0;  background:none;
+    z-index:70; overflow:visible !important;
+    
+  }
+  .main-nav::before{
+    content:''; position:absolute; inset:auto 0 0 0; height:100%;
+    background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.82) 34%, rgba(8,9,13,.98) 70%);
+    pointer-events:none;
+  }
+  .main-nav .nav-menu{
+    position:relative; display:flex; align-items:center;
+    height:56px !important; min-height:0; max-height:none;
+    overflow-x:auto !important; overflow-y:hidden !important;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  .main-nav .nav-menu::-webkit-scrollbar{ display:none; }
+  .main-nav .nav-menu::before, .main-nav .nav-menu::after{
+    content:''; flex:0 0 calc((100vw - 125px) / 2); height:1px !important;
+  }
+  .main-nav .nav-menu li{
+    flex:0 0 125px; height:56px; display:grid; place-items:center;
+    scroll-snap-align:center; scroll-snap-stop:always; margin:0; padding:0;
+    list-style:none;
+  }
+  .main-nav .nav-link{
+    display:block;  height:auto;
+    font-family:var(--font-d); font-weight:500; font-size:19px;
+    line-height:1; letter-spacing:-.012em;
+    color:rgba(232,240,248,.55); text-decoration:none;
+    white-space:nowrap; transform:none; scale:1; filter:none;
+    transition:color .3s ease, opacity .3s ease;
+  }.main-nav .nav-link i{ display:none; }
+  .main-nav .nav-link .nav-label{ font-size:19px; }
+  .main-nav .nav-link.active{ color:#fff; text-shadow:0 0 16px rgba(103,232,249,.22); }
+  .main-nav .nav-link.active::after{
+    content:''; display:block; width:22px; height:1px; margin:8px auto 0;
+    background:rgba(103,232,249,.8); box-shadow:0 0 10px rgba(103,232,249,.55);
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: разделы в новом языке ============ */
+@media screen and (max-width:1080px){
+  /* общее: убираем стекло, карточки и скругления */
+  .glass, .hero-card, .advantage-card, .skill-category, .experience-card,
+  .project-card, .tool-card, .education-card, .contact-card{
+    background:none; border:0; border-radius:0;
+    box-shadow:none; padding:0;
+  }
+  
+
+  /* заголовки разделов */
+  .section-header{ margin:0 0 14px; }
+  .section-title{
+     font-weight:500;
+     line-height:1.05; letter-spacing:-.02em;
+    color:#fff; text-transform:none;
+    padding-bottom:10px; 
+  }
+  .section-subtitle{  color:#8b97a5; margin-top:8px; }
+
+  /* —— hero —— */
+  
+  
+  #hero .avatar-container{
+       float:none;
+      
+  }
+  
+  #hero .hero-title{
+     
+      
+    background:none; -webkit-background-clip:initial; background-clip:initial;
+    -webkit-text-fill-color:#fff;  animation:none;
+  }
+  
+  
+  
+  #hero .hero-tags{ display:none; }
+  
+  #hero .stat-pill{
+     align-items:baseline; justify-content:space-between;
+     border-top:1px solid rgba(255,255,255,.08);
+    border-radius:0;   gap:12px;
+  }
+  #hero .stat-pill-header{  align-items:baseline; gap:7px; }
+  #hero .stat-pill-header i{ display:none; }
+  
+  
+  
+
+  /* —— почему я —— */
+  
+  #why .advantage-card{  grid-template-columns:34px 1fr; gap:10px;
+      }
+  
+  #why .advantage-icon{ display:none; }
+  #why .advantage-card h3{  font-weight:500;   }
+  #why .advantage-card p{   color:#7b8794; margin-top:4px; }
+  #why .advantage-card .card-content::before{
+    content:counter(adv, decimal-leading-zero); counter-increment:adv;
+    display:block; font:400 13px/1 var(--font-m); color:rgba(103,232,249,.55);
+  }
+  #why .advantages-grid{ counter-reset:adv; }
+
+  /* —— навыки —— */
+  #skills .skills-grid{ display:block; }
+  #skills .skill-category{ border-top:1px solid rgba(255,255,255,.09); padding-top:14px; margin-top:18px; }
+  #skills .skill-category:first-child{ border-top:0; margin-top:0; padding-top:0; }
+  #skills .cat-icon{ display:none; }
+  #skills .skill-category-header{ display:block; padding:0; border:0; }
+  #skills .skill-category-header h3{  font-weight:500;  margin:0; }
+  #skills .skill-category-header p{ display:none; }
+  
+  
+  #skills .skill-marker{ display:none; }
+  #skills .item-header{  font-weight:600; color:#e9eff6; line-height:1.3; }
+  #skills .item-desc{  color:#7b8794; line-height:1.4; margin-top:2px; }
+
+  /* —— опыт —— */
+  #experience .vertical-timeline-container{ padding:0; }
+  #experience .timeline-laser-line, #experience .timeline-node{ display:none; }
+  #experience .experience-card{ border-top:1px solid rgba(255,255,255,.09); padding:16px 0; }
+  #experience .experience-card:first-of-type{ border-top:0; padding-top:0; }
+  #experience .exp-header{ display:block; }
+  #experience .company-name{  font-weight:500;  display:flex; align-items:center; gap:8px; }
+  #experience .company-name i{ display:none; }
+  #experience .position-title{  color:#a7b3c1; margin-top:3px; }
+  #experience .exp-meta{ display:block; position:static; text-align:left; margin-top:8px; }
+  #experience .exp-date, #experience .timeline-duration, #experience .exp-location{
+    display:inline; font:400 9px/1.8 var(--font-m); letter-spacing:.12em;
+    text-transform:uppercase; color:#7b8794;
+  }
+  #experience .exp-date::after, #experience .timeline-duration::after{ content:'  ·  '; color:#3f4a56; }
+  #experience .exp-location i{ display:none; }
+  #experience .project-description{  line-height:1.5; color:#a7b3c1; margin-top:10px; }
+  #experience .responsibilities{ margin-top:12px; }
+  #experience .responsibilities h4{ font:500 9px/1 var(--font-m); letter-spacing:.16em; text-transform:uppercase; color:#7b8794; margin:0 0 6px; }
+  #experience .resp-grid{ display:block; }
+  #experience .resp-tag{
+    display:block; position:relative; padding:5px 0 5px 12px;
+     line-height:1.4; color:#c3ccd8;
+    border:0; background:none; border-radius:0;
+  }
+  #experience .resp-tag::before{
+    content:''; position:absolute; left:0; top:.62em;
+    width:3px; height:3px; border-radius:50%;
+    background:rgba(103,232,249,.55); border:0;
+  }
+  #experience .resp-tag::after{ content:none; }
+
+  /* —— проекты —— */
+  #projects .projects-grid{ display:block; }
+  #projects .project-card{  border-top:1px solid rgba(255,255,255,.09); padding:16px 0; }
+  #projects .project-card:first-child{ border-top:0; padding-top:0; }
+  #projects .project-banner{
+    display:block;  margin:0 0 12px;
+    aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  #projects .project-banner::after{ content:none; }
+  #projects .project-banner img{ width:100%; height:100%; object-fit:cover; filter:none; }
+  #projects .project-title{  font-weight:500;  margin:0; }
+  #projects .project-title a{ color:#fff; text-decoration:none; }
+  #projects .project-title i{ font-size:11px; color:rgba(103,232,249,.7); }
+  #projects .project-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0; }
+  #projects .project-tags .tag{
+    font:400 8.5px/1 var(--font-m); letter-spacing:.1em; text-transform:uppercase;
+    color:#8b97a5; background:none; border:0; padding:0;
+  }
+  #projects .project-tags .tag i{ display:none; }
+  #projects .project-description{  line-height:1.5; color:#c3ccd8; margin-top:8px; }
+  #projects .project-role{  line-height:1.45; color:#7b8794; margin-top:6px; }
+
+  /* —— инструменты —— */
+  #tools .tools-grid{ display:block; }
+  #tools .tool-card{ border-top:1px solid rgba(255,255,255,.09);  }
+  #tools .tool-card:first-child{ border-top:0; padding-top:0; }
+  
+  #tools .tool-card-header i{ display:none; }
+  #tools .tool-card-header h3{  font-weight:500;  margin:0; }
+  
+  #tools .tool-pills{  margin-top:6px; }
+  #tools .tool-pill{
+       
+    border:0; background:none; 
+  }
+  
+  #tools .tool-pill i{ display:none; }
+  #tools .tool-pill::after{  color:#3f4a56; }
+  #tools .tool-pill:last-child::after{ content:''; }
+
+  /* —— образование —— */
+  #education .education-grid{ display:block; }
+  #education .education-card{ display:block; border-top:1px solid rgba(255,255,255,.09); padding:14px 0; }
+  #education .education-card:first-child{ border-top:0; padding-top:0; }
+  #education .edu-icon{ display:none; }
+  #education .edu-year{
+    display:inline-block; font:400 9px/1 var(--font-m); letter-spacing:.16em;
+    text-transform:uppercase; color:rgba(103,232,249,.65); margin:0 0 6px;
+  }
+  #education .education-card h3{  font-weight:500;  margin:0; }
+  #education .edu-sub{  color:#a7b3c1; margin-top:3px; }
+  #education .education-card p{  line-height:1.5; color:#7b8794; margin-top:8px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фиксы хрома и типографики ============ */
+@media screen and (max-width:1080px){
+  .main-nav{ left:0; right:0; width:auto; border-radius:0; }
+  .main-nav .nav-menu{ width:100%; }
+  .main-nav .nav-link{  min-width:0; text-align:center; }
+  
+  .main-nav .nav-menu li:nth-child(n+9){ display:none; }
+
+  #hero .hero-card{ display:block; text-align:left; }#hero .hero-grid{ display:block; text-align:left; align-items:flex-start; }
+  #hero .hero-description, #hero .hero-subtitle, #hero .hero-title{ text-align:left; }
+
+  #experience .timeline-duration{
+    border:0; border-radius:0; padding:0; background:none;
+    font:400 9px/1.8 var(--font-m); letter-spacing:.12em; text-transform:uppercase;
+    color:#7b8794; display:inline;
+  }
+  #experience .timeline-duration::after{ content:'  ·  '; color:#3f4a56; }
+  #experience .exp-location{ margin-top:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 2 ============ */
+@media screen and (max-width:1080px){
+  .main-nav .nav-link{ overflow:visible !important; width:auto; }
+  .main-nav .nav-link .nav-label{
+    display:block; width:auto; height:auto; max-width:none;
+    overflow:visible !important; opacity:1; transform:none;
+    white-space:nowrap; clip:auto; position:static;
+  }
+  .main-nav .nav-menu li{ overflow:visible !important; }
+
+  .landing-section{ border:0; }
+  .section-title::after, .section-title::before{ content:none; }
+  .section-title{ border-bottom:1px solid rgba(255,255,255,.09); }
+  .section-header::after{ content:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: собственная нижняя «Щель» ============ */
+@media screen and (max-width:1080px){
+  .main-nav{ display:none; }
+
+  .m-slit{
+    position:fixed; left:0; right:0; bottom:0; z-index:9999;
+    height:calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+    background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.86) 36%, rgba(8,9,13,.98) 72%);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  }
+  .m-slit::before{
+    content:''; position:absolute; inset:0 auto auto 0; width:100%; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.09) 20%, rgba(255,255,255,.09) 80%, transparent);
+  }
+  .m-slit-menu{
+    display:flex; align-items:center; height:56px; margin:0; padding:0; list-style:none;
+    overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+  .m-slit-menu::-webkit-scrollbar{ display:none; }
+  .m-slit-menu::before, .m-slit-menu::after{ content:'';  height:1px; }
+  .m-slit-menu li{  height:56px; display:grid; place-items:center; scroll-snap-align:center; scroll-snap-stop:always; }
+  .m-slit-menu a{
+    display:block;  font-weight:500; font-size:19px; line-height:1;
+    letter-spacing:-.012em; color:rgba(232,240,248,.5); text-decoration:none; white-space:nowrap;
+    
+  }
+  .m-slit-menu a.active{ color:#fff; text-shadow:0 0 16px rgba(103,232,249,.22); }
+  .m-slit-menu a.active::after{
+     display:block; width:22px; height:1px; margin:8px auto 0;
+    background:rgba(103,232,249,.8); box-shadow:0 0 10px rgba(103,232,249,.55);
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 3 (hero + служебные линии) ============ */
+@media screen and (max-width:1080px){
+  #hero .avatar-container{ display:block;  }
+  
+  #hero .hero-title::after, #hero .hero-title::before{ content:none; }
+  #experience .exp-meta{ white-space:normal; }
+  #experience .exp-location{ display:inline; }
+  .landing-section > .section-header + *{ margin-top:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 4 ============ */
+@media screen and (max-width:1080px){
+  /* навыки: строки вместо карточек */
+  #skills .skill-item{
+    display:block; background:none; border:0; border-radius:0;
+    box-shadow:none; padding:8px 0;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  #skills .skill-item:first-child{ border-top:0; padding-top:0; }
+
+  /* почему я: карточки во всю ширину */
+  #why .advantages-grid{ display:block; }
+  #why .advantage-card{
+    display:block; width:auto; max-width:none; min-width:0;
+    background:none; border:0; border-top:1px solid rgba(255,255,255,.07);
+    border-radius:0; box-shadow:none; padding:12px 0; margin:0;
+    position:static;
+  }
+  #why .advantage-card:first-child{ border-top:0; }
+  #why .advantage-card .card-content, #why .advantage-card p, #why .advantage-card h3{
+    width:auto; max-width:none; text-align:left;
+  }
+  #why .advantage-card h3{  line-height:1.25; margin:2px 0 0; }
+  #why .advantage-card p{  line-height:1.5; }
+  #why .advantage-card .card-content::before{ font-size:11px; margin-bottom:4px; }
+
+  /* проекты: баннер первым */
+  #projects .project-card{ display:flex; flex-direction:column; }
+  #projects .project-banner{ order:-1; }
+  #projects .project-tags{ order:1; }
+  #projects .project-title{ order:0; }
+  #projects .project-description{ order:2; }
+  #projects .project-role{ order:3; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 5 ============ */
+@media screen and (max-width:1080px){
+  #hero .avatar-container{
+    margin-left:0; margin-right:auto; 
+    align-self:flex-start; justify-self:start; position:static;
+    left:auto; right:auto; transform:none;
+  }
+  #hero .hero-card{ border:0; padding-top:0; }
+  #hero .hero-card > *:first-child{ margin-top:0; }
+  #hero .section-title{ border-bottom:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 6 (убираем свечения hero) ============ */
+@media screen and (max-width:1080px){#hero .avatar-glow{ display:none; }
+  #hero .avatar-container::before, #hero .avatar-container::after{ content:none; }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 7 (контакты, год образования) ============ */
+@media screen and (max-width:1080px){
+  #education .edu-year{
+    border:0; background:none; border-radius:0; padding:0;
+    box-shadow:none;
+  }
+  #contact .card-icon{ display:none; }
+  #contact .copy-btn{
+    border:0; background:none; border-radius:0; padding:0;
+    width:auto; height:auto; opacity:.45;
+  }
+  #contact .avail-status{
+    border:0; background:none; border-radius:0; padding:0;
+    font:400 9px/1.9 var(--font-m); letter-spacing:.16em; text-transform:uppercase;
+    color:rgba(103,232,249,.8);
+  }
+  #contact .avail-time{
+    border:0; background:none; border-radius:0; padding:0;
+     
+  }
+  #contact .avail-time i, #contact .avail-status i{ display:none; }
+  #contact .contact-card, #contact .contact-link{
+     grid-template-columns:1fr auto; align-items:center;
+    border:0; border-top:1px solid rgba(255,255,255,.08);
+    border-radius:0;  padding:12px 0; gap:10px;
+  }
+  #contact .contact-card:first-child, #contact .contact-link:first-child{ border-top:0; padding-top:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 8 (фон, шапка, кнопки hero) ============ */
+@media screen and (max-width:1080px){
+  /* шапка: без фона и обводки у лого */
+  .site-header{ background:none; border:0; box-shadow:none; }
+  .site-header .nav-title, .site-header .logo{
+     -webkit-text-stroke:0;
+      
+    background:none;
+  }
+
+  /* убираем подложки: фоновая сцена и слои секций */
+  
+  .landing-section{ background:none; box-shadow:none; }
+  .landing-section::before, .landing-section::after{ content:none; background:none; }
+
+  /* hero: как на десктопе — контакты и кнопки */
+  #hero .hero-contacts{
+       
+      order:3;
+  }
+  
+  
+
+  #hero .hero-actions{
+      
+     order:4;
+  }
+  #hero .hero-actions > *{
+    display:flex; align-items:center; 
+    width:100%; border:0; border-top:1px solid rgba(255,255,255,.09);
+    border-radius:0; background:none; box-shadow:none;
+    padding:12px 0; margin:0;
+     font-weight:500; font-size:14px;
+    line-height:1; color:#e9eff6;  text-align:left;
+  }
+  #hero .hero-actions > *:first-child{ border-top:0; }
+  #hero .hero-actions > *:last-child{ border-bottom:1px solid rgba(255,255,255,.09); }
+  #hero .hero-actions i{ width:14px; height:14px; font-size:12px; color:rgba(103,232,249,.8); }
+  #hero .hero-actions .btn-primary, #hero .hero-actions a:first-child{ color:#fff; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 9 (шрифты, кнопки, переключатель языка) ============ */
+@media screen and (max-width:1080px){
+  /* реальный Jost вместо наследованного Unbounded */
+  .section-title,
+  #hero .hero-title,
+  #why .advantage-card h3,
+  #skills .skill-category-header h3,
+  #experience .company-name,
+  #projects .project-title,
+  #tools .tool-card-header h3,
+  #education .education-card h3,
+  #hero .status-value,
+  #hero .hero-actions > *,
+  .m-slit-menu a{
+    font-family:"Jost", system-ui, sans-serif;
+  }
+
+  /* кнопки hero: текст слева, иконка справа */
+  #hero .hero-actions > *{
+    justify-content:flex-start; gap:10px;
+  }
+  #hero .hero-actions > * i{ order:2; margin-left:auto; }
+  #hero .hero-actions > *:hover{ color:#67e8f9; }
+
+  /* переключатель языка: без плашки */
+  .language-switcher{ background:none; border:0; box-shadow:none; padding:0; }
+  .language-switcher button, .language-switcher a, .language-switcher .lang{
+    background:none; border:0; box-shadow:none; border-radius:0;
+     font:400 9px/1 "Manrope", sans-serif; 
+    
+  }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 10 (подчёркивания, кольцо аватара) ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions > *, #hero .hero-actions a{ text-decoration:none; }
+  #hero .hero-actions > *::after{ content:none; }
+  .language-switcher::after, .language-switcher .active::after, .language-switcher .lang::after{ content:none; }
+  
+  #hero .avatar-container img, #hero .avatar-image{ border:0; box-shadow:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 11 (контакты, инструменты) ============ */
+@media screen and (max-width:1080px){ #contact a{
+    color:#fff;  border-bottom:0;
+  }
+  #contact i{ display:none; }
+
+  
+  #tools .tool-pill{ margin-right:10px; }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 12 (ссылки в контактах) ============ */
+@media screen and (max-width:1080px){
+  #contact [class*="     "],
+  #contact [class*="     "] *{
+    color:#fff; text-decoration:none; border:0;
+    background:none; box-shadow:none;
+  }
+  #contact a{ text-decoration:none; } #contact [class*="     "] a:hover{ color:#67e8f9; }
+  #contact .contact-card, #contact .contact-link{ background:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 13 (контакты: снять градиентный текст и подчёркивание) ============ */
+@media screen and (max-width:1080px){
+  #contact .contact-card, #contact .contact-card *{
+    color:#fff;
+    -webkit-text-fill-color:#fff;
+    background-image:none;
+    background:none;
+    text-decoration:none;
+    border-bottom:0;
+    box-shadow:none;
+  }
+  #contact .contact-card *::before, #contact .contact-card *::after{ content:none; background:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 14 (иерархия контактов) ============ */
+@media screen and (max-width:1080px){
+  #contact .contact-link{  flex-direction:column; gap:2px; }
+  #contact .contact-link > *:first-child{
+    font:400 9px/1.7 "ui-monospace", monospace; letter-spacing:.16em;
+    text-transform:uppercase; color:#7b8794; -webkit-text-fill-color:#7b8794;
+  }
+  #contact .contact-link > *:nth-child(2){
+    font-family:"Jost", sans-serif; font-weight:400; font-size:16px;
+    color:#fff; -webkit-text-fill-color:#fff;
+  }
+  #contact .contact-link > *:nth-child(3){
+    font-size:12px; color:#7b8794; -webkit-text-fill-color:#7b8794;
+  }
+  
+  #contact .copy-btn{ margin-top:2px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 15 (контакты: иерархия по card-body) ============ */
+@media screen and (max-width:1080px){
+  #contact .contact-link{ display:block; text-align:left; }
+  #contact .card-body{ display:block; text-align:left; font-size:12px; }
+  #contact .card-body h3{
+    font:400 9px/1.7 "ui-monospace", monospace; letter-spacing:.16em;
+    text-transform:uppercase; color:#7b8794; margin:0;
+  }
+  #contact .card-link{
+    display:block; margin-top:3px;
+    font-family:"Jost", sans-serif; font-weight:400; 
+    color:#fff; text-decoration:none;
+  }
+  #contact .card-link:hover{ color:#67e8f9; }
+  #contact .card-body p, #contact .card-body small{
+    display:block; font-size:12px; color:#7b8794; margin-top:2px;
+  }
+  #contact .contact-card{ grid-template-columns:1fr auto; align-items:start; text-align:left; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero по мотивам E1 (круглый аватар, без лишних линий) ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-card{ padding:0; }
+  #hero .avatar-container{
+      
+     overflow:hidden !important;
+    border:1px solid rgba(255,255,255,.12); box-shadow:none;
+  }
+  #hero .avatar-image{ width:100%; height:100%; object-fit:cover; }
+
+  #hero .hero-badge{
+    display:inline-flex; align-items:center; gap:6px; margin:0 0 12px;
+    font:400 9px/1 "ui-monospace", monospace; letter-spacing:.16em; text-transform:uppercase;
+    color:rgba(103,232,249,.85); background:none; border:0; padding:0;
+  }
+  #hero .hero-title{
+    font-family:"Jost", sans-serif; font-weight:500; 
+    line-height:1.02; letter-spacing:-.03em; color:#fff; margin:0;
+  }
+  #hero .hero-subtitle{  line-height:1.4; color:#a7b3c1; margin-top:6px; }
+  #hero .hero-contacts{
+     flex-wrap:wrap; gap:4px 14px; margin-top:10px;
+     color:#8b97a5;
+  }
+  #hero .hero-contacts a, #hero .hero-contacts span{ color:#8b97a5; font-size:12px; text-decoration:none; }
+  #hero .hero-contacts i{ display:none; }
+  #hero .hero-description{  line-height:1.55; color:#a7b3c1;  }
+
+  /* цифры: три колонки без рамок и линий */
+  #hero .hero-stats{ display:grid;    }
+  #hero .stat-pill{ display:block; border:0; padding:0; background:none; }
+  #hero .stat-pill-header{ display:block; }
+  #hero .stat-label{ font:400 8.5px/1.4 "ui-monospace", monospace;  text-transform:uppercase;  }
+  #hero .status-value{ font-family:"Jost", sans-serif; font-weight:500;  color:#fff;  display:block; }
+
+  /* кнопки как на ПК: основная + вторичная + ссылка на PDF */
+  
+  #hero .hero-actions .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:auto; height:44px; padding:0 12px; margin:0;
+    border-radius:10px; font-family:"Jost", sans-serif; font-weight:500; font-size:13px;
+    line-height:1; text-decoration:none; border:0; box-shadow:none;
+  }
+  #hero .hero-actions .btn i{ font-size:12px; }
+  
+  
+  
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — доводка цифр и кнопок ============ */
+@media screen and (max-width:1080px){
+  #hero .status-value{
+      
+    white-space:nowrap; 
+  }
+  
+  
+  #hero .hero-actions .btn i{ margin-left:0;  }
+  
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — иконки в кнопках ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions .btn i{
+    display:inline-block; color:inherit; margin:0; order:0;
+    width:auto; height:auto; line-height:1; opacity:1;
+  }
+  #hero .hero-actions .btn-ghost{ justify-content:flex-start;  }
+  #hero .hero-actions .btn-ghost i{  margin-left:0;  }
+  #hero .hero-actions .btn-ghost span{ order:1; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — крупный аватар по центру, кнопки как на ПК, канвас фона ============ */
+@media screen and (max-width:1080px){
+  /* канвас/зерно возвращаем, градиентные «пятна» нет */
+  
+  
+
+  /* линия из шапки */
+  
+
+  /* аватар крупнее и по центру */
+  #hero .avatar-container{
+      border-radius:50%;
+    margin:4px auto 22px auto;
+  }
+
+  /* кнопки: та же типографика и форма, что на ПК */
+  
+  #hero .hero-actions .btn-primary{
+     display:inline-flex; align-items:center; justify-content:center;
+      height:auto; 
+     background:rgba(103,232,249,.08);
+    border:1px solid rgba(160,235,250,.5);
+    box-shadow:0 0 30px -18px rgba(103,232,249,.9);
+    font-family:"Manrope", system-ui, sans-serif; font-weight:600; 
+    color:#fff; text-decoration:none;
+  }
+  #hero .hero-actions .btn-secondary,
+  #hero .hero-actions .btn-ghost{
+     display:inline-flex; align-items:center; gap:8px;
+    width:auto; height:auto; padding:0 0 4px; margin:0;
+    background:none; border:0; border-radius:0; box-shadow:none;
+    font-family:"Manrope", system-ui, sans-serif; font-weight:500; 
+    color:#9aa6b4; text-decoration:underline; text-underline-offset:4px;
+    text-decoration-thickness:1px;
+  }
+  #hero .hero-actions .btn-primary i,
+  #hero .hero-actions .btn-secondary i,
+  #hero .hero-actions .btn-ghost i{
+    display:inline-block; margin:0; order:0;
+    font-size:12px; color:inherit;
+  }
+  #hero .hero-actions .btn-primary i{ color:#67e8f9; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ссылки в один ряд ============ */
+@media screen and (max-width:1080px){
+  
+  
+  #hero .hero-actions .btn-primary{ margin-bottom:2px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — строка кнопок ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions{
+     flex-direction:row; flex-wrap:wrap;
+      
+  }
+  
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фон как на ПК + масштаб под iPhone 16 (393×852) ============ */
+@media screen and (max-width:1080px){
+  /* вернуть свечение авроры — иначе фон темнее десктопа */
+  .bg-scene .aurora{  opacity:1; }
+
+  /* токены масштабирования: 393 — база, ниже/выше плавно */
+  :root{
+    --m-pad: clamp(16px, 5vw, 22px);
+    --m-name: clamp(27px, 8.1vw, 34px);
+    --m-h2: clamp(23px, 7vw, 29px);
+    
+    --m-body: clamp(13px, 3.56vw, 14.5px);
+    --m-small: clamp(12px, 3.2vw, 13px);
+    --m-stat: clamp(14px, 4.1vw, 17px);
+    --m-gap: clamp(10px, 3vw, 14px);
+  }
+
+  .landing-section{ padding: clamp(14px, 4.2vw, 18px) var(--m-pad) clamp(22px, 6vw, 30px); }
+
+  .section-title{ font-size:var(--m-h2); }
+  .section-subtitle{ font-size:var(--m-small); }
+
+  
+  #hero .hero-title{ font-size:var(--m-name); }
+  #hero .hero-subtitle{ font-size:var(--m-body); }
+  #hero .hero-description{ font-size:var(--m-body); }
+  #hero .hero-contacts, #hero .hero-contacts a{ font-size:var(--m-small); }
+  
+  #hero .hero-stats{ gap:0 clamp(8px, 2.6vw, 12px); }
+  
+  
+  #hero .hero-actions .btn-secondary, #hero .hero-actions .btn-ghost{ font-size:clamp(13px, 3.6vw, 14.5px); }
+
+  #why .advantage-card h3{ font-size:clamp(15px, 4.1vw, 17px); }
+  #why .advantage-card p{ font-size:var(--m-small); }
+
+  #skills .skill-category-header h3{ font-size:clamp(17px, 4.8vw, 20px); }
+  #skills .item-header{ font-size:clamp(13px, 3.6vw, 14.5px); }
+  #skills .item-desc{ font-size:var(--m-small); }
+
+  #experience .company-name{ font-size:clamp(19px, 5.4vw, 22px); }
+  #experience .position-title{ font-size:var(--m-small); }
+  #experience .project-description{ font-size:clamp(13px, 3.6vw, 14.5px); }
+  #experience .resp-tag{ font-size:var(--m-small); }
+
+  #projects .project-title{ font-size:clamp(19px, 5.4vw, 23px); }
+  #projects .project-description{ font-size:clamp(13px, 3.6vw, 14.5px); }
+  #projects .project-role{ font-size:var(--m-small); }
+
+  
+  
+
+  #education .education-card h3{ font-size:clamp(16px, 4.6vw, 19px); }
+  #education .edu-sub{ font-size:var(--m-small); }
+  #education .education-card p{ font-size:var(--m-small); }
+
+  #contact .card-link{ font-size:clamp(15px, 4.1vw, 16.5px); }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: свой ровный фон вместо десктопных аврор ============ */
+@media screen and (max-width:1080px){
+  .bg-scene .aurora{ display:none; }
+  .bg-scene{ display:block; }
+  .bg-scene::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: убираем тонированную подложку hero ============ */
+@media screen and (max-width:1080px){#hero, #hero .hero-card, #hero .hero-grid, #hero .hero-avatar-col{
+    background:none; background-image:none; box-shadow:none;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }#hero .hero-card::before, #hero .hero-card::after,
+  #hero .hero-grid::before, #hero .hero-grid::after{
+    content:none; background:none; background-image:none;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: чуть ярче фон, как на ПК ============ */
+@media screen and (max-width:1080px){
+  .bg-scene::before{
+    background:
+      radial-gradient(72% 46% at 26% 9%, rgba(103,232,249,.19), transparent 64%),
+      radial-gradient(62% 42% at 80% 58%, rgba(52,211,153,.10), transparent 68%),
+      radial-gradient(90% 60% at 50% 102%, rgba(103,232,249,.07), transparent 72%);
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — центр нижних кнопок, основная чуть меньше ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions{  gap:12px 18px; }
+  
+  
+  #hero .hero-actions .btn-secondary,
+  #hero .hero-actions .btn-ghost{ flex:0 0 auto; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — основная кнопка не во всю ширину ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions .btn-primary{
+    flex:0 0 auto;  
+     font-size:14px; border-radius:18px;
+     gap:9px;
+  }
+  #hero .hero-actions .btn-primary i{ font-size:12px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ровная сетка кнопок на любой ширине ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions{
+    display:grid; grid-template-columns:auto auto;
+    justify-content:center; align-items:center;
+    column-gap:18px; row-gap:12px; 
+  }
+  #hero .hero-actions .btn-primary{
+    grid-column:1 / -1; justify-self:center;
+    width:auto; min-width:clamp(196px, 58vw, 240px);
+    padding:15px 34px; margin:0;
+  }
+  #hero .hero-actions .btn-secondary,
+  #hero .hero-actions .btn-ghost{ justify-self:center; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ссылки в одной строке сетки ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions .btn-secondary{ grid-column:1; grid-row:2; }
+  #hero .hero-actions .btn-ghost{ grid-column:2; grid-row:2; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты только в PDF, кнопки ниже ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-contacts{ display:none; }
+  #hero .hero-description{ margin-top:14px; }
+  #hero .hero-actions{ margin-top:clamp(28px, 7vw, 38px); }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero ниже и аватар крупнее ============ */
+@media screen and (max-width:1080px){
+  
+  #hero{ padding-top:clamp(24px, 6.5vw, 42px); }
+  #hero .avatar-container{ margin-top:0; }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — по-настоящему большой аватар ============ */
+@media screen and (max-width:1080px){
+  :root{ --m-ava: clamp(220px, 70vw, 320px); }
+  #hero .avatar-container{
+    width:var(--m-ava); height:var(--m-ava);
+    margin-bottom:clamp(22px, 6vw, 30px);
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: air под «Щелью» + компакт для невысоких экранов ============ */
+@media screen and (max-width:1080px){
+  .landing-section{ padding-bottom:clamp(84px, 11vh, 112px); }
+}
+@media screen and (max-width:1080px) and (max-height:820px){
+  :root{ --m-ava: clamp(168px, 52vw, 206px); }
+  #hero{ padding-top:clamp(14px, 4vw, 22px); }
+  #hero .avatar-container{ margin-bottom:18px; }
+  #hero .hero-title{ font-size:clamp(26px, 7.4vw, 30px); }
+  #hero .hero-description{ font-size:13.5px; line-height:1.5; }
+  #hero .hero-stats{ margin-top:14px; }
+  #hero .hero-actions{ margin-top:20px; }
+  #hero .hero-actions .btn-primary{ padding:13px 30px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: крупнее лейблы и цифры статистики ============ */
+@media screen and (max-width:1080px){
+  #hero .stat-label{
+    font-size:clamp(9px, 2.5vw, 10px);
+    letter-spacing:.14em;
+    line-height:1.3;
+    color:#8b97a5;
+  }
+  #hero .status-value{
+    font-size:clamp(18px, 5vw, 22px);
+    margin-top:8px;
+    line-height:1.15;
+  }
+  #hero .hero-stats{ margin-top:clamp(16px, 4.5vw, 22px); }
+}
+@media screen and (max-width:1080px) and (max-height:820px){
+  #hero .status-value{ font-size:clamp(17px, 4.8vw, 20px); }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: статистика без слипания ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-stats{
+    grid-template-columns:1.45fr .78fr .78fr;
+    column-gap:clamp(8px, 2.6vw, 14px);
+  }
+  #hero .status-value{ letter-spacing:-.015em; }
+  #hero .stat-pill{ min-width:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: ссылки hero чуть ниже ============ */
+@media screen and (max-width:1080px){
+  #hero .hero-actions .btn-secondary,
+  #hero .hero-actions .btn-ghost{ margin-top:3px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка — лого крупнее, выше и прозрачнее ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка как на ПК ============ */
+@media screen and (max-width:1080px){
+  
+  .site-header .nav-title, .site-header .logo{
+    font-family:ui-monospace, "SF Mono", Menlo, monospace;
+     font-weight:500; 
+    text-transform:uppercase; 
+     text-shadow:none;
+  }
+  
+  .language-switcher button, .language-switcher a, .language-switcher .lang{
+    font-family:ui-monospace, "SF Mono", Menlo, monospace;
+    font-size:13px; letter-spacing:.1em; font-weight:500;
+      line-height:1.35;
+  }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка — выше, прозрачнее, с градиентными полосками ============ */
+@media screen and (max-width:1080px){
+  .site-header{
+    height:44px; padding:0 16px; align-items:flex-start;
+    
+  }
+  
+  .site-header .nav-title, .site-header .logo{
+    font-size:16px; letter-spacing:.26em;
+    color:rgba(236,243,250,.38) !important;
+    position:relative; top:-4px; line-height:1.25;
+  }
+  .language-switcher{
+    align-items:flex-start; padding-top:0; height:44px; gap:14px;
+    position:fixed; top:0; right:16px;
+  }
+  .language-switcher button, .language-switcher a, .language-switcher .lang{
+    position:relative; 
+    color:rgba(226,236,245,.28); 
+  }
+  .language-switcher .active, .language-switcher [aria-current], .language-switcher button.active{
+    color:#fff;
+  }
+  .language-switcher .active::after,
+  .language-switcher [aria-current]::after,
+  .language-switcher button.active::after{
+    content:''; position:absolute; left:0; right:0; 
+    height:1px;
+    background:linear-gradient(270deg, rgba(190,245,254,.98), rgba(103,232,249,.55) 38%, rgba(103,232,249,0));
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: язык в одну линию с заголовком ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: язык на линии заголовка ============ */
+@media screen and (max-width:1080px){
+  .language-switcher button, .language-switcher a, .language-switcher .lang{
+    top:14px; padding:0 3px 6px;
+  }
+  .language-switcher .active::after,
+  .language-switcher [aria-current]::after,
+  .language-switcher button.active::after{ bottom:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого по ширине текста ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого — выше и короче ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого как на ПК ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого ближе к тексту ============ */
+@media screen and (max-width:1080px){
+  .site-header{ position:relative; }
+  .site-header::after{
+    content:''; position:absolute;
+    left:16px; top:20px;
+    width:58px; height:1px;
+    background:linear-gradient(90deg, rgba(160,235,250,.5), rgba(0,0,0,0));
+    pointer-events:none;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: без блюра-подложки и без reveal-прыжков ============ */
+@media screen and (max-width:1080px){
+  .glass, .advantage-card, .skill-category, .experience-card, .project-card,
+  .tool-card, .education-card, .contact-card, .card-body{
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  .reveal, .reveal.is-in, .is-vis, .landing-section .reveal{
+      
+    filter:none; 
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: без полос прокрутки внутри разделов ============ */
+@media screen and (max-width:1080px){
+  .landing-section{  -ms-overflow-style:none; }
+  
+  .main-content{ scrollbar-width:none; }
+  .main-content::-webkit-scrollbar{ display:none; width:0; height:0; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: отключаем reveal через translate ============ */
+@media screen and (max-width:1080px){
+  .reveal, .reveal.is-visible, .reveal.is-in, .is-vis, .landing-section .reveal{
+    opacity:1; translate:none; transform:none;
+    transition:none; animation:none;
+  }
+  html.has-js #hero:not(.is-in) .hero-stats,
+  html.has-js #hero:not(.is-in) .stat-pill{
+    opacity:1; translate:none; transition:none;
+  }
+  .landing-section, .landing-section *{ translate:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: структура инструментов + скроллбар разделов ============ */
+@media screen and (max-width:1080px){
+  /* инструменты: две колонки с маркерами, как на десктопе */
+  #tools .tool-card{ padding:14px 0; }
+  #tools .tool-card-header{ display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
+  #tools .tool-card-header h3{ font-size:clamp(15px, 4.2vw, 17px); }
+  #tools .tool-card-header::after{
+    content:attr(data-count); display:inline;
+    font:400 8.5px/1 "ui-monospace", monospace; letter-spacing:.14em;
+    color:#5f6d7b;
+  }
+  #tools .tool-pills{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:6px 14px; margin:0; line-height:1.35;
+  }
+  #tools .tool-pill{
+    display:flex; align-items:baseline; gap:7px;
+    margin:0; padding:0; font-size:12.5px; line-height:1.4;
+    color:#a7b3c1;
+  }
+  #tools .tool-pill::before{
+    content:''; flex:0 0 3px; width:3px; height:3px;
+    margin-top:.55em; border-radius:50%;
+    background:rgba(103,232,249,.55); border:0; display:block;
+  }
+  #tools .tool-pill::after{ content:none; }
+
+  /* скроллбар раздела: тонкий, показывается при прокрутке контента */
+  .landing-section{ scrollbar-width:thin; scrollbar-color:rgba(103,232,249,.45) transparent; }
+  .landing-section::-webkit-scrollbar{ width:2px; height:0; display:block; }
+  .landing-section::-webkit-scrollbar-track{ background:transparent; }
+  .landing-section::-webkit-scrollbar-thumb{ background:rgba(103,232,249,.42); border-radius:2px; }
+  .main-content.is-switching .landing-section::-webkit-scrollbar{ display:none; }
+  .main-content.is-switching .landing-section{ scrollbar-width:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: собственный индикатор прокрутки раздела ============ */
+@media screen and (max-width:1080px){
+  .landing-section{ position:relative; }
+  .m-scrollbar{
+    position:absolute; top:10px;  bottom:10px; 
+     border-radius:2px; opacity:0;
+    pointer-events:none; transition:opacity .25s ease; z-index:5;
+  }
+  .landing-section.has-scroll .m-scrollbar{ opacity:1; }
+  .m-scrollbar i{
+    position:absolute; left:0; width:2px; height:40px; border-radius:2px;
+    
+  }
+  .main-content.is-switching .m-scrollbar{ opacity:0; transition:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: индикатор прокрутки — тише ============ */
+@media screen and (max-width:1080px){
+  .m-scrollbar{  width:2px; right:2px; }
+  
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: индикатор в тон фона ============ */
+@media screen and (max-width:1080px){
+  .m-scrollbar i{ background:rgba(176,198,214,.14); }
+  .m-scrollbar{ background:none; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты в порядке ПК ============ */
+@media screen and (max-width:1080px){
+  #contact .contact-grid{ display:flex; flex-direction:column; gap:0; }
+  #contact .availability-card{ order:1; margin:0 0 6px; padding:0 0 14px; border-bottom:1px solid rgba(255,255,255,.09); }
+  #contact .contact-cards{
+    order:2; display:grid; grid-template-columns:1fr 1fr;
+    column-gap:16px; row-gap:0; margin:0;
+  }
+  #contact .contact-card{ display:block; padding:14px 0; border-top:1px solid rgba(255,255,255,.07); }
+  #contact .contact-card:first-child{ border-top:0; }
+
+  /* почта — во всю ширину и крупно */
+  #contact .contact-card:has(a[href^="mailto"]){
+    grid-column:1 / -1; order:1; border-top:0; padding-top:16px;
+  }
+  #contact .contact-card:has(a[href^="mailto"]) .card-link{
+     line-height:1.2; letter-spacing:-.02em;
+  }
+
+  /* Telegram слева, LinkedIn справа — как на ПК */
+  #contact .contact-card:has(a[href*="t.me"]){  order:2; }
+  #contact .contact-card:has(a[href*="linkedin"]){  order:2; }
+
+  /* статус, локация и время ответа — строкой */
+  #contact .avail-location, #contact .avail-time{
+    display:inline-flex; align-items:center; gap:6px; margin:0;
+    font-size:12px; color:#a7b3c1;
+  }
+  #contact .avail-location{ margin-top:10px; }
+  #contact .avail-location::after{  color:#3f4a56; margin-left:6px; }
+  #contact .avail-time{ margin-top:0; color:#7b8794; }
+  #contact .availability-card p{ font-size:13.5px; line-height:1.55; color:#a7b3c1;  }
+  #contact .avail-status{ margin:0 0 8px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — обе ссылки в одной строке ============ */
+@media screen and (max-width:1080px){
+  #contact .contact-card:has(a[href*="t.me"]){ grid-column:1; grid-row:2; border-top:1px solid rgba(255,255,255,.07); padding-right:12px; }
+  #contact .contact-card:has(a[href*="linkedin"]){ grid-column:2; grid-row:2; border-top:1px solid rgba(255,255,255,.07); }
+  #contact .contact-cards{ align-items:start; }
+  #contact .contact-card:has(a[href*="linkedin"]) .card-link{ word-break:break-word; font-size:15px; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — статус/локация/время и почта ============ */
+@media screen and (max-width:1080px){
+  #contact .availability-card{
+    display:grid; grid-template-columns:auto 1fr;  row-gap:10px;
+    align-items:baseline;
+  }
+  #contact .availability-card .avail-status{ grid-column:1 / -1; margin:0; }
+  #contact .availability-card p{ grid-column:1 / -1; margin:0; }
+  #contact .availability-card .avail-location{  margin:0; }
+  #contact .availability-card .avail-time{  margin:0;  }
+  #contact .avail-location::after{ content:none; }
+
+  #contact .contact-card:has(a[href^="mailto"]) .card-link{
+    font-size:clamp(19px, 5.9vw, 25px); overflow-wrap:anywhere;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — явные строки сетки ============ */
+@media screen and (max-width:1080px){
+  #contact .availability-card .avail-status{ grid-row:1; }
+  #contact .availability-card p{ grid-row:2; }
+  #contact .availability-card .avail-location{ grid-row:3; grid-column:1; }
+  #contact .availability-card .avail-time{ grid-row:3; grid-column:2; justify-self:start; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт внизу контактов ============ */
+@media screen and (max-width:1080px){
+  .main-footer{ display:none; }
+  .m-copyright{
+    margin:clamp(24px, 7vw, 34px) 0 0; padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.06);
+    font:400 10px/1.7 "ui-monospace", monospace; letter-spacing:.12em;
+    text-transform:uppercase; text-align:center;
+    color:rgba(232,240,248,.26);
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт прибит к низу контактов ============ */
+@media screen and (max-width:1080px){
+  
+  #contact .m-copyright{
+      
+    
+    
+    text-align:center;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт вплотную к навбару ============ */
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт без подложки ============ */
+@media screen and (max-width:1080px){
+  #contact .m-copyright{
+    
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    box-shadow:none;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: анимации «Щели» и переходов (01 + B) ============ */
+@media screen and (max-width:1080px){
+  .m-slit{ overflow:visible !important; }
+  .m-slit-menu a{ transition:opacity .2s ease; }
+  .m-slit-menu a.active::after{ content:none; }
+  .m-slit-accent{
+    position:absolute; left:0; bottom:10px; width:22px; height:1px; border-radius:1px;
+    background:rgba(103,232,249,.85); box-shadow:0 0 10px rgba(103,232,249,.55);
+    transform-origin:center center; pointer-events:none; opacity:0;
+    will-change:transform,opacity;
+  }
+  .mtr-inner{  transform-origin:center center; }
+  #contact .mtr-inner{ display:flex; flex-direction:column; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: плавность переходов ============ */
+@media screen and (max-width:1080px){
+  .mtr-inner{
+    
+    will-change:transform, opacity, filter;
+  }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: плавность переходов (v2) ============ */
+@media screen and (max-width:1080px){
+  .mtr-inner{ transition:transform .22s ease-out, opacity .22s ease-out, filter .22s ease-out; }
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: равные отступы в «Щели» ============ */
+@media screen and (max-width:1080px){
+  .m-slit-menu{ column-gap:0; }
+  .m-slit-menu li{
+    flex:0 0 auto; width:auto; padding:0 clamp(14px, 4vw, 20px);
+    justify-items:center;
+  }
+  .m-slit-menu::before, .m-slit-menu::after{
+    flex:0 0 calc(50vw - 46px);
+  }
+}
+
+/* ============ Плавность на мобилке: только композитные свойства ============ */
+@media (max-width:1080px){
+  .mtr-inner{
+    will-change:transform, opacity;
+    transition:none;
+  }
+  /* нижняя панель: убираем пересчёт backdrop-filter на каждом кадре скролла */
+  .m-slit{
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.94) 34%, #08090d 68%) !important;
+  }
+  .m-scrollbar i{
+    top:0; will-change:transform;
+    transition:none;
+  }
+}
+
+/* ============ Мягкое перетекание подписей в «Щели» ============ */
+@media (max-width:1080px){
+  .m-slit-menu a{
+    display:inline-block; transform-origin:center bottom;
+    transition: color .34s cubic-bezier(.4,0,.2,1), opacity .34s cubic-bezier(.4,0,.2,1),
+                transform .34s cubic-bezier(.4,0,.2,1) !important;
+  }
+  .m-slit-menu a.active{ transform: translateY(-1px); }
+}
+
+/* ===== МИНИМАЛЬНЫЙ КЕГЛЬ (мобильный) =====
+   То же самое для мобильной вёрстки: там подписи были 8.5-10px. Поднимаем
+   мелкие подписи, чипы и списки описаний; крупный текст не трогаем. */
+@media screen and (max-width:1080px){
+  html body #mainContent .project-tags .tag{ font-size:12px; }
+  html body #mainContent .hero-badge span{ font-size:12px; }
+  html body #mainContent .exp-date{ font-size:12px; }
+  html body #mainContent .timeline-duration{ font-size:12px; }
+  html body #mainContent .exp-location span{ font-size:12px; }
+  html body #mainContent .edu-year{ font-size:12px; }
+  html body #mainContent .contact-card .card-body h3{ font-size:12px; }
+  html body #mainContent .avail-status span{ font-size:12px; }
+  html body #mainContent .stat-label{ font-size:12px; }
+  html body #mainContent .m-copyright{ font-size:12px; }
+  html body #mainContent .responsibilities h4{ font-size:12px; }
+  html body #mainContent .item-desc, html body #mainContent .resp-tag, html body #mainContent .project-role{ font-size:12.4px; line-height:1.55; }
+}
+
+/* ===== МОБИЛЬНЫЙ HERO: ОБЕ КНОПКИ В ОДНУ СТРОКУ =====
+   Раньше сетка 1fr 1fr держала secondary и ghost во второй строке; после удаления
+   secondary кнопка скачивания осталась во второй колонке и уезжала вправо.
+   Теперь строка: пилюля + текстовая ссылка, обе центрируются как группа.
+   Размеры сжаты clamp-ами, чтобы «Скачать PDF» не переносилось на 320-360px. */
+@media screen and (max-width:768px){
+  html body #hero .hero-actions{
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(8px, 2.6vw, 14px);
+  }
+  html body #hero .hero-actions .btn-primary{
+    /* кнопки по контенту: ни растяжения, ни лимитов ширины —
+       пара центрируется как группа, лишнего воздуха внутри пилюли нет */
+    flex:0 0 auto; min-width:180px; width:auto; max-width:none;
+    padding:13px clamp(16px, 4.6vw, 26px);
+    font-size:clamp(12.5px, 3.6vw, 14.5px);
+  }
+  html body #hero .hero-actions .btn-ghost{
+    flex:0 0 auto; width:auto;
+    white-space:nowrap;
+    font-size:clamp(11.5px, 3.3vw, 14px);
+  }
+}
+
+@media screen and (max-width:1080px){
+  html body #hero .hero-actions .btn-ghost{
+    min-height:44px; display:inline-flex; align-items:center;
+  }
+  html body #hero .hero-actions .btn-primary{ min-height:44px; }
+  /* кликабельная зона заголовка проекта без сдвига вёрстки */
+  html body .project-title a{
+    display:inline-flex; align-items:center;
+    padding-block:12px; margin-block:-12px;
+  }
+  html body .overlay-close{ min-width:44px; min-height:44px; }
+  html body .m-slit-menu li a{
+    display:flex; align-items:center; justify-content:center;
+    height:56px; width:100%;
+  }
+}
+
+/* ===== МОБИЛКА: СКРОЛЛБАР И ПОДПИСИ КОНТАКТОВ =====
+   На Android Chrome кастомный ::-webkit-scrollbar из base.css даёт постоянную
+   полосу прокрутки — на телефоне она висит поверх и мылит картинку перехода.
+   Там достаточно нативного оверлейного скролла. */
+/* скроллбар на мобиле — нативный: стилизация ::-webkit-scrollbar теперь только на десктопе (base.css) */
+
+/* Подписи под ссылками в контактах были тем же белым, что и сами ссылки —
+   из-за этого строка сливалась. Подписи уводим в muted и на шаг мельче. */
+@media screen{
+  html body #contact .card-sub{
+    color: var(--ink-3, #7b8794);
+    -webkit-text-fill-color: var(--ink-3, #7b8794);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+@media screen and (min-width:1081px){
+  html body #contact .card-sub{ font-size: 12.5px; }
+}
+
+/* Мобильный wildcard "#contact .contact-card *" ставит -webkit-text-fill-color:#fff
+   с !important. Цвет (color) он не перебивает, а вот заливку текста — да, поэтому
+   подписи и ярлыки рендерились белыми при сером color. Возвращаем им muted и в fill. */
+@media screen and (max-width:1080px){
+  html body #contact .card-body h3,
+  html body #contact .card-sub{
+    color: #7b8794;
+    -webkit-text-fill-color: #7b8794;
+  }
+  html body #contact .card-link{ -webkit-text-fill-color: #fff; }
+}
+
+/* тап-зона 44px без сдвига текста: переключатель языка остаётся на линии
+   заголовка, а увеличивается только область нажатия (псевдоэлемент). */
+@media screen and (max-width:1080px){
+  html body .language-switcher button,
+  html body .language-switcher a,
+  html body .language-switcher .lang{ position:relative; }
+  html body .language-switcher button::before,
+  html body .language-switcher a::before,
+  html body .language-switcher .lang::before{
+    content:""; position:absolute;
+    left:50%; top:50%; transform:translate(-50%,-50%);
+    width:44px; height:44px;
+  }
+}
+
+/* линия языка на линии хедера: линия .site-header::after проходит по низу
+   заголовка (top:20px от 14px). У переключателя она висела на 4px ниже —
+   убираем этот зазор отступом снизу, не двигая сам текст. */
+@media screen and (max-width:1080px){
+  html body .language-switcher button,
+  html body .language-switcher a,
+  html body .language-switcher .lang{ padding:0 3px 2px; }
+  html body .language-switcher .active::after,
+  html body .language-switcher [aria-current]::after,
+  html body .language-switcher button.active::after{ bottom:0; }
+}
+
+/* секции на мобиле — свои скроллеры (overflow-y:auto) со своей полосой-индикатором
+   .m-scrollbar. Нативная вертикальная полоса при переключении раздела вспыхивала
+   поверх кадра: после того как кастомный ::-webkit-scrollbar остался только на
+   десктопе, у секций стали видны системные полосы. Убираем их, индикатор остаётся. */
+@media screen and (max-width:1080px){
+  html body .landing-section{ scrollbar-width:none; -ms-overflow-style:none; }
+  html body .landing-section::-webkit-scrollbar{ width:0; height:0; display:none; }
+}
+
+/* маркер-слот по центру ленты: линия не ездит за пунктом, а стоит на месте,
+   и под неё подъезжает список. Меньше движения — понятнее механика, и нет
+   рассинхрона между линией и пунктом. */
+@media screen and (max-width:1080px){
+  html body .m-slit .m-slit-accent{
+    left:50%; right:auto;
+    transform:translateX(-50%);
+    opacity:1; will-change:auto;
+    width:26px;
+  }
+  /* пункт, стоящий под маркером, подсвечивается — это и есть выбор */
+  
+  html body .m-slit-menu a.active::after{ content:none; }
+}
+
+/* подсветку даёт только пункт под маркером (.is-center). .active остаётся
+   для aria-current и для состояния раздела, но не красит текст — иначе при
+   расхождении подсвечивались два пункта сразу. */
+@media screen and (max-width:1080px){
+  html body .m-slit-menu a.active{
+    color:rgba(232,240,248,.5);
+    text-shadow:none;
+  }
+}
+
+/* приоритет подсветки: пункт под маркером белый, даже если у него же класс
+   .active (правило .active выше гасит цвет и перебивало подсветку) */
+@media screen and (max-width:1080px){
+  html body .m-slit-menu a.is-center,
+  html body .m-slit-menu a.is-center.active{
+    color:#fff;
+    text-shadow:0 0 16px rgba(103,232,249,.22);
+  }
+}

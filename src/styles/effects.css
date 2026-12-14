@@ -1,0 +1,270 @@
+/* ============================================================================
+   SLOT · EFFECTS (designer, task-7)
+   FX-1…FX-8 из docs/refactor/effects-spec.md. Только transform/opacity/состояние;
+   без blur/backdrop/mix-blend, без анимаций filter/box-shadow, без новых
+   полноэкранных слоёв и бесконечных циклов.
+   Слот в сборке: после 40-deck.css, до 50-mobile / 60-overrides / 70-lite / 80-print.
+   Гварды lite/reduced/print — в конце файла (порядком + точечный !important).
+   ============================================================================ */
+
+:root{
+  --fx-ease: cubic-bezier(.22, 1, .36, 1);      /* enter / settle (как deck и барабан) */
+  --fx-ease-out: cubic-bezier(.2, .8, .2, 1);   /* UI-шаг */
+  --fx-hover: 180ms;
+  --fx-head: 260ms;
+  --fx-content: 340ms;
+  --fx-delay: 70ms;
+  --fx-hero-item: 300ms;
+  --fx-hero-title: 420ms;
+  --fx-zoom: 600ms;
+}
+
+/* ---------- FX-7. tabular-nums (все устройства; в т.ч. печать) ---------- */
+html.fx-ready .status-value,
+html.fx-ready .exp-year,
+html.fx-ready .exp-date,
+html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
+
+/* ---------- FX-1. прогресс-линия скролла: 1px, верхняя кромка ---------- */
+.fx-progress{ display:none; }
+@media screen and (min-width:1081px){
+  .fx-progress{
+    display:block; position:fixed; left:0; right:0; top:0; height:1px; z-index:60;
+    pointer-events:none; background:rgba(255,255,255,.06);
+  }
+  .fx-progress > i{
+    display:block; height:100%; background:var(--accent); opacity:.9;
+    transform-origin:0 50%; transform:scaleX(0);
+  }
+}
+
+/* ---------- FX-2. появление секций: header → content, один раз (IO) ---------- */
+@media screen and (min-width:1081px){
+  /* Заголовок: opacity+translate (малая площадь). Контент: ТОЛЬКО transform.
+     Опыт: opacity на большом блоке (сетка секции ~1180×600) заставляет Chrome
+     растеризовать его отдельным слоем в момент старта reveal → длинный кадр
+     (183–200 мс) поверх deck-перехода. Transform-only — 0 кадров >33 мс. */
+  /* 2D translateY (не translate3d): статический 3D-transform навсегда промотирует
+     крупный блок в отдельный слой (+7 слоёв и ~60 МБ VRAM в покое до reveal).
+     Во время анимации слой создаётся сам и снимается, когда transform:none. */
+  html.fx-ready .landing-section.fx-reveal > .section-header{ opacity:0; transform:translateY(10px); }
+  html.fx-ready .landing-section.fx-reveal > :not(.section-header){ transform:translateY(16px); }
+
+  html.fx-ready .landing-section.fx-reveal.is-revealed > .section-header{
+    opacity:1; transform:none;
+    transition:opacity var(--fx-head) var(--fx-ease), transform var(--fx-head) var(--fx-ease);
+  }
+  html.fx-ready .landing-section.fx-reveal.is-revealed > :not(.section-header){
+    transform:none;
+    transition:transform var(--fx-content) var(--fx-ease) var(--fx-delay);
+  }
+}
+
+/* ---------- FX-3. стаггер загрузки героя (L0; аватар и h1 не гасим — LCP) ---------- */
+@media screen and (min-width:1081px){
+  html.fx-hero:not(.fx-entered) #hero .hero-badge,
+  html.fx-hero:not(.fx-entered) #hero .hero-subtitle,
+  html.fx-hero:not(.fx-entered) #hero .hero-description,
+  html.fx-hero:not(.fx-entered) #hero .hero-stats,
+  html.fx-hero:not(.fx-entered) #hero .hero-actions{ opacity:0; transform:translateY(8px); }
+  html.fx-hero:not(.fx-entered) #hero .hero-title{ transform:translateY(14px); } /* БЕЗ opacity */
+
+  html.fx-entered #hero .hero-badge{
+    opacity:1; transform:none;
+    transition:opacity var(--fx-hero-item) var(--fx-ease) 0ms, transform var(--fx-hero-item) var(--fx-ease) 0ms;
+  }
+  html.fx-entered #hero .hero-title{
+    transform:none;
+    transition:transform var(--fx-hero-title) var(--fx-ease) 40ms;
+  }
+  html.fx-entered #hero .hero-subtitle{
+    opacity:1; transform:none;
+    transition:opacity var(--fx-hero-item) var(--fx-ease) 100ms, transform var(--fx-hero-item) var(--fx-ease) 100ms;
+  }
+  html.fx-entered #hero .hero-description{
+    opacity:1; transform:none;
+    transition:opacity var(--fx-hero-item) var(--fx-ease) 140ms, transform var(--fx-hero-item) var(--fx-ease) 140ms;
+  }
+  html.fx-entered #hero .hero-stats{
+    opacity:1; transform:none;
+    transition:opacity 320ms var(--fx-ease) 180ms, transform 320ms var(--fx-ease) 180ms;
+  }
+  html.fx-entered #hero .hero-actions{
+    opacity:1; transform:none;
+    transition:opacity var(--fx-hero-item) var(--fx-ease) 230ms, transform var(--fx-hero-item) var(--fx-ease) 230ms;
+  }
+}
+
+/* ---------- FX-4 / FX-5 / FX-6 / FX-8: pointer-эффекты (desktop + fine pointer) ---------- */
+@media screen and (min-width:1081px) and (hover:hover) and (pointer:fine){
+  /* --- FX-4: hover баннера проекта (зум + кольцо + стрелка + осветление оверлея) --- */
+  html.fx-ready #projects .project-banner{ position:relative; }
+  html.fx-ready #projects .project-banner img{
+    transition:transform var(--fx-zoom) var(--fx-ease);
+    transform-origin:50% 50%;
+  }
+  html.fx-ready #projects .project-card:hover .project-banner img,
+  html.fx-ready #projects .project-card:focus-within .project-banner img{ transform:scale(1.04); }
+
+  /* затемняющий оверлей (градиент задан в 40-deck) на hover светлеет: 1 → .75 (~+11 % яркости) */
+  html.fx-ready #projects .project-banner::after{
+    opacity:1; transition:opacity var(--fx-hover) var(--fx-ease-out);
+  }
+  html.fx-ready #projects .project-card:hover .project-banner::after,
+  html.fx-ready #projects .project-card:focus-within .project-banner::after{ opacity:.75; }
+
+  /* кольцо-подсветка (opacity псевдоэлемента, не border-color) */
+  html.fx-ready #projects .project-banner::before{
+    content:''; position:absolute; inset:0; border-radius:inherit; z-index:3;
+    border:1px solid rgba(103,232,249,.38);
+    opacity:0; transition:opacity var(--fx-hover) var(--fx-ease-out);
+    pointer-events:none;
+  }
+  html.fx-ready #projects .project-card:hover .project-banner::before,
+  html.fx-ready #projects .project-card:focus-within .project-banner::before{ opacity:1; }
+
+  /* стрелка у названия проекта: сдвиг 2px (legacy-правило в 40-deck совместимо) */
+  html.fx-ready #projects .project-title a > i,
+  html.fx-ready #projects .project-title a > svg{
+    transition:transform var(--fx-hover) var(--fx-ease-out);
+  }
+  html.fx-ready #projects .project-card:hover .project-title a > i,
+  html.fx-ready #projects .project-card:hover .project-title a > svg,
+  html.fx-ready #projects .project-card:focus-within .project-title a > i,
+  html.fx-ready #projects .project-card:focus-within .project-title a > svg{
+    transform:translate3d(2px,-2px,0);
+  }
+
+  /* --- подъёмы карточек: было −5…−6px → −2px (решение lead 15.12); contact-card не трогаем (у него scale 1.02) --- */
+  html.fx-ready .advantage-card,
+  html.fx-ready .skill-category,
+  html.fx-ready .experience-card,
+  html.fx-ready .project-card,
+  html.fx-ready .tool-card,
+  html.fx-ready .education-card{
+    transition:transform .3s var(--fx-ease);
+  }
+  html.fx-ready .advantage-card:hover,
+  html.fx-ready .skill-category:hover,
+  html.fx-ready .experience-card:hover,
+  html.fx-ready .project-card:hover,
+  html.fx-ready .tool-card:hover,
+  html.fx-ready .education-card:hover{ transform:translateY(-2px); }
+
+  /* --- FX-5: спотлайт баннера (transform-ребёнок) --- */
+  html.fx-ready #projects .project-banner .fx-spot{
+    position:absolute; left:0; top:0; width:340px; height:340px; margin:-170px 0 0 -170px;
+    border-radius:50%; pointer-events:none; z-index:2; opacity:0;
+    transition:opacity var(--fx-hover) var(--fx-ease-out);
+    background:radial-gradient(closest-side, rgba(255,255,255,.10), rgba(255,255,255,.04) 55%, transparent 72%);
+    transform:translate(-999px,-999px); /* 2D: без promoted-слоя в покое */
+  }
+  html.fx-ready #projects .project-banner:hover .fx-spot,
+  html.fx-ready #projects .project-card:hover .project-banner .fx-spot{ opacity:1; }
+
+  /* --- FX-8: стрелки CTA + press (с сохранением magnetic translate) --- */
+  html.fx-ready #hero .hero-actions .btn{
+    transition:background-color .2s var(--fx-ease-out), border-color .2s var(--fx-ease-out), transform .3s var(--fx-ease);
+  }
+  html.fx-ready #hero .hero-actions .btn > i,
+  html.fx-ready #hero .hero-actions .btn > svg{
+    transition:transform 180ms var(--fx-ease-out);
+  }
+  html.fx-ready #hero .hero-actions .btn-primary:hover > i,
+  html.fx-ready #hero .hero-actions .btn-primary:hover > svg{ transform:translate3d(2px,0,0); }
+  html.fx-ready #hero .hero-actions .btn-ghost:hover > i,
+  html.fx-ready #hero .hero-actions .btn-ghost:hover > svg{ transform:translate3d(0,2px,0); }
+  html.fx-ready #hero .hero-actions .btn:active{
+    transform:translate(var(--mx,0px), var(--my,0px)) translateY(1px) scale(.985);
+  }
+
+  /* --- FX-6: тилт аватара: ±2° rotate + «плывучесть» 4px (вариант А, lead 15.12) --- */
+  /* 3D-тилт только пока курсор над аватаром (.is-tilting): в покое transform:none,
+     иначе постоянный promoted-слой. will-change тоже только в .is-tilting. */
+  html.fx-ready #hero .avatar-container.is-tilting{
+    transform: perspective(900px) translate3d(var(--fx-tx, 0px), var(--fx-ty, 0px), 0)
+               rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg));
+    transition: transform 180ms linear; will-change:transform;
+  }
+}
+
+/* ---------- Гварды: lite (мгновенно / без движения) ---------- */
+html.perf-lite .landing-section.fx-reveal > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+html.perf-lite.fx-hero #hero .hero-badge,
+html.perf-lite.fx-hero #hero .hero-title,
+html.perf-lite.fx-hero #hero .hero-subtitle,
+html.perf-lite.fx-hero #hero .hero-description,
+html.perf-lite.fx-hero #hero .hero-stats,
+html.perf-lite.fx-hero #hero .hero-actions,
+html.perf-lite.fx-hero.fx-entered #hero .hero-badge,
+html.perf-lite.fx-hero.fx-entered #hero .hero-title,
+html.perf-lite.fx-hero.fx-entered #hero .hero-subtitle,
+html.perf-lite.fx-hero.fx-entered #hero .hero-description,
+html.perf-lite.fx-hero.fx-entered #hero .hero-stats,
+html.perf-lite.fx-hero.fx-entered #hero .hero-actions{ opacity:1 !important; transform:none !important; transition:none !important; }
+html.perf-lite #hero .avatar-container{ transform:none !important; transition:none !important; }
+html.perf-lite #projects .project-banner .fx-spot{ display:none !important; }
+html.perf-lite #projects .project-banner img,
+html.perf-lite #projects .project-card:hover .project-banner img,
+html.perf-lite #projects .project-title a > i,
+html.perf-lite #projects .project-card:hover .project-title a > i{ transform:none !important; transition:none !important; }
+html.perf-lite #hero .hero-actions .btn:hover > i,
+html.perf-lite #hero .hero-actions .btn:active{ transform:none !important; }
+html.perf-lite #projects .project-card:hover,
+html.perf-lite .advantage-card:hover, html.perf-lite .skill-category:hover,
+html.perf-lite .experience-card:hover, html.perf-lite .tool-card:hover,
+html.perf-lite .education-card:hover{ transform:none !important; }
+html.perf-lite #projects .project-banner::before,
+html.perf-lite #projects .project-banner::after{ transition:none !important; }
+
+/* ---------- Гварды: prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html.fx-ready .landing-section.fx-reveal > *,
+  html.fx-ready .landing-section.fx-reveal.is-revealed > *{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  html.fx-hero #hero .hero-badge, html.fx-hero #hero .hero-title,
+  html.fx-hero #hero .hero-subtitle, html.fx-hero #hero .hero-description,
+  html.fx-hero #hero .hero-stats, html.fx-hero #hero .hero-actions{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  html.fx-ready #hero .avatar-container{ transform:none !important; transition:none !important; }
+  html.fx-ready #projects .project-banner .fx-spot{ display:none !important; }
+  html.fx-ready #projects .project-banner img,
+  html.fx-ready #projects .project-card:hover .project-banner img,
+  html.fx-ready #projects .project-card:focus-within .project-banner img,
+  html.fx-ready #projects .project-title a > i,
+  html.fx-ready #projects .project-card:hover .project-title a > i,
+  html.fx-ready #projects .project-title a > svg,
+  html.fx-ready #projects .project-card:hover .project-title a > svg,
+  html.fx-ready #hero .hero-actions .btn:hover > i,
+  html.fx-ready #hero .hero-actions .btn:hover > svg,
+  html.fx-ready #hero .hero-actions .btn:active{ transform:none !important; transition:none !important; }
+  html.fx-ready #projects .project-banner::before,
+  html.fx-ready #projects .project-banner::after{ transition:none !important; }
+  html.fx-ready .advantage-card, html.fx-ready .skill-category, html.fx-ready .experience-card,
+  html.fx-ready .project-card, html.fx-ready .tool-card, html.fx-ready .education-card,
+  html.fx-ready .advantage-card:hover, html.fx-ready .skill-category:hover,
+  html.fx-ready .experience-card:hover, html.fx-ready .project-card:hover,
+  html.fx-ready .tool-card:hover, html.fx-ready .education-card:hover{
+    transform:none !important; transition:none !important;
+  }
+}
+
+/* ---------- Гварды: выключатели (?fx=no-tilt,no-spot / html.fx-no-tilt, html.fx-no-spot) ---------- */
+html.fx-no-tilt #hero .avatar-container{ transform:none !important; transition:none !important; }
+html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
+
+/* ---------- Гварды: печать / PDF ---------- */
+@media print{
+  .fx-progress{ display:none !important; }
+  html.fx-ready .landing-section.fx-reveal > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+  html.fx-hero #hero .hero-badge, html.fx-hero #hero .hero-title,
+  html.fx-hero #hero .hero-subtitle, html.fx-hero #hero .hero-description,
+  html.fx-hero #hero .hero-stats, html.fx-hero #hero .hero-actions{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+  html.fx-ready #hero .avatar-container{ transform:none !important; }
+  html.fx-ready #projects .project-banner .fx-spot{ display:none !important; }
+  html.fx-ready #projects .project-banner::after{ opacity:1 !important; }
+}

@@ -20,7 +20,7 @@ window.BUGS.popup = (function () {
     el.innerHTML =
       '<div class="bug-popup-backdrop" data-close></div>' +
       '<div class="bug-popup-card">' +
-      '  <button type="button" class="bug-popup-close" data-close><i class="fas fa-times" aria-hidden="true"></i></button>' +
+      '  <button type="button" class="bug-popup-close" data-close><i class="icon" aria-hidden="true"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="#i-times"></use></svg></i></button>' +
       '  <h3 class="bug-popup-title"></h3>' +
       '  <p class="bug-popup-time"></p>' +
       '  <p class="bug-popup-breakdown"></p>' +

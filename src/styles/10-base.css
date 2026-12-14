@@ -1,0 +1,95 @@
+/* ============================================================================
+   10 · BASE
+   Reset, html/body, типографика по умолчанию, фокус, скроллбар, skip-link, sr-only.
+   ============================================================================ */
+
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-padding-top: 28px;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg-0);
+}
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* Hide the page until translations are applied (prevents EN flash on RU load).
+   Только до первого применения языка и без transition: раньше страница гасилась
+   через `transition: opacity .2s`, а класс снимается и при смене языка — из-за этого
+   каждое переключение RU -> EN -> RU «промигивало»: .2s → 0 → .2s. */
+html:not(.i18n-ready) body,
+html:not(.i18n-ready) body.landing-theme {
+    opacity: 0;
+    transition: none;
+}
+
+body.landing-theme {
+    font-family: var(--font-b);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; }
+
+::selection { background: rgba(56, 189, 248, .35); color: var(--ink); }
+
+:focus-visible {
+    outline: 2px solid var(--spec-2);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Scrollbar — только десктоп. На мобиле кастомный ::-webkit-scrollbar превращал
+   оверлейную полосу в постоянную: она висела поверх кадра при переходах.
+   Без стилизации Android использует нативную, которая появляется и исчезает. */
+@media (min-width: 1081px) {
+    ::-webkit-scrollbar { width: 11px; }
+    ::-webkit-scrollbar-track { background: var(--bg-0); }
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, .12);
+        border-radius: 999px;
+        border: 3px solid var(--bg-0);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .24); }
+}
+
+/* ===== SKIP LINK ===== */
+.skip-link {
+    position: fixed;
+    top: -80px;
+    left: 18px;
+    z-index: 3000;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--bg-1);
+    border: 1px solid var(--line-bright);
+    color: var(--ink);
+    text-decoration: none;
+    transition: top .25s var(--ease);
+}
+.skip-link:focus { top: 18px; }
+
+/* ===== SCREEN-READER / SEO TEXT =====
+   Текст есть в разметке (для поисковиков и скринридеров), но визуально
+   скрыт: не занимает место и не ломает вёрстку. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}

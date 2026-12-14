@@ -1,0 +1,54 @@
+/* ============================================================================
+   00 · TOKENS
+   Цвета, шрифты, радиусы, easing, служебные переменные.
+   Единственное место, где объявляются :root-переменные дизайн-системы.
+   ============================================================================ */
+
+/* ============================================================
+   SPATIAL LIQUID GLASS — a speculative UI for 10–15 years out
+   Depth, iridescent material, ambient light. No neon, no grid.
+   ============================================================ */
+
+/* ===== TOKENS ===== */
+:root {
+    --bg-0: #08090d;
+    --bg-1: #0d0f16;
+    
+    
+    
+
+    /* Iridescent spectrum (oil-film) */
+    --spec-1: #67e8f9;   /* cyan       */
+    --spec-2: #38bdf8;   /* sky        */
+    --spec-3: #34d399;   /* emerald    */
+    --spec-4: #cbd5e1;   /* silver     */
+    --ok: #57d9b8;
+
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-2: rgba(255, 255, 255, 0.09);
+    --line: rgba(255, 255, 255, 0.10);
+    --line-bright: rgba(255, 255, 255, 0.22);
+
+    --font-d: 'Unbounded', system-ui, sans-serif;
+    --font-b: 'Manrope', system-ui, sans-serif;
+
+    --r-xl: 30px;
+    --r-lg: 22px;
+    --r-md: 16px;
+
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --depth: 0 34px 70px -24px rgba(0, 0, 0, .72), 0 12px 30px -14px rgba(0, 0, 0, .55);
+
+    --angle: 0deg;
+    --px: 0;
+    --py: 0;
+}
+
+/* --- токены слоя десктопного деки (переопределяют базовые) --- */
+:root{
+  --r:18px;
+  --accent:#67e8f9;
+  --ink:#f2f6fb; --ink-2:#b6c1cf; --ink-3:#7b8794;
+  --line-soft:rgba(255,255,255,.08);
+  --font-m:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}

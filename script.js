@@ -28,7 +28,6 @@
         setupNavigation();
         setupClock();
         setupDustCanvas();
-        setupReveal();
         setupLighting();
         setupDurations();
         setupAvatarOverlay();
@@ -87,18 +86,18 @@
         else window.addEventListener('load', preloadLater, { once: true });
     }
 
-    // При переключении языка в него подгружаются глифы кириллицы (Unbounded/Manrope).
-    // Грузим их заранее и переключаемся только когда они готовы: иначе текст
-    // на мгновение показывается системным шрифтом и «перескакивает» по строкам.
+    // При переключении языка в него подгружаются глифы кириллицы (Jost/Manrope).
+    // Шрифты self-host: latin+cyrillic @font-face и preload — к моменту load кириллица
+    // уже загружена, поэтому прогрев резолвится сразу; если preload не сработал —
+    // дождёмся загрузки, чтобы текст не «перескакивал» системным шрифтом.
     const FONT_READY_MS = 800;
     let fontWarm = false;
 
     function warmLanguageFonts() {
         if (fontWarm || !document.fonts) return Promise.resolve();
         fontWarm = true;
-        const probes = ['16px Unbounded', '600 16px Unbounded', '16px Manrope', '600 16px Manrope'];
-        // Кириллица отсутствует в латинском subset'е, поэтому браузер вынужден
-        // запросить нужные fonts.gstatic.com-файлы.
+        const probes = ['16px Jost', '600 16px Jost', '16px Manrope', '600 16px Manrope'];
+        // Кириллица (їж) входит в cyrillic-сабсет обоих семейств (см. @font-face в index.html).
         const loads = probes.map(f => (document.fonts.load(f, 'їж').then(r => r && r.length) || Promise.resolve()).catch(() => 0));
         return Promise.race([
             Promise.all(loads),
@@ -380,7 +379,9 @@
         let W = 0, H = 0;
         let particles = [];
         let rafId = null;
+        let timerId = null;
         let lastT = 0;
+        let lastDraw = 0;
 
         const SPEC = [
             { hex: '#67e8f9', rgba: 'rgba(103,232,249,' },
@@ -484,70 +485,99 @@
         // пыль — самый дорогой слой: полноэкранный canvas перерисовывается каждый кадр.
         // Даём снаружи ручку, чтобы перевести её в «редкий» режим.
         let dustStopped = false;
+
+        function isLite() { return root.classList.contains('perf-lite'); }
+
+        // ПЕРФ (замеры runtime): непрерывный rAF-цикл (60 вызовов/с) сам по себе гоняет
+        // полный кадр: BeginMainFrame + софт-композит на CPU-композитинге. Поэтому кадры
+        // планируем таймером и просим rAF только под сам кадр:
+        //  - тихий режим (perf-lite): пыль живая, но ≈9 fps (2–4 кадра/с на CPU-композитинге
+        //    в разы дешевле, чем 30 fps × полный композит);
+        //  - L0: 30 fps — пыль дрейфует по 0.05–0.15 px за кадр, движение то же по скорости.
+        // Интервал вычитает один vsync: setTimeout ждёт остаток, rAF добирает кадр.
+        const L0_INTERVAL = 34;    // ≈30 fps
+        const LITE_INTERVAL = 112; // ≈9 fps
+        function frameInterval() { return isLite() ? LITE_INTERVAL : L0_INTERVAL; }
+
+        function clearScheduled() {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            if (timerId) { clearTimeout(timerId); timerId = null; }
+        }
+
+        function schedule() {
+            if (dustStopped || REDUCED || rafId || timerId || document.hidden) return;
+            const elapsed = lastDraw ? performance.now() - lastDraw : 0;
+            // −9 мс: таймер срабатывает уже после ближайшего vsync, поэтому rAF добирает
+            // следующий кадр (60 Гц → 30 fps в L0 и ≈8.6 fps в lite), а не текущий.
+            const wait = Math.max(0, frameInterval() - 9 - elapsed);
+            timerId = setTimeout(() => {
+                timerId = null;
+                if (dustStopped || REDUCED || document.hidden) return;
+                rafId = requestAnimationFrame(loop);
+            }, wait);
+        }
+
+        function loop(t) {
+            rafId = null;
+            if (dustStopped || REDUCED) return;
+            const dt = lastT ? Math.min(80, t - lastT) / 16.667 : 1;
+            lastT = t;
+            lastDraw = t;
+            draw(t, dt);
+            schedule();
+        }
+
+        function reschedule() {
+            clearScheduled();
+            if (dustStopped || REDUCED) return;
+            lastT = 0;
+            lastDraw = 0;
+            schedule();
+        }
+
         window.__dustStop = function () {
             dustStopped = true;
-            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            clearScheduled();
         };
         window.__dustResume = function () {
             if (!dustStopped) return;
             dustStopped = false;
             lastT = 0;
-            if (!rafId) rafId = requestAnimationFrame(loop);
+            lastDraw = 0;
+            if (!REDUCED) schedule();
         };
-
-        // 30 кадров в секунду достаточно: пыль дрейфует по 0.05–0.15 px за кадр.
-        // Это вдвое меньше отрисовок и upload'ов текстуры canvas.
-        let lastDraw = 0;
-        function loop(t) {
-            if (t - lastDraw < 32) { rafId = requestAnimationFrame(loop); return; }
-            const dt = lastT ? Math.min(50, t - lastT) / 16.667 : 1;
-            lastT = t;
-            lastDraw = t;
-            draw(t, dt);
-            if (dustStopped) { rafId = null; return; }
-            rafId = requestAnimationFrame(loop);
-        }
 
         resize();
         if (REDUCED) {
             draw(0, 1); // single static frame
         } else {
-            rafId = requestAnimationFrame(loop);
+            schedule();
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden) {
-                    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+                    clearScheduled();
                     lastT = 0;
-                } else if (!rafId) {
-                    rafId = requestAnimationFrame(loop);
+                    lastDraw = 0;
+                } else if (!dustStopped) {
+                    schedule();
                 }
             });
+            // auto-lite включается после загрузки (adaptToWeakGpu): перепланируем кадры
+            // под 9 fps, как только на <html> появился/снялся класс perf-lite.
+            if ('MutationObserver' in window) {
+                let wasLite = isLite();
+                new MutationObserver(() => {
+                    const nowLite = isLite();
+                    if (nowLite === wasLite) return;
+                    wasLite = nowLite;
+                    reschedule();
+                }).observe(root, { attributes: true, attributeFilter: ['class'] });
+            }
         }
 
         window.addEventListener('resize', () => {
             resize();
-            if (REDUCED) draw(0, 1);
-        });
-    }
-
-    /* ==================== REVEAL ON SCROLL ==================== */
-
-    function setupReveal() {
-        if (REDUCED || !('IntersectionObserver' in window)) return;
-        const cards = document.querySelectorAll(
-            '.advantage-card, .education-card, .contact-card, .availability-card, .skill-category, .tool-card, .project-card, .experience-card'
-        );
-
-        const observer = new IntersectionObserver((entries, obs) => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-            }
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-        cards.forEach(card => {
-            card.classList.add('reveal');
-            observer.observe(card);
+            if (REDUCED) { draw(0, 1); }
+            else { lastT = 0; lastDraw = 0; reschedule(); }
         });
     }
 
@@ -558,31 +588,10 @@
 
         let px = 0, py = 0;
 
-        window.addEventListener('pointermove', e => {
-            px = e.clientX;
-            py = e.clientY;
-        }, { passive: true });
-
-        // Ambient rotation of the iridescent border + background parallax.
-        // Визуал тот же, но --angle больше не пишется 60 раз в секунду в покое:
-        // пока двигается курсор — полная скорость (как раньше), без движения — плавный
-        // дрейф с редкими шагами, в скрытой вкладке — на паузе.
-        const FULL_MS = 1200;
-        const IDLE_STEP = 250;   // мс между шагами дрейфа в покое
-        const STEP = 0.24;       // 0.015°/мс × 16 мс — шаг кадра (≈24 с на оборот)
-        let lastMove = performance.now();
-        let angle = 0;
-
-        window.addEventListener('pointermove', () => {
-            lastMove = performance.now();
-        }, { passive: true });
-
-        // ПЕРФ: раньше каждый кадр писались :root-переменные --px/--py/--angle.
-        // Запись в :root инвалидирует стили всех, кто читает var() (на слабом CPU это
-        // главный источник пересчёта стилей при движении курсора), а смена --angle
-        // пересобирает conic-gradient у каждого .glass::before.
-        // Теперь parallax пишется прямо на 4 элемента сцены, а --angle обновляется
-        // только когда угол реально сдвинулся на 0.3° — на 24-секундном обороте это невидимо.
+        // Параллакс фоновой сцены: inline translate на 4 элементах сцены (без :root-переменных).
+        // Дрейф аврор — CSS transform-анимации (compositor-only). Запись --angle убрана:
+        // потребителей в CSS нет (.glass::before/.avatar-glow удалены css-arch, task-6),
+        // поэтому и idle-цикла в покое больше нет — rAF только на движение курсора.
         const PARALLAX = [
             ['.aurora-a', 30],
             ['.aurora-b', -22],
@@ -590,22 +599,12 @@
             ['#dustCanvas', 10]
         ].map(([sel, k]) => [document.querySelector(sel), k]).filter(p => p[0]);
 
-        let angleApplied = -999;
         let pxApplied = 999;
         let pyApplied = 999;
+        let rafId = 0;
+        function isLite() { return root.classList.contains('perf-lite'); }
 
-        function ambient(ts) {
-            // В тихом режиме фон замирает полностью: ни --angle, ни параллакса.
-            // Иначе каждый кадр инвалидирует стили карточек и заставляет GPU
-            // перерисовывать всю страницу — на Retina это главный пожиратель кадров.
-            if (root.classList.contains('perf-lite')) return;
-            const moving = performance.now() - lastMove < FULL_MS;
-            angle = (angle + (moving ? STEP : STEP * IDLE_STEP / 16.7)) % 360;
-            if (Math.abs(angle - angleApplied) >= 0.3) {
-                angleApplied = angle;
-                root.style.setProperty('--angle', angle.toFixed(2) + 'deg');
-            }
-
+        function paintParallax() {
             const nx = (px / window.innerWidth) * 2 - 1;
             const ny = (py / window.innerHeight) * 2 - 1;
             if (Math.abs(nx - pxApplied) > 0.002 || Math.abs(ny - pyApplied) > 0.002) {
@@ -615,21 +614,21 @@
                     el.style.translate = (nx * k).toFixed(2) + 'px ' + (ny * k).toFixed(2) + 'px';
                 }
             }
-
-            if (moving) requestAnimationFrame(ambient);
-            else setTimeout(() => requestAnimationFrame(ambient), IDLE_STEP);
         }
-        requestAnimationFrame(ambient);
 
-        // Per-card specular highlight (local coords).
-        document.querySelectorAll('.glass').forEach(card => {
-            card.addEventListener('pointermove', e => {
-                if (root.classList.contains('perf-lite')) return;
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--lx', (((e.clientX - r.left) / r.width) * 100).toFixed(2) + '%');
-                card.style.setProperty('--ly', (((e.clientY - r.top) / r.height) * 100).toFixed(2) + '%');
+        // Параллакс обновляется только по движению курсора; в покое rAF-цикла нет.
+        window.addEventListener('pointermove', e => {
+            px = e.clientX;
+            py = e.clientY;
+            if (isLite()) return;
+            if (!rafId) rafId = requestAnimationFrame(() => {
+                rafId = 0;
+                if (!isLite()) paintParallax();
             });
-        });
+        }, { passive: true });
+
+        // Первый кадр — как раньше: начальная позиция параллакса (курсор 0,0); в lite не трогаем.
+        if (!isLite()) requestAnimationFrame(paintParallax);
 
         // Magnetic buttons.
         document.querySelectorAll('.btn').forEach(btn => {
@@ -928,7 +927,7 @@
 
         function open() {
             lastFocus = document.activeElement;
-            overlayImage.src = avatar.currentSrc || avatar.src;
+            overlayImage.src = avatar.getAttribute('data-overlay-src') || avatar.currentSrc || avatar.src;
             overlay.classList.remove('closing');
             overlay.classList.add('active');
             // подложка сразу непрозрачная и без CSS-перехода: гаснет только вручную, в такт морфу
@@ -1815,11 +1814,15 @@
     function start() {
         // Скользящее окно из последних 40 кадров. Раньше ждали 45 кадров и две серии подряд —
         // на маке это ~4 секунды, за которые пользователь успевал проскочить 5 разделов.
+        // ПЕРФ: монитор кадров нужен только на старте. Раньше он крутился rAF-циклом 60/с
+        // весь сеанс (в L0 это лишние ~60 rAF/с в покое и +время main-thread). Если за 8 с
+        // кадры стабильные — выключаем; на слабой машине lite включится за первые 1–2 с.
+        var AUTO_LITE_MS = 8000;
         var buf = [], last = 0, bad = 0, done = false, n = 0, t0 = performance.now();
         function tick(t) {
             if (done) return;
             requestAnimationFrame(tick);
-            if (document.hidden) { buf.length = 0; last = 0; return; }
+            if (document.hidden) { buf.length = 0; last = 0; t0 = performance.now(); return; }
             if (last) buf.push(t - last);
             last = t;
             if (buf.length > 24) buf.shift();
@@ -1831,6 +1834,7 @@
             var p75 = s[Math.floor((s.length - 1) * 0.75)];
             if (med > 28 || p75 > 26) { enable(); done = true; return; }   // явно плохо - сразу
             if (med > 21) { if (++bad >= 2) { enable(); done = true; } } else bad = 0;
+            if (!done && performance.now() - t0 > AUTO_LITE_MS) done = true; // кадры стабильные — монитор больше не нужен
         }
         requestAnimationFrame(tick);
     }

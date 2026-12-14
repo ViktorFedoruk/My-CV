@@ -80,6 +80,20 @@
     /* движение задаёт JS (процедурное, плавное) */
 }
 
+/* ПЕРФ: бесконечные анимации жука (лапки ×6, глаза, зрачки, усики, тело, приседания)
+   не должны крутиться, когда триггер скрыт (вне вьюпорта контактов / до появления),
+   в тихом режиме (html.perf-lite) и при reduced-motion.
+   В обычном режиме, пока жук видим (.show), всё работает как раньше. */
+.bug-trigger:not(.show) .bug-leg,
+.bug-trigger:not(.show) .bug-body,
+.bug-trigger:not(.show) .bug-eye,
+.bug-trigger:not(.show) .bug-eye .pupil,
+.bug-trigger:not(.show) .bug-antennae span,
+html.perf-lite .bug-trigger,
+html.perf-lite .bug-trigger * {
+    animation-play-state: paused !important;
+}
+
 /* ---------- Слой (блокирует инпут фоновой страницы во время игры) ---------- */
 .bug-layer {
     position: fixed;
@@ -861,6 +875,7 @@
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+    .bug-trigger, .bug-trigger * { animation: none !important; }
     .bug-toast { transition: none; }
     .bug-counter.bump { animation: none; }
     .bug-particle { animation: none; }
