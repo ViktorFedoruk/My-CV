@@ -10,9 +10,13 @@ window.BUGS.entry = (function () {
   var APPEAR_MS = 2000;   // задержка появления триггера после входа в контакты
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // тихий режим (perf-lite): включается/снимается классом на <html> (auto-lite, ?lite=1)
+  function isLite() { return document.documentElement.classList.contains('perf-lite'); }
+
   var contacts = null;
   var trigger = null;
   var rafId = null;
+  var loopTimer = null;
   var lastT = 0;
   var cursor = { x: -1000, y: -1000 };
   var appearTimer = null;
@@ -93,6 +97,7 @@ window.BUGS.entry = (function () {
 
   var trig = {
     rafId: null,
+    timerId: null,
     lastT: 0,
     x: 0, y: 0, rot: 0,
     tx: 0, ty: 0, trot: 0,
@@ -105,7 +110,7 @@ window.BUGS.entry = (function () {
   function startTriggerAnim() {
     // Процедурный цикл (ходьба/приседания) живёт, пока триггер показан (.show),
     // в том числе в тихом режиме; при reduced-motion не запускаем.
-    if (REDUCED || trig.rafId) return;
+    if (REDUCED || trig.rafId || trig.timerId) return;
     if (!trigger || !trigger.classList.contains('show')) return;
     trig.lastT = 0;
     trig.rafId = requestAnimationFrame(triggerLoop);
@@ -113,6 +118,7 @@ window.BUGS.entry = (function () {
 
   function stopTriggerAnim() {
     if (trig.rafId) { cancelAnimationFrame(trig.rafId); trig.rafId = null; }
+    if (trig.timerId) { clearTimeout(trig.timerId); trig.timerId = null; }
     trig.x = trig.y = trig.rot = 0;
     trig.tx = trig.ty = trig.trot = 0;
     trig.timer = 0;
@@ -126,10 +132,26 @@ window.BUGS.entry = (function () {
   }
 
   function triggerLoop(t) {
+    trig.rafId = null;
     var dt = trig.lastT ? Math.min(50, t - trig.lastT) / 1000 : 1 / 60;
     trig.lastT = t;
     updateTrigger(dt);
-    trig.rafId = requestAnimationFrame(triggerLoop);
+    scheduleTriggerNext();
+  }
+
+  // В lite процедурный цикл идёт ~30 fps (таймер + rAF): на CPU-композитинге каждый
+  // кадр — полный композит, и 60 fps ради 35-пиксельного жука не нужны; в L0 — 60 fps.
+  function scheduleTriggerNext() {
+    if (REDUCED || !trigger || !trigger.classList.contains('show')) return;
+    if (isLite()) {
+      trig.timerId = setTimeout(function () {
+        trig.timerId = null;
+        if (!trigger || !trigger.classList.contains('show')) return;
+        trig.rafId = requestAnimationFrame(triggerLoop);
+      }, 24);
+    } else {
+      trig.rafId = requestAnimationFrame(triggerLoop);
+    }
   }
 
   function updateTrigger(dt) {
@@ -291,15 +313,32 @@ window.BUGS.entry = (function () {
 
   function stopLoop() {
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+  }
+
+  // В lite игровой цикл идёт ~30 fps (таймер + rAF): стабильные 30 кадров на
+  // CPU-композитинге читаются ровнее, чем «20–30» с рывками, и вдвое дешевле
+  // для GPU-процесса; в L0 (GPU-композитинг) — прежние 60 fps.
+  function scheduleLoopNext() {
+    if (isLite()) {
+      loopTimer = setTimeout(function () {
+        loopTimer = null;
+        rafId = requestAnimationFrame(loop);
+      }, 24);
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
   }
 
   function loop(t) {
+    rafId = null;
+    if (!state.runtime.layerActive) return;
     var dt = lastT ? Math.min(50, t - lastT) / 1000 : 1 / 60;
     lastT = t;
-    if (!document.hidden && state.runtime.layerActive) {
+    if (!document.hidden) {
       overlay.step(dt, cursor);
     }
-    rafId = requestAnimationFrame(loop);
+    if (state.runtime.layerActive) scheduleLoopNext();
   }
 
   if (document.readyState === 'loading') {

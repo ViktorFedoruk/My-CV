@@ -323,3 +323,5 @@
 @media (prefers-reduced-motion: reduce){ .cursor-glow{ display:none !important; } }
 @media print{ .cursor-glow{ display:none; } }
 @media (max-width:1080px){ .cursor-glow{ display:none; } }
+/* в lite во время пасхалки «фонарик» скрыт: у игры свой прицел и мухобойка */
+html.perf-lite .bugs-active .cursor-glow{ display:none !important; }

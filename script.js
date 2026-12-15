@@ -1767,12 +1767,19 @@
 
     var gx = innerWidth / 2, gy = innerHeight / 2;
     var tx = gx, ty = gy, raf = 0, last = 0, visible = false;
+    // в lite во время пасхалки «фонарик» не нужен: у игры свой прицел/мухобойка,
+    // а лишний слой и rAF на каждое движение мыши на CPU-композитинге только мешают
+    function gameLite() {
+        return document.documentElement.classList.contains('perf-lite') &&
+            document.body.classList.contains('bugs-active');
+    }
 
     function place() {
         glow.style.transform = 'translate3d(' + (gx - HALF).toFixed(1) + 'px,' + (gy - HALF).toFixed(1) + 'px,0)';
     }
     // экспоненциальное сглаживание по времени кадра: одинаково на 60 и 120 Гц
     function frame(now) {
+        if (gameLite()) { raf = 0; last = 0; return; }
         var dt = Math.min(48, last ? now - last : 16) / 1000;
         last = now;
         var a = 1 - Math.exp(-K * dt);
@@ -1790,6 +1797,7 @@
 
     window.addEventListener('pointermove', function (e) {
         tx = e.clientX; ty = e.clientY;
+        if (gameLite()) { if (visible) hide(); return; }
         if (!visible) show();
         if (!raf) raf = requestAnimationFrame(frame);
     }, { passive: true });

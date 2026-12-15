@@ -6,6 +6,7 @@ window.BUGS.overlay = (function () {
   'use strict';
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isLite() { return document.documentElement.classList.contains('perf-lite'); }
   var BASE = 30;        // базовый размер жука (px, +25%)
   var MIN_DIST = 40;    // мин. дистанция между жуками при спавне
   var SPLIT_SHAKE = 340; // мс: дрожь жука перед раздвоением
@@ -53,6 +54,11 @@ window.BUGS.overlay = (function () {
     layer.setAttribute('aria-hidden', 'false');
     document.body.appendChild(layer);
     document.body.style.overflow = 'hidden'; // блокируем скролл фона во время игры
+    // флаг для CSS/JS: во время игры в lite прячем «фонарик» курсора (лишний слой и rAF)
+    document.body.classList.add('bugs-active');
+    // в lite пыль (9 fps, свой rAF-цикл) на время игры ставим на паузу: меньше
+    // конкурирующих кадров, ровнее 30 fps; после игры возвращается
+    if (isLite() && window.__dustStop) window.__dustStop();
 
     hudEl = document.createElement('div');
     hudEl.className = 'bug-hud-bottom';
@@ -247,25 +253,27 @@ window.BUGS.overlay = (function () {
   function place(bug) {
     var size = BASE * bug.cfg.size;
     var sc = bug.scale || 1;
-    bug.el.style.transform =
-      'translate(' + Math.round(bug.x) + 'px,' + Math.round(bug.y) + 'px)' +
+    var tf = 'translate(' + Math.round(bug.x) + 'px,' + Math.round(bug.y) + 'px)' +
       ' scale(' + sc + ')' +
       ' translate(' + Math.round(-size / 2) + 'px,' + Math.round(-size / 2) + 'px)';
+    // пишем transform только при изменении: у спящих/медленных жуков позиция
+    // округляется до пикселя и совпадает несколько кадров подряд — не трогаем DOM
+    if (bug._tf !== tf) { bug._tf = tf; bug.el.style.transform = tf; }
 
     // боксы босса: следуют за жуком (без масштаба), ширина растёт по раундам
     if (bug.boss && bug.barsEl) positionBossBars(bug);
 
-    // визуальные состояния с гистерезисом (чтобы анимации не дёргались от флуктуаций)
+    // визуальные состояния с гистерезисом (чтобы анимации не дёргались от флуктуаций);
+    // классы переключаем только при реальной смене состояния (без лишних мутаций)
     var speed = Math.hypot(bug.vx || 0, bug.vy || 0);
-    var moving = bug.el.classList.contains('is-moving');
-    var newMoving = moving ? speed > 12 : speed > 40;
-    bug.el.classList.toggle('is-moving', newMoving);
-    var airborne = bug.el.classList.contains('is-airborne');
-    var newAirborne = airborne ? speed > 100 : speed > 160;
-    bug.el.classList.toggle('is-airborne', newAirborne);
+    var newMoving = bug._moving ? speed > 12 : speed > 40;
+    if (bug._moving !== newMoving) { bug._moving = newMoving; bug.el.classList.toggle('is-moving', newMoving); }
+    var newAirborne = bug._airborne ? speed > 100 : speed > 160;
+    if (bug._airborne !== newAirborne) { bug._airborne = newAirborne; bug.el.classList.toggle('is-airborne', newAirborne); }
     // спящий: закрытые глаза + zzz, пока не бежит
     if (bug.cfg.behavior === 'sleep') {
-      bug.el.classList.toggle('is-sleeping', bug.state !== 'awake');
+      var sleeping = bug.state !== 'awake';
+      if (bug._sleeping !== sleeping) { bug._sleeping = sleeping; bug.el.classList.toggle('is-sleeping', sleeping); }
     }
     // поворот в сторону движения (пишем --facing только при смене направления,
     // чтобы не мутировать inline-стиль на каждом кадре)
@@ -277,7 +285,8 @@ window.BUGS.overlay = (function () {
     // шлейф ускорения (только у flee-жука) — длина зависит от скорости,
     // угол вдоль движения + смещение назад
     var trail = bug.trail || 0;          // 0..1
-    bug.el.classList.toggle('is-boosting', trail > 0);
+    var boosting = trail > 0;
+    if (bug._boosting !== boosting) { bug._boosting = boosting; bug.el.classList.toggle('is-boosting', boosting); }
     if (trail > 0 && (bug.vx || bug.vy)) {
       var ang = Math.atan2(bug.vy, bug.vx);
       var spd = Math.hypot(bug.vx, bug.vy);
@@ -324,12 +333,14 @@ window.BUGS.overlay = (function () {
 
   /* ---------- прицел и мухобойка ---------- */
 
+  var aimSig = '', swatSig = '';
+
   function updateAim(cursor, dt) {
     if (!aimEl || !swatterEl) return;
 
-    // прицел строго под курсором
-    aimEl.style.transform =
-      'translate(' + cursor.x + 'px,' + cursor.y + 'px) translate(-50%, -50%)';
+    // прицел строго под курсором (пишем, только если курсор реально сдвинулся)
+    var aimT = 'translate(' + cursor.x + 'px,' + cursor.y + 'px) translate(-50%, -50%)';
+    if (aimT !== aimSig) { aimSig = aimT; aimEl.style.transform = aimT; }
 
     // угол мухобойки: в покое +60° (под правую руку); мах — быстрый «шлепок»
     var angle = 60;
@@ -356,8 +367,8 @@ window.BUGS.overlay = (function () {
     var orbRad = SWAT_ORBIT * Math.PI / 180;
     var gripX = cursor.x + Math.sin(orbRad) * SWAT_REACH;
     var gripY = cursor.y + Math.cos(orbRad) * SWAT_REACH;
-    swatterEl.style.transform =
-      'translate(' + (gripX - SWAT_PIVOT_X) + 'px,' + (gripY - SWAT_PIVOT_Y) + 'px) rotate(' + (angle - SWAT_ORBIT) + 'deg)';
+    var swatTf = 'translate(' + (gripX - SWAT_PIVOT_X) + 'px,' + (gripY - SWAT_PIVOT_Y) + 'px) rotate(' + (angle - SWAT_ORBIT) + 'deg)';
+    if (swatTf !== swatSig) { swatSig = swatTf; swatterEl.style.transform = swatTf; }
   }
 
   function swat() {
@@ -707,7 +718,7 @@ window.BUGS.overlay = (function () {
   }
 
   function shake(ms) {
-    if (REDUCED || !layer) return;
+    if (REDUCED || isLite() || !layer) return;
     layer.classList.remove('bug-shake');
     void layer.offsetWidth;
     layer.style.setProperty('--shake-dur', ms + 'ms');
@@ -764,6 +775,8 @@ window.BUGS.overlay = (function () {
   function particlesAt(x, y, color, count, spread) {
     if (REDUCED) return;
     var n = count || 8;
+    // в lite меньше частиц: каждая — отдельный compositor-слой на 0.5 с
+    if (isLite()) n = count ? Math.min(n, 12) : 6;
     var sp = spread || 24;
     for (var i = 0; i < n; i++) {
       var p = getParticle();
@@ -791,6 +804,8 @@ window.BUGS.overlay = (function () {
   function setOnExit(cb) { onExit = cb; }
 
   function destroy() {
+    document.body.classList.remove('bugs-active');
+    if (isLite() && window.__dustResume) window.__dustResume();
     if (layer) { layer.remove(); layer = null; }
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
     if (hudEl) { hudEl.remove(); hudEl = null; objectiveEl = null; exitEl = null; hudRowEl = null; counterEl = null; timerEl = null; }

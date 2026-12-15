@@ -60,10 +60,14 @@
       var p = Math.min(1, (t - t0ms) / dur);
       var e = ease(p);
       var h = h0 + (h1 - h0) * e;
-      nav.style.top = (t0 + (t1 - t0) * e).toFixed(2) + 'px';
-      menu.style.height = h.toFixed(1) + 'px';
-      nav.style.height = h.toFixed(1) + 'px';
-      menu.scrollTop = Math.round(Math.max(0, Math.min(maxScroll(h), s0 + (s1 - s0) * e)));
+      // пишем только изменившиеся значения: при «докрутке» закрытого барабана
+      // высота и top не меняются, и лишние записи зря инвалидируют layout
+      var topStr = (t0 + (t1 - t0) * e).toFixed(2) + 'px';
+      if (nav.style.top !== topStr) nav.style.top = topStr;
+      var hStr = h.toFixed(1) + 'px';
+      if (menu.style.height !== hStr) { menu.style.height = hStr; nav.style.height = hStr; }
+      var st = Math.round(Math.max(0, Math.min(maxScroll(h), s0 + (s1 - s0) * e)));
+      if (menu.scrollTop !== st) menu.scrollTop = st;
       if (p < 1) { raf = requestAnimationFrame(step); return; }
       raf = null;
       menu.style.height = '';
@@ -128,10 +132,12 @@
     var f = Math.max(0, Math.min(n - 1, idxF));
     menu.scrollTop = Math.round(f * SLOT);
     var idx = Math.round(f);
-    if (idx !== activeIndex()) setActiveOnly(idx);
-    updateDists();
+    if (idx !== activeIndex()) { setActiveOnly(idx); updateDists(); }
   };
-  window.__drumSyncEnd = function (to) {
+  // keepAnimated=true — для мгновенных переходов (lite / reduced / ?step=instant):
+  // страница переключается сразу, а закрытый барабан плавно докручивается за 260 мс
+  // (как было до синхронизации; синхронизировать нечего — скролла нет).
+  window.__drumSyncEnd = function (to, keepAnimated) {
     if (!mq.matches) return;
     syncDriving = false;
     stop();
@@ -139,6 +145,10 @@
     updateDists();
     if (opened) {
       nav.style.top = Math.round(openTopFor(to)) + 'px';
+      return;
+    }
+    if (keepAnimated) {
+      if (Math.abs(menu.scrollTop - activeIndex() * SLOT) > 1) recenter(true);
       return;
     }
     recenter(false);
@@ -225,6 +235,9 @@
   }
   document.addEventListener('mousemove', function (e) {
     nearX = e.clientX; nearY = e.clientY;
+    // во время пасхалки барабан не раскрываем и rAF на каждое движение мыши не гоняем
+    // (закрытие при старте игры делает gameObs)
+    if (gameActive()) return;
     if (!queued) { queued = true; requestAnimationFrame(checkProximity); }
   }, { passive: true });
 
@@ -245,7 +258,12 @@
     // в раскрытом состоянии не двигаем барабан: он уже показывает все пункты,
     // а прыжок на 44px при смене активного и был тем самым «скачком».
     // Во время синхронизированного перехода список ведёт __drumSync.
-    if (!opened && !syncDriving) recenter(true);
+    // После __drumSyncEnd список уже стоит в нужной позиции — повторный recenter
+    // не нужен (иначе после каждого перехода запускался пустой 260-мс цикл).
+    if (!opened && !syncDriving) {
+      var target = activeIndex() * SLOT;
+      if (Math.abs(menu.scrollTop - target) > 1) recenter(true);
+    }
   });
   updateDists();
   links().forEach(function (a) { obs.observe(a, { attributes: true, attributeFilter: ['class'] }); });
@@ -411,7 +429,7 @@
       // мгновенный путь не гоняет frame(), поэтому флаг сбрасываем вручную:
       // иначе обработчик клика навсегда выходит по if (animating) return
       if (window.__drumFlightEnd) window.__drumFlightEnd();
-      if (window.__drumSyncEnd) window.__drumSyncEnd(i);
+      if (window.__drumSyncEnd) window.__drumSyncEnd(i, true);
       window.__deckTween = false;
       animating = false;
       flush();

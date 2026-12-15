@@ -872,9 +872,43 @@
     font-style: italic;
 }
 
+/* ---------- Тихий режим (lite): облегчённая пасхалка ----------
+   На CPU-композитинге (слабый GPU / Retina-ноутбук) каждая анимированная часть жука —
+   отдельный compositor-слой: 9 жуков × (лапки×6, глаза×2, зрачки×2, тело) ≈ 90+ слоёв,
+   и кадр перестаёт укладываться. В lite убираем послойные микроанимации, оставляя
+   одно лёгкое «перебирание» на жука (общий скёрри всего силуэта, 1 слой) — движение,
+   погоня, раздвоение, частицы, босс с фазами и HUD остаются как были. В L0 всё как раньше. */
+/* только игровые жуки внутри .bug-layer: триггер (.bug-trigger) в lite остаётся живым */
+html.perf-lite .bug-layer .bug-body,
+html.perf-lite .bug-layer .bug-leg,
+html.perf-lite .bug-layer .bug-eye,
+html.perf-lite .bug-layer .bug-eye .pupil,
+html.perf-lite .bug-layer .bug-antennae span,
+html.perf-lite .bug-layer .bug.is-sleeping::before {
+    animation: none !important;
+}
+@keyframes bug-lite-scurry {
+    from { translate: 0 0; rotate: 0deg; }
+    to   { translate: 0 -1.5px; rotate: -2.2deg; }
+}
+/* скёрри вешаем на сам .bug (он и так отдельный слой из-за will-change и
+   JS-позиции): individual-свойства translate/rotate складываются с transform,
+   поэтому позиция из JS не конфликтует, а новых слоёв не появляется.
+   Телеграф атаки босса (приседание .bug-inner) остаётся как был. */
+html.perf-lite .bug-layer .bug.is-moving {
+    animation: bug-lite-scurry var(--leg-duration, .32s) ease-in-out infinite alternate !important;
+}
+html.perf-lite .bug-layer .bug.is-airborne { animation: none !important; }
+/* частицы и вспышка — короче в lite (каждая частица = слой на время жизни) */
+html.perf-lite .bug-particle { animation-duration: 420ms; }
+html.perf-lite .bug-screenflash { animation-duration: 340ms; }
+/* «z» спящего — статичный, без отдельного слоя */
+html.perf-lite .bug-layer .bug.is-sleeping::before { opacity: .85; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .bug-trigger, .bug-trigger * { animation: none !important; }
+    html.perf-lite .bug-layer .bug.is-moving { animation: none !important; }
     .bug-toast { transition: none; }
     .bug-counter.bump { animation: none; }
     .bug-particle { animation: none; }
