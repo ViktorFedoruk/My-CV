@@ -2,7 +2,7 @@
    effects.js — визуальные эффекты FX-1…FX-8 (task-2 / task-7)
    Подключать <script defer> ПОСЛЕ drum.js и ДО script.js.
    Только transform/opacity; lite и prefers-reduced-motion — выключено/мгновенно.
-   Выключатели: ?fx=no-tilt,no-spot или классы html.fx-no-tilt / html.fx-no-spot.
+   Выключатели: ?fx=no-tilt,no-spot (или ?fx=none — оба сразу) / классы html.fx-no-tilt, fx-no-spot.
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,8 +13,9 @@
   function isLite() { return root.classList.contains('perf-lite'); }
   var flags = [];
   try { flags = ((new URLSearchParams(location.search).get('fx') || '').split(/[,\s+]+/)); } catch (e) {}
-  var NO_TILT = flags.indexOf('no-tilt') >= 0 || root.classList.contains('fx-no-tilt');
-  var NO_SPOT = flags.indexOf('no-spot') >= 0 || root.classList.contains('fx-no-spot');
+  var FX_NONE = flags.indexOf('none') >= 0;
+  var NO_TILT = FX_NONE || flags.indexOf('no-tilt') >= 0 || root.classList.contains('fx-no-tilt');
+  var NO_SPOT = FX_NONE || flags.indexOf('no-spot') >= 0 || root.classList.contains('fx-no-spot');
 
   root.classList.add('fx-ready');
 

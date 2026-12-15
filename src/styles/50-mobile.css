@@ -4,94 +4,10 @@
    слайдер разделов, мобильный hero, типографика, доступность и фиксы.
    ============================================================================ */
 
-@media (max-width: 1080px) {
-    .main-nav { width: 74px; padding: 14px 10px; }
-    .nav-header { padding: 2px 0 14px; }
-    .nav-logo { justify-content: center; }
-    .nav-title, .nav-status, .nav-footer { display: none; }
-    .nav-menu { padding: 12px 0; }
-    .nav-link { justify-content: center; padding: 12px; gap: 0; }
-    .nav-link i { font-size: 1.1rem; }
-    .nav-label {
-        position: absolute;
-        width: 1px; height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
-    .main-content { margin-left: 112px; }
-}
-
 @media (max-width: 768px) {
     html { scroll-padding-top: 16px; }
 
     .language-switcher { top: 14px; right: 14px; }
-
-    .main-nav {
-        position: fixed;
-        top: auto !important; bottom: 14px !important;
-        left: 14px; right: 14px;
-        transform: none !important;
-        width: auto;
-        height: 62px !important;
-        max-height: none;
-        flex-direction: row;
-        padding: 8px;
-        border-radius: 22px;
-        background: rgba(13, 15, 22, .7);
-        transition: opacity .3s var(--ease), transform .3s var(--ease);
-    }
-    .main-nav.hidden {
-        transform: translateY(calc(100% + 24px)) !important;
-        opacity: 0;
-        pointer-events: none;
-    }
-    .nav-header, .nav-footer { display: none; }
-    .nav-menu {
-        flex-direction: row;
-        justify-content: space-around;
-        /* боковой отступ: крайние пункты не прижимаются к скруглённому краю
-           панели и их выделение (border-radius + глоу) не обрезается */
-        padding: 0 6px;
-        overflow-x: hidden;
-        width: 100%;
-        gap: 0;
-    }
-    .nav-menu li { display: flex; flex: 1 1 0; min-width: 0; }
-    .nav-link {
-        flex: 1;
-        min-width: 0;
-        padding: 10px 0;
-        justify-content: center;
-        gap: 0;
-    }
-    .nav-link i { font-size: 1.05rem; }
-    .nav-link.active { background: linear-gradient(120deg, rgba(103, 232, 249, .2), rgba(52, 211, 153, .14)); }
-    /* Тап: гасим системный прямоугольный тап-хайлайт iOS/Android и двойной тап-зум;
-       состояние нажатия и фокуса всегда скруглено — никаких прямоугольных кадров */
-    .nav-link {
-        border-radius: 14px;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-    }
-    .nav-link:active {
-        background: var(--glass-2);
-        border-radius: 14px;
-    }
-    .nav-link:focus-visible {
-        outline: none;
-        box-shadow: inset 0 0 0 2px rgba(56, 189, 248, .55);
-        border-radius: 14px;
-    }
-    .nav-label {
-        position: absolute;
-        width: 1px; height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
 
     .main-content {
         margin-left: 0;
@@ -188,53 +104,6 @@
     scroll-behavior:auto;
   }
   
-
-  /* нижняя «Щель» */
-  .main-nav{
-    position:fixed;   bottom:0;
-    height:calc(56px + env(safe-area-inset-bottom, 0px)) !important;
-    padding:0 0 env(safe-area-inset-bottom, 0px);
-    margin:0; border:0;  background:none;
-    z-index:70; overflow:visible !important;
-    
-  }
-  .main-nav::before{
-    content:''; position:absolute; inset:auto 0 0 0; height:100%;
-    background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.82) 34%, rgba(8,9,13,.98) 70%);
-    pointer-events:none;
-  }
-  .main-nav .nav-menu{
-    position:relative; display:flex; align-items:center;
-    height:56px !important; min-height:0; max-height:none;
-    overflow-x:auto !important; overflow-y:hidden !important;
-    scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-            mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-  }
-  .main-nav .nav-menu::-webkit-scrollbar{ display:none; }
-  .main-nav .nav-menu::before, .main-nav .nav-menu::after{
-    content:''; flex:0 0 calc((100vw - 125px) / 2); height:1px !important;
-  }
-  .main-nav .nav-menu li{
-    flex:0 0 125px; height:56px; display:grid; place-items:center;
-    scroll-snap-align:center; scroll-snap-stop:always; margin:0; padding:0;
-    list-style:none;
-  }
-  .main-nav .nav-link{
-    display:block;  height:auto;
-    font-family:var(--font-d); font-weight:500; font-size:19px;
-    line-height:1; letter-spacing:-.012em;
-    color:rgba(232,240,248,.55); text-decoration:none;
-    white-space:nowrap; transform:none; scale:1; filter:none;
-    transition:color .3s ease, opacity .3s ease;
-  }.main-nav .nav-link i{ display:none; }
-  .main-nav .nav-link .nav-label{ font-size:19px; }
-  .main-nav .nav-link.active{ color:#fff; text-shadow:0 0 16px rgba(103,232,249,.22); }
-  .main-nav .nav-link.active::after{
-    content:''; display:block; width:22px; height:1px; margin:8px auto 0;
-    background:rgba(103,232,249,.8); box-shadow:0 0 10px rgba(103,232,249,.55);
-  }
 }
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: разделы в новом языке ============ */
@@ -273,7 +142,6 @@
   }
   
   
-  
   #hero .hero-tags{ display:none; }
   
   #hero .stat-pill{
@@ -285,8 +153,6 @@
   #hero .stat-pill-header i{ display:none; }
   
   
-  
-
   /* —— почему я —— */
   
   #why .advantage-card{  grid-template-columns:34px 1fr; gap:10px;
@@ -404,12 +270,6 @@
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фиксы хрома и типографики ============ */
 @media screen and (max-width:1080px){
-  .main-nav{ left:0; right:0; width:auto; border-radius:0; }
-  .main-nav .nav-menu{ width:100%; }
-  .main-nav .nav-link{  min-width:0; text-align:center; }
-  
-  .main-nav .nav-menu li:nth-child(n+9){ display:none; }
-
   #hero .hero-card{ display:block; text-align:left; }#hero .hero-grid{ display:block; text-align:left; align-items:flex-start; }
   #hero .hero-description, #hero .hero-subtitle, #hero .hero-title{ text-align:left; }
 
@@ -424,14 +284,6 @@
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 2 ============ */
 @media screen and (max-width:1080px){
-  .main-nav .nav-link{ overflow:visible !important; width:auto; }
-  .main-nav .nav-link .nav-label{
-    display:block; width:auto; height:auto; max-width:none;
-    overflow:visible !important; opacity:1; transform:none;
-    white-space:nowrap; clip:auto; position:static;
-  }
-  .main-nav .nav-menu li{ overflow:visible !important; }
-
   .landing-section{ border:0; }
   .section-title::after, .section-title::before{ content:none; }
   .section-title{ border-bottom:1px solid rgba(255,255,255,.09); }
@@ -439,6 +291,8 @@
 }
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: собственная нижняя «Щель» ============ */
+/* .main-nav на мобиле скрыт (display:none): вся мобильная навигация — .m-slit ниже.
+   Прежние mobile-правила .main-nav/.nav-menu/.nav-link/.nav-label удалены как мёртвые. */
 @media screen and (max-width:1080px){
   .main-nav{ display:none; }
 
@@ -589,7 +443,6 @@
   }
   
   
-
   #hero .hero-actions{
       
      order:4;
@@ -771,8 +624,6 @@
   #hero .hero-actions .btn i{ font-size:12px; }
   
   
-  
-  
 }
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — доводка цифр и кнопок ============ */
@@ -804,7 +655,6 @@
   /* канвас/зерно возвращаем, градиентные «пятна» нет */
   
   
-
   /* линия из шапки */
   
 
@@ -910,8 +760,6 @@
   #projects .project-role{ font-size:var(--m-small); }
 
   
-  
-
   #education .education-card h3{ font-size:clamp(16px, 4.6vw, 19px); }
   #education .edu-sub{ font-size:var(--m-small); }
   #education .education-card p{ font-size:var(--m-small); }
@@ -1334,7 +1182,6 @@
   
   #contact .m-copyright{
       
-    
     
     text-align:center;
   }

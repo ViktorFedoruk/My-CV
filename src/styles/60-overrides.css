@@ -2,10 +2,11 @@
    60 · OVERRIDES (late global)
    Поздние глобальные/кросс-ширинные доводки, которые в исходном каскаде шли ПОСЛЕ мобильного слоя:
    футер и копирайт, морф аватар-оверлея, переходы барабана, «Время ответа» в контактах,
-   антибандинг зерна, overflow-x: clip. Сохранены здесь, чтобы не менять порядок каскада.
+   антибандинг зерна, FX-7 tabular-nums, overflow-x: clip. Сохранены здесь, чтобы не менять
+   порядок каскада. Смежные @media-блоки одной ширины сведены (поведение то же).
    ============================================================================ */
 
-/* ============ ПК: футер — прозрачная подпись внизу ============ */
+/* ============ ПК: футер — прозрачная подпись внизу + точка снапа ============ */
 @media screen and (min-width:1081px){
   .main-footer{
     display:flex; flex-direction:column; align-items:center; gap:5px;
@@ -13,6 +14,7 @@
     padding:44px 24px 30px;
     border-top:1px solid rgba(255,255,255,.06);
     background:none;
+    scroll-snap-align:end; scroll-snap-stop:normal;
   }
   .main-footer p{
     margin:0; text-align:center;
@@ -22,11 +24,6 @@
     color:rgba(232,240,248,.26);
   }
   .main-footer p + p{ color:rgba(232,240,248,.16); }
-}
-
-/* ============ ПК: футер как точка снапа, чтобы до него доходил скролл ============ */
-@media screen and (min-width:1081px){
-  .main-footer{ scroll-snap-align:end; scroll-snap-stop:normal; }
 }
 
 /* ============ Копирайт: в контактах на всех ширинах, без линии ============ */
@@ -50,26 +47,12 @@
   }
 }
 
-/* ============ ПК: копирайт прибит к низу контактов ============ */
+/* ============ ПК: копирайт прибит к нижней кромке контактов/окна ============ */
 @media screen and (min-width:1081px){
-  #contact{ display:flex; flex-direction:column; }
+  #contact{ display:flex; flex-direction:column; padding-bottom:22px; }
   #contact .m-copyright{
-     margin-bottom:0;
-     align-self:stretch;
-  }
-}
-
-/* ============ ПК: копирайт ближе к нижней кромке контактов ============ */
-@media screen and (min-width:1081px){
-  #contact{ padding-bottom:22px; }
-  #contact .m-copyright{ padding-bottom:0; }
-}
-
-/* ============ ПК: копирайт у нижней кромки окна ============ */
-@media screen and (min-width:1081px){
-  #contact .m-copyright{
-    position:sticky; bottom:18px;
-    margin-top:auto; padding:0;
+    margin-bottom:0; align-self:stretch; padding:0;
+    position:sticky; bottom:18px; margin-top:auto;
   }
 }
 
@@ -137,6 +120,25 @@ html body .avatar-overlay .overlay-image{
   transition: color .30s cubic-bezier(.4,0,.2,1), opacity .30s cubic-bezier(.4,0,.2,1),
               scale .30s cubic-bezier(.4,0,.2,1), transform .30s cubic-bezier(.4,0,.2,1) !important;
 }
+/* Во время пролёта барабана (html.nav-syncing, ставит drum.js):
+   - лента едет композиторным translate3d (.nav-track, см. drum.js);
+   - у пункта остаётся только плавный scale (композиторно): активный/соседние
+     меняют размер без 1.8-px скачка в кадре смены активного;
+   - color и transform у иконки/подписи переключаются мгновенно: иначе смена
+     активного запускала 300-мс перекраску/перетрансформацию текста в маске
+     (main-thread paint на каждом кадре) поверх движения ленты. */
+html.nav-syncing .nav-menu .nav-link,
+html.nav-syncing .nav-menu .nav-link.active,
+html.nav-syncing .nav-menu .nav-link[data-dist],
+html.nav-syncing .nav-menu .nav-link[data-dist="2"],
+html.nav-syncing .nav-menu .nav-link[data-dist="3"],
+html.nav-syncing .nav-menu .nav-link[data-dist="4"]{
+  transition: scale .30s cubic-bezier(.4,0,.2,1) !important;
+}
+html.nav-syncing .nav-menu .nav-link i,
+html.nav-syncing .nav-menu .nav-link .nav-label{
+  transition: none !important;
+}
 
 /* ============ Контакты: ровные отступы у «Время ответа» ============ */
 #contact .availability-card .avail-time{
@@ -169,6 +171,15 @@ html body .avatar-overlay .overlay-image{
 .bg-scene .bg-grain{ z-index: 3; opacity: .06; }
 /* шум слегка осветляет сцену — компенсируем базой ровно на ту же величину */
 .bg-scene{ background-color: #07080c; }
+
+/* ===== FX-7: tabular-nums поверх shorthand font: =====
+   #experience .exp-date/.timeline-duration (40-deck) и мобильный .timeline-duration
+   (50-mobile) заданы через font: и сбрасывали font-variant-numeric из effects.css.
+   Возвращаем на всех ширинах (и печать — см. 80-print): цифры дат/стажа одной ширины. */
+html.fx-ready #experience .exp-date,
+html.fx-ready #experience .timeline-duration,
+html.fx-ready #experience .exp-year,
+html.fx-ready #hero .status-value{ font-variant-numeric: tabular-nums; }
 
 /* ===== P0: МОБИЛЬНАЯ ДОСТУПНОСТЬ =====
    Тап-таргеты до 44px и clip вместо hidden по горизонтали (гейт 34 hallmark):

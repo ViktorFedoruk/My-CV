@@ -39,7 +39,6 @@
     --ease: cubic-bezier(.22, 1, .36, 1);
     --depth: 0 34px 70px -24px rgba(0, 0, 0, .72), 0 12px 30px -14px rgba(0, 0, 0, .55);
 
-    --angle: 0deg;
     --px: 0;
     --py: 0;
 }

@@ -1118,6 +1118,15 @@ html.snap-off{ scroll-snap-type: none; }
   .nav-menu::before, .nav-menu::after{ flex: 0 0 88px; height: 88px !important; }
 }
 
+/* лента барабана: li живут в .nav-track, катящемся одним композиторным слоем
+   (translate3d из drum.js — субпиксельно, без scrollTop-шагов и repaint маски) */
+@media (min-width:1081px){
+  .nav-track{
+    display: flex; flex-direction: column; flex: 0 0 auto; width: 100%;
+    transform: translate3d(0, 0, 0); will-change: transform;
+  }
+}
+
 /* масштаб по дистанции — через zoom (крисповый растр), а не transform */
 @media (min-width:1081px){
   .nav-menu:not(.is-open) .nav-link{ scale: 1; }
@@ -1891,7 +1900,7 @@ html.snap-off{ scroll-snap-type: none; }
 @media (min-width:1081px){
   .nav-menu .nav-link.active,
   .nav-menu.is-open .nav-link.active,
-  .nav-menu:not(.is-open) .nav-link.active{ scale: 1.08; transition: none !important; }
+  .nav-menu:not(.is-open) .nav-link.active{ scale: 1.08; transition: none !important; font-weight: 600; }
   .nav-menu.is-open{ animation: none; }
 }
 

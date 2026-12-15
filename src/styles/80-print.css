@@ -2,157 +2,109 @@
    80 · PRINT
    Печать/PDF: страница A4, одна колонка, скрытие хрома и декора, типографика резюме.
    Идёт последним слоем, чтобы перекрывать экранные правила.
+   Чистка: убран дублирующий @page (поздний перекрывал margin), дубли скрытия хрома
+   (.main-nav * / .m-slit * / .overlay-frame / .mtr-inner) сведены в один print-блок.
    ============================================================================ */
 
 /* ===== PRINT / PDF (one-page résumé) ===== */
 .print-only { display: none; }
 
 @media print {
-    @page { size: A4; margin: 12mm 14mm; }
-
-    
-
     /* Reveal-on-scroll cards must be visible when printing */
     .reveal { opacity: 1; translate: none; }
 
     * {
         background: transparent !important;
         color: #111 !important;
-        
-        
-        
-        
-        
+
     }
 
     /* Chrome & decorative layers */
-    
 
     /* Hero → header: name / role / contacts / summary */
-    
-    
-    
+
     .hero-title {
-        
-        
+
         -webkit-background-clip: initial;
         background-clip: initial;
-        
+
         -webkit-text-fill-color: #111;
     }
     .hero-subtitle { margin-top: 4px;   }
     .hero-description { margin-top: 8px;    }
 
-    
     .hero-contacts { margin-top: 7px;   }
-    
-    
 
     /* Section rhythm */
-    
-    
+
     .section-header { margin-bottom: 8px; }
-    
+
     .section-title {
         margin-top: 0;
-        
-        
+
         padding-bottom: 4px;
-        
-        
+
     }
 
     /* Hide marketing-only blocks */
-    
 
     /* Cards → plain bordered blocks */
-    
-    
 
     /* Experience */
     .vertical-timeline-container { padding-left: 0; gap: 12px; }
     .timeline-laser-line, .timeline-node { display: none; }
     .experience-card.timeline-card { padding: 10px 12px; }
     .exp-header { margin-bottom: 5px; }
-    
-    
-    
+
     .timeline-duration {  padding: 1px 6px; }
-    
+
     .project-description {  margin-top: 4px; }
-    
+
     .responsibilities h4 {  margin-bottom: 3px; }
-    
+
     .resp-tag {
-        
-        
+
         border: none;
         background: none;
-        
-        
+
     }
-    
+
     .resp-tag:last-child::after { content: ''; }
 
     /* Skills */
-    
-    
+
     .skill-category-header { margin-bottom: 8px; }
     .cat-icon { display: none; }
-    
-    
+
     .skill-list { gap: 3px; }
-    
+
     .skill-item i, .skill-marker { display: none; }
     .item-header {  margin-bottom: 0; }
     .item-desc { display: none; }
 
     /* Projects */
-    
-    
+
     .project-title a { font-size: 12px; }
     .project-title a i { display: none; }
     .project-title a::after { content: ''; }
-    
-    
-    
-    
+
     .project-role {
-        
+
         margin-top: 4px;
-        
-        
+
     }
-    
 
     /* Tools */
-    
-    
+
     .tool-card-header { margin-bottom: 6px; }
-    
-    
-    
-    
-    
 
     /* Education */
-    
-    
-    
-    
-    
+
     .edu-year {  padding: 1px 6px; margin-bottom: 4px; }
-    
 
     /* Links */
     a { text-decoration: none; }
     a[href^="http"]::after {  font-size: 8.5px; color: #666; }
-}
-
-@media print{
-  .landing-section{position:static;}
-  
-  html{scroll-snap-type:none}
 }
 
 /* ============ PDF / ПЕЧАТЬ: под текущий UI ============ */
@@ -171,12 +123,13 @@
       vertical-align:top; padding-top:2mm;
     }
   }
+  html{scroll-snap-type:none;}
   html, body{ background:#fff !important; color:#111 !important; }.site-header, .main-nav, .language-switcher, .bg-scene, .skip-link,
   .avatar-overlay, #dustCanvas, .rail,
   .hero-badge, .hero-tags, .hero-actions, .avatar-container, .hero-stats,
   .main-footer, #why, #contact, .availability-card, .contact-cards,
   .bug-trigger, .bug-toasts, .bug-popup, .bug-hud-bottom, .bug-layer,
-  .copy-btn, .edu-icon{ display:none !important; }
+  .copy-btn, .edu-icon, .overlay-frame, .main-nav *, .m-slit *{ display:none !important; }
   *{
     box-shadow:none !important; text-shadow:none !important;
     filter:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none;
@@ -186,6 +139,7 @@
   body{ font-size:9pt; line-height:1.45; font-family:Manrope, Arial, sans-serif; }
   .main-content{ margin:0; padding:0; max-width:none; }
   .landing-section{
+    position:static;
     min-height:0; max-height:none; height:auto;
     padding:0 0 2pt; margin:0 0 1.5pt;
     border:0; background:none; break-inside:auto;
@@ -325,7 +279,7 @@
 
   /* контент, который базовый print скрывал */
   #skills .item-desc{ display:block; }
-  
+
   .resp-tag::after{ content:none !important; }
   .resp-grid{ display:grid; grid-template-columns:1fr 1fr; }
   .project-tags .tag{ display:inline-block; margin-right:3mm; }
@@ -340,8 +294,7 @@
   /* маркеры списков: em-позиционирование, чёрные, по центру первой строки */
   #skills .skill-item{ grid-template-columns:minmax(0,1fr); }
   #skills .skill-item::before{ content:none; display:none; }
-  
-  
+
   .tool-pill{ display:block; position:relative; padding-left:3.2mm; font-size:8pt; line-height:1.45; color:#333 !important; }
   .tool-pill::before{
     content:''; position:absolute; left:0; top:.5em;
@@ -362,18 +315,6 @@
     width:.8mm; height:.8mm; border:0; border-radius:50%;
     background:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
   }
-}
-
-@media print{
   .mtr-inner{ transform:none !important; opacity:1 !important; filter:none !important; }
-  .m-slit-accent{ display:none; }
 }
 
-/* ============ ПЕЧАТЬ: служебная навигация не печатается ============ */
-@media print{
-  .main-nav, .nav-menu, .m-slit, .site-header, .language-switcher,
-  .mobile-nav, .nav-rail, .scroll-hint { display:none; }
-  .main-nav *, .m-slit * { display:none !important; }
-}
-
-@media print{ .overlay-frame, .avatar-overlay{ display:none; } }

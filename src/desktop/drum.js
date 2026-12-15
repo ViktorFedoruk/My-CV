@@ -3,9 +3,42 @@
 (function () {
   'use strict';
   var mq = window.matchMedia('(min-width: 1081px)');
+  var root = document.documentElement;
   var menu = document.querySelector('.nav-menu');
   var nav = document.getElementById('mainNav');
   if (!menu || !nav) return;
+
+  // Лента барабана: li живут в .nav-track, и всё движение (закрытый ролл, recenter,
+  // раскрытие/закрытие, полёт раскрытого) идёт через translate3d этого слоя.
+  // Почему не menu.scrollTop: Chrome квантует scrollTop (~0.57 px на DPR2), и шаги
+  // ленты получались рваными (2.86 → 1.72 → 2.28 → 0.57 → 2.28 px/кадр) при плавном
+  // скролле страницы; плюс scrollTop перерисовывал ленту в маске каждый кадр.
+  // translate3d — композиторный слой: субпиксельно, без layout/paint на кадр.
+  var track = null;
+  var rollPos = 0; // текущая «прокрутка» ленты в px (0 = открытый барабан, active*SLOT = закрытый)
+  function ensureTrack() {
+    if (track) return track;
+    if (!mq.matches) return null;
+    track = document.createElement('div');
+    track.className = 'nav-track';
+    while (menu.firstChild) track.appendChild(menu.firstChild);
+    menu.appendChild(track);
+    menu.scrollTop = 0;
+    return track;
+  }
+  function unwrapTrack() {
+    if (!track) return;
+    while (track.firstChild) menu.insertBefore(track.firstChild, track);
+    track.remove();
+    track = null;
+    rollPos = 0;
+    menu.scrollTop = 0;
+  }
+  function applyRoll(s) {
+    rollPos = s;
+    if (track) track.style.transform = 'translate3d(0,' + (-s).toFixed(2) + 'px,0)';
+    else menu.scrollTop = Math.round(s);
+  }
 
   var logo = nav.querySelector('.nav-logo');
   if (logo) {
@@ -66,8 +99,7 @@
       if (nav.style.top !== topStr) nav.style.top = topStr;
       var hStr = h.toFixed(1) + 'px';
       if (menu.style.height !== hStr) { menu.style.height = hStr; nav.style.height = hStr; }
-      var st = Math.round(Math.max(0, Math.min(maxScroll(h), s0 + (s1 - s0) * e)));
-      if (menu.scrollTop !== st) menu.scrollTop = st;
+      applyRoll(s0 + (s1 - s0) * e);
       if (p < 1) { raf = requestAnimationFrame(step); return; }
       raf = null;
       menu.style.height = '';
@@ -107,6 +139,7 @@
       if (window.__drumFlight) { flightRaf = requestAnimationFrame(step); }
       else {
         setActiveOnly(to);
+        applyRoll(0);
         nav.style.top = Math.round(openTopFor(to)) + 'px';
         checkProximity();
       }
@@ -130,7 +163,7 @@
     if (!syncDriving) { syncDriving = true; stop(); }
     var n = links().length;
     var f = Math.max(0, Math.min(n - 1, idxF));
-    menu.scrollTop = Math.round(f * SLOT);
+    applyRoll(f * SLOT);           // без Math.round: трансформ субпиксельный
     var idx = Math.round(f);
     if (idx !== activeIndex()) { setActiveOnly(idx); updateDists(); }
   };
@@ -144,11 +177,12 @@
     setActiveOnly(to);
     updateDists();
     if (opened) {
+      applyRoll(0);
       nav.style.top = Math.round(openTopFor(to)) + 'px';
       return;
     }
     if (keepAnimated) {
-      if (Math.abs(menu.scrollTop - activeIndex() * SLOT) > 1) recenter(true);
+      if (Math.abs(rollPos - activeIndex() * SLOT) > 1) recenter(true);
       return;
     }
     recenter(false);
@@ -159,7 +193,7 @@
     if (!mq.matches || opened) return;
     var h0 = menu.getBoundingClientRect().height;
     var t0 = nav.getBoundingClientRect().top;
-    var s0 = menu.scrollTop;
+    var s0 = rollPos;
     menu.style.height = h0 + 'px';
     nav.style.height = h0 + 'px';
     var k = activeIndex();
@@ -175,7 +209,7 @@
     if (!mq.matches || !opened) return;
     var h0 = menu.getBoundingClientRect().height;
     var t0 = nav.getBoundingClientRect().top;
-    var s0 = menu.scrollTop;
+    var s0 = rollPos;
     menu.style.height = h0 + 'px';
     nav.style.height = h0 + 'px';
     opened = false;
@@ -183,23 +217,30 @@
     menu.classList.remove('is-open');
     links().forEach(function (a) { a.classList.remove('reveal-in'); });
     animate(CLOSED, closedTop(), activeIndex() * SLOT, DUR_CLOSE, h0, t0, s0, function () {
-      // после закрытия доводим ленту до актуального пункта мягко, а не прыжком
-      recenter(true);
+      // лента уже в целевой позиции (s1 = active*SLOT) — просто фиксируем состояние
+      recenter(false);
     });
   }
 
-  function recenter(animated) {
+  // Плавная доводка закрытого барабана к активному пункту (внешние смены раздела,
+  // lite-переходы). На время ролла выключаем цветовые/масштабные transition пунктов:
+  // иначе смена активного запускала 300-мс перекраску текста в маске (лишние paint).
+  function recenter(animated, done) {
     if (!mq.matches || opened || navAnimating) return;
     var s = activeIndex() * SLOT;
     if (animated) {
       var h0 = menu.getBoundingClientRect().height;
       if (h0 < 1) h0 = CLOSED;
-      animate(CLOSED, closedTop(), s, 260, h0, nav.getBoundingClientRect().top, menu.scrollTop);
+      root.classList.add('nav-syncing');
+      animate(CLOSED, closedTop(), s, 260, h0, nav.getBoundingClientRect().top, rollPos, function () {
+        root.classList.remove('nav-syncing');
+        if (done) done();
+      });
     } else {
       stop();
       menu.style.height = '';
       nav.style.top = Math.round(closedTop()) + 'px';
-      menu.scrollTop = s;
+      applyRoll(s);
     }
   }
 
@@ -262,7 +303,7 @@
     // не нужен (иначе после каждого перехода запускался пустой 260-мс цикл).
     if (!opened && !syncDriving) {
       var target = activeIndex() * SLOT;
-      if (Math.abs(menu.scrollTop - target) > 1) recenter(true);
+      if (Math.abs(rollPos - target) > 1) recenter(true);
     }
   });
   updateDists();
@@ -275,15 +316,16 @@
     menu.style.height = '';
     nav.style.height = '';
     opened = false;
-    if (mq.matches) { nav.style.transform = 'none'; recenter(false); }
-    else { nav.style.transform = ''; nav.style.top = ''; menu.scrollTop = 0; }
+    root.classList.remove('nav-syncing');
+    if (mq.matches) { ensureTrack(); nav.style.transform = 'none'; recenter(false); }
+    else { unwrapTrack(); nav.style.transform = ''; nav.style.top = ''; menu.scrollTop = 0; }
   }
 
   window.addEventListener('resize', reset);
   mq.addEventListener('change', reset);
   window.addEventListener('load', function () { recenter(false); });
 
-  if (mq.matches) { nav.style.transform = 'none'; recenter(false); }
+  if (mq.matches) { ensureTrack(); nav.style.transform = 'none'; recenter(false); }
 
 })();
 
@@ -456,6 +498,9 @@
     var scene = document.querySelector('.main-content') || document.body;
     animating = true;
     root.classList.add('snap-off');
+    // на время пролёта выключаем 300-мс color/scale-transition пунктов: смена активного
+    // не должна запускать перекраску текста в маске на каждом кадре (см. 60-overrides)
+    root.classList.add('nav-syncing');
     // на время твина подсветкой и прокруткой барабана управляет синхронизация ниже,
     // а script.js не перебивает активный пункт своей логикой onScroll
     window.__deckTween = true;
@@ -491,6 +536,7 @@
       window.__deckLockId = null;
       window.__deckLockUntil = 0;
       root.classList.remove('snap-off');
+      root.classList.remove('nav-syncing');
       fromEl.style.opacity = '';
       fromEl.style.filter = '';
       fromEl.style.transform = '';
