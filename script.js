@@ -1246,31 +1246,49 @@
     function bezier(t) { return t * t * (3 - 2 * t); }
 
     function build() {
-        if (bar) bar.remove();
-        bar = document.createElement('nav');
-        bar.className = 'm-slit';
+        // Статическая разметка .m-slit есть в HTML: на мобиле она видна с первого кадра (critical CSS),
+        // поэтому при первом запуске переиспользуем её; пересборка (язык/ресайз) — как раньше, через createElement.
+        var existing = document.querySelector('.m-slit');
+        var reuse = !bar && existing && existing.querySelector('.m-slit-menu') &&
+            existing.querySelectorAll('.m-slit-menu a').length === source.length &&
+            existing.querySelector('.m-slit-accent');
+        if (reuse) {
+            bar = existing;
+            menu = bar.querySelector('.m-slit-menu');
+            accent = bar.querySelector('.m-slit-accent');
+            items = Array.prototype.slice.call(menu.querySelectorAll('a'));
+        } else {
+            if (bar) bar.remove();
+            else if (existing) existing.remove();
+            bar = document.createElement('nav');
+            bar.className = 'm-slit';
+            menu = document.createElement('ul');
+            menu.className = 'm-slit-menu';
+            items = [];
+        }
         // Подпись навигации — на текущем языке (словарь; при смене языка лента пересобирается).
         var slitDict = (window.__I18N__ && window.__I18N__[document.documentElement.lang === 'ru' ? 'ru' : 'en']) || {};
         bar.setAttribute('aria-label', (slitDict.a11y && slitDict.a11y.slit_label) || (document.documentElement.lang === 'ru' ? 'Разделы резюме' : 'Resume sections'));
-        menu = document.createElement('ul');
-        menu.className = 'm-slit-menu';
-        items = [];
         source.forEach(function (src, i) {
-            var li = document.createElement('li');
-            var a = document.createElement('a');
+            var a = items[i];
+            if (!a) {
+                var li = document.createElement('li');
+                a = document.createElement('a');
+                li.appendChild(a);
+                menu.appendChild(li);
+                items.push(a);
+            }
             a.href = src.getAttribute('href') || '#';
             a.textContent = (src.querySelector('.nav-label') || src).textContent.trim();
             a.addEventListener('click', function (e) { e.preventDefault(); goTo(i, true); });
-            li.appendChild(a);
-            menu.appendChild(li);
-            items.push(a);
         });
+        // scroll-ленты: нужен и для статической разметки (свайп по «Щели» переключает раздел), и для пересобранной
         menu.addEventListener('scroll', onMenuScroll, { passive: true });
-        bar.appendChild(menu);
-        accent = document.createElement('span');
-        accent.className = 'm-slit-accent';
-        bar.appendChild(accent);
-        document.body.appendChild(bar);
+        if (!reuse) {
+            bar.appendChild(menu);
+            bar.appendChild(accent);
+            document.body.appendChild(bar);
+        }
         setActive(current, false);
         measureNav();
         // после пересборки (например, смены языка) возвращаем ленту к активному пункту:

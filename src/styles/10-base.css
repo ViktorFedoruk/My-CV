@@ -70,6 +70,10 @@ h1, h2, h3, h4 { line-height: 1.2; }
     html.scroll-native::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .24); }
 }
 
+/* Мобильная нижняя навигация (.m-slit) теперь есть в HTML с первого кадра:
+   на десктопе скрыта, на мобиле показывается правилом в 50-mobile (display:block). */
+.m-slit { display: none; }
+
 /* ===== SKIP LINK ===== */
 .skip-link {
     position: fixed;

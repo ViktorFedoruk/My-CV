@@ -283,7 +283,7 @@ border-radius:0;}
   #hero .hero-actions .btn-primary{ border-radius:var(--r); font-size:clamp(14px,.95vw,18px); }
 
   :root{ --pad-l: clamp(300px, 20vw, 460px);
-    --pad-r: clamp(40px, 5.2vw, 140px); --font-d:"Jost","Manrope",system-ui,sans-serif; --content-max: clamp(960px, 84vw, 1560px); }
+    --pad-r: clamp(40px, 5.2vw, 140px); --font-d:"Jost","Manrope","Manrope Fallback",system-ui,sans-serif; --content-max: clamp(960px, 84vw, 1560px); }
   .landing-section > *{ max-width: var(--content-max) !important; }
 
   #hero{ justify-content:flex-start; padding-top: 12vh; }

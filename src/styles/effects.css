@@ -20,10 +20,10 @@
 }
 
 /* ---------- FX-7. tabular-nums (все устройства; в т.ч. печать) ---------- */
-html.fx-ready .status-value,
-html.fx-ready .exp-year,
-html.fx-ready .exp-date,
-html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
+.status-value,
+.exp-year,
+.exp-date,
+.timeline-duration{ font-variant-numeric: tabular-nums; }
 
 /* ---------- FX-1. прогресс-линия скролла: 1px, верхняя кромка ---------- */
 .fx-progress{ display:none; }

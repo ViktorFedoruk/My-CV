@@ -231,7 +231,7 @@
   .main-nav{ display:none; }
 
   .m-slit{
-    position:fixed; left:0; right:0; bottom:0; z-index:9999;
+    display:block; position:fixed; left:0; right:0; bottom:0; z-index:9999;
     height:calc(56px + env(safe-area-inset-bottom, 0px));
     padding-bottom:env(safe-area-inset-bottom, 0px);
     background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.86) 36%, rgba(8,9,13,.98) 72%);
@@ -475,14 +475,14 @@
      background:rgba(103,232,249,.08);
     border:1px solid rgba(160,235,250,.5);
     box-shadow:0 0 30px -18px rgba(103,232,249,.9);
-    font-family:"Manrope", system-ui, sans-serif; font-weight:600; 
+    font-family:"Manrope","Manrope Fallback", system-ui, sans-serif; font-weight:600; 
  text-decoration:none;
   }
   #hero .hero-actions .btn-ghost{
  gap:8px;
     width:auto; height:auto; padding:0 0 4px; margin:0;
     background:none; border:0; border-radius:0; box-shadow:none;
-    font-family:"Manrope", system-ui, sans-serif; font-weight:500; 
+    font-family:"Manrope","Manrope Fallback", system-ui, sans-serif; font-weight:500; 
     color:#9aa6b4; text-decoration:underline; text-underline-offset:4px;
     text-decoration-thickness:1px;
   }

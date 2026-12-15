@@ -170,10 +170,10 @@ html.js #projects .project-banner img.is-loaded{ opacity: 1; transition: opacity
    #experience .exp-date/.timeline-duration (40-deck) и мобильный .timeline-duration
    (50-mobile) заданы через font: и сбрасывали font-variant-numeric из effects.css.
    Возвращаем на всех ширинах (и печать — см. 80-print): цифры дат/стажа одной ширины. */
-html.fx-ready #experience .exp-date,
-html.fx-ready #experience .timeline-duration,
-html.fx-ready #experience .exp-year,
-html.fx-ready #hero .status-value{ font-variant-numeric: tabular-nums; }
+#experience .exp-date,
+#experience .timeline-duration,
+#experience .exp-year,
+#hero .status-value{ font-variant-numeric: tabular-nums; }
 
 /* ===== P0: МОБИЛЬНАЯ ДОСТУПНОСТЬ =====
    Тап-таргеты до 44px и clip вместо hidden по горизонтали (гейт 34 hallmark):

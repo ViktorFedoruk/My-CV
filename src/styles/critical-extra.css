@@ -42,3 +42,7 @@ html.css-loading .m-slit{ animation: mslit-in .28s ease both; }
 html.js .avatar-image:not(.is-loaded){ opacity: 0; }
 html.js .avatar-image.is-loaded{ opacity: 1; transition: opacity .35s ease, transform .5s var(--ease), border-color .3s; }
 @media (prefers-reduced-motion: reduce){ html.js .avatar-image.is-loaded{ transition: none; } }
+
+/* --- FX-7 сразу с первого кадра: tabular-nums не зависит от загрузки effects.js (fx-ready),
+   иначе после FCP цифры/пилюли статов чуть сдвигались (~4px) --- */
+.status-value, .exp-year, .exp-date, .timeline-duration{ font-variant-numeric: tabular-nums; }

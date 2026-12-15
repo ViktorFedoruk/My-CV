@@ -30,7 +30,7 @@
     --line-bright: rgba(255, 255, 255, 0.22);
 
     --font-d: 'Unbounded', system-ui, sans-serif;
-    --font-b: 'Manrope', system-ui, sans-serif;
+    --font-b: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
 
     --r-xl: 30px;
     --r-lg: 22px;

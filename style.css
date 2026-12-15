@@ -33,7 +33,7 @@
     --line-bright: rgba(255, 255, 255, 0.22);
 
     --font-d: 'Unbounded', system-ui, sans-serif;
-    --font-b: 'Manrope', system-ui, sans-serif;
+    --font-b: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
 
     --r-xl: 30px;
     --r-lg: 22px;
@@ -126,6 +126,10 @@ h1, h2, h3, h4 { line-height: 1.2; }
     }
     html.scroll-native::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .24); }
 }
+
+/* Мобильная нижняя навигация (.m-slit) теперь есть в HTML с первого кадра:
+   на десктопе скрыта, на мобиле показывается правилом в 50-mobile (display:block). */
+.m-slit { display: none; }
 
 /* ===== SKIP LINK ===== */
 .skip-link {
@@ -1009,7 +1013,7 @@ border-radius:0;}
   #hero .hero-actions .btn-primary{ border-radius:var(--r); font-size:clamp(14px,.95vw,18px); }
 
   :root{ --pad-l: clamp(300px, 20vw, 460px);
-    --pad-r: clamp(40px, 5.2vw, 140px); --font-d:"Jost","Manrope",system-ui,sans-serif; --content-max: clamp(960px, 84vw, 1560px); }
+    --pad-r: clamp(40px, 5.2vw, 140px); --font-d:"Jost","Manrope","Manrope Fallback",system-ui,sans-serif; --content-max: clamp(960px, 84vw, 1560px); }
   .landing-section > *{ max-width: var(--content-max) !important; }
 
   #hero{ justify-content:flex-start; padding-top: 12vh; }
@@ -1952,10 +1956,10 @@ html.snap-off{ scroll-snap-type: none; }
 }
 
 /* ---------- FX-7. tabular-nums (все устройства; в т.ч. печать) ---------- */
-html.fx-ready .status-value,
-html.fx-ready .exp-year,
-html.fx-ready .exp-date,
-html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
+.status-value,
+.exp-year,
+.exp-date,
+.timeline-duration{ font-variant-numeric: tabular-nums; }
 
 /* ---------- FX-1. прогресс-линия скролла: 1px, верхняя кромка ---------- */
 .fx-progress{ display:none; }
@@ -2432,7 +2436,7 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   .main-nav{ display:none; }
 
   .m-slit{
-    position:fixed; left:0; right:0; bottom:0; z-index:9999;
+    display:block; position:fixed; left:0; right:0; bottom:0; z-index:9999;
     height:calc(56px + env(safe-area-inset-bottom, 0px));
     padding-bottom:env(safe-area-inset-bottom, 0px);
     background:linear-gradient(180deg, rgba(8,9,13,0), rgba(8,9,13,.86) 36%, rgba(8,9,13,.98) 72%);
@@ -2676,14 +2680,14 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
      background:rgba(103,232,249,.08);
     border:1px solid rgba(160,235,250,.5);
     box-shadow:0 0 30px -18px rgba(103,232,249,.9);
-    font-family:"Manrope", system-ui, sans-serif; font-weight:600; 
+    font-family:"Manrope","Manrope Fallback", system-ui, sans-serif; font-weight:600; 
  text-decoration:none;
   }
   #hero .hero-actions .btn-ghost{
  gap:8px;
     width:auto; height:auto; padding:0 0 4px; margin:0;
     background:none; border:0; border-radius:0; box-shadow:none;
-    font-family:"Manrope", system-ui, sans-serif; font-weight:500; 
+    font-family:"Manrope","Manrope Fallback", system-ui, sans-serif; font-weight:500; 
     color:#9aa6b4; text-decoration:underline; text-underline-offset:4px;
     text-decoration-thickness:1px;
   }
@@ -3386,10 +3390,10 @@ html.js #projects .project-banner img.is-loaded{ opacity: 1; transition: opacity
    #experience .exp-date/.timeline-duration (40-deck) и мобильный .timeline-duration
    (50-mobile) заданы через font: и сбрасывали font-variant-numeric из effects.css.
    Возвращаем на всех ширинах (и печать — см. 80-print): цифры дат/стажа одной ширины. */
-html.fx-ready #experience .exp-date,
-html.fx-ready #experience .timeline-duration,
-html.fx-ready #experience .exp-year,
-html.fx-ready #hero .status-value{ font-variant-numeric: tabular-nums; }
+#experience .exp-date,
+#experience .timeline-duration,
+#experience .exp-year,
+#hero .status-value{ font-variant-numeric: tabular-nums; }
 
 /* ===== P0: МОБИЛЬНАЯ ДОСТУПНОСТЬ =====
    Тап-таргеты до 44px и clip вместо hidden по горизонтали (гейт 34 hallmark):
