@@ -482,7 +482,10 @@
     }
 
     var DUR_MIN = 650, DUR_MAX = 810, FACTOR = 0.69;
+    var back = delta < 0;
     var dur = Math.min(DUR_MAX, Math.max(DUR_MIN, Math.abs(delta) * FACTOR));
+    // обратный переход чуть короче: «хвост» не должен читаться как задержка исчезновения раздела
+    if (back) dur = Math.max(540, Math.round(dur * 0.86));
     // фиксируем выбранный раздел на всё время пролёта — только для явного выбора (тап/клик),
     // при прокрутке колесом подсветка идёт за фактической позицией
     if (lock) {
@@ -492,7 +495,6 @@
     var t0 = performance.now();
     var from = indexAt(start);
     var fromEl = sections[from];
-    var back = delta < 0;
     fromEl.style.transformOrigin = back ? '50% 100%' : '50% 0%';
     fromEl.style.willChange = 'transform, opacity, filter';
     var far = Math.abs(i - from) > 1;
@@ -518,7 +520,9 @@
         scene.style.filter = 'blur(' + (10 * Math.sin(Math.PI * bp)).toFixed(2) + 'px)'; }
       if (from !== i) {
         var k = p;
-        fromEl.style.opacity = String(Math.max(0, 1 - 0.82 * k));
+        // в обратном переходе уходящая секция гаснет полностью до конца пролёта: иначе её
+        // масштабированный край (origin 50% 100%) ещё висит внизу и пропадает рывком в конце
+        fromEl.style.opacity = String(back ? Math.max(0, 1 - 1.12 * k) : Math.max(0, 1 - 0.82 * k));
         if (!lite) {
           fromEl.style.filter = 'blur(' + (12 * Math.pow(k, 0.55)).toFixed(1) + 'px)';
           fromEl.style.transform = 'scale(' + (1 + (back ? 1 : -1) * 0.125 * Math.pow(k, 0.5)).toFixed(4) + ')';
