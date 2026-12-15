@@ -891,14 +891,18 @@ html.perf-lite .bug-layer .bug.is-sleeping::before {
     from { translate: 0 0; rotate: 0deg; }
     to   { translate: 0 -1.5px; rotate: -2.2deg; }
 }
-/* скёрри вешаем на сам .bug (он и так отдельный слой из-за will-change и
-   JS-позиции): individual-свойства translate/rotate складываются с transform,
-   поэтому позиция из JS не конфликтует, а новых слоёв не появляется.
-   Телеграф атаки босса (приседание .bug-inner) остаётся как был. */
-html.perf-lite .bug-layer .bug.is-moving {
+/* скёрри — на .bug-inner (внутри .bug): его локальный transform — только scaleX(facing),
+   поэтому individual translate/rotate вращаются вокруг центра жука. На сам .bug вешать
+   нельзя: там JS-transform с большим translate(x,y), а individual rotate крутится вокруг
+   локального origin (0..30px) и уводит жука по дуге на (x−15)·sin(2.2°) — до ~50px
+   (проверено покадрово: maxOffset 57px, пила). Телеграф босса (.is-crouching) — как был. */
+html.perf-lite .bug-layer .bug.is-moving .bug-inner {
     animation: bug-lite-scurry var(--leg-duration, .32s) ease-in-out infinite alternate !important;
 }
-html.perf-lite .bug-layer .bug.is-airborne { animation: none !important; }
+html.perf-lite .bug-layer .bug.is-airborne .bug-inner { animation: none !important; }
+html.perf-lite .bug-layer .bug.is-crouching .bug-inner {
+    animation: bug-crouch .18s ease-in forwards !important;
+}
 /* частицы и вспышка — короче в lite (каждая частица = слой на время жизни) */
 html.perf-lite .bug-particle { animation-duration: 420ms; }
 html.perf-lite .bug-screenflash { animation-duration: 340ms; }
@@ -908,7 +912,8 @@ html.perf-lite .bug-layer .bug.is-sleeping::before { opacity: .85; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .bug-trigger, .bug-trigger * { animation: none !important; }
-    html.perf-lite .bug-layer .bug.is-moving { animation: none !important; }
+    html.perf-lite .bug-layer .bug.is-moving .bug-inner,
+    html.perf-lite .bug-layer .bug.is-crouching .bug-inner { animation: none !important; }
     .bug-toast { transition: none; }
     .bug-counter.bump { animation: none; }
     .bug-particle { animation: none; }
