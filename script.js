@@ -1881,6 +1881,12 @@
         return;
     }
 
+    // ручное ВЫКЛЮЧЕНИЕ тихого режима: ?lite=0 — полный L0 даже при программном
+    // композитинге (для сравнения/замера полной версии на слабой машине; авто-lite и
+    // монитор кадров при этом не запускаются). Reduced-motion по-прежнему важнее.
+    var forcedL0 = /[?&]lite=0(&|$)/.test(location.search) || /(^|#)lite=0$/.test(location.hash);
+    if (forcedL0) { window.__perfLite = false; return; }
+
     if (reduceMotion) {
         if (document.readyState === "complete") enable(); else window.addEventListener("load", enable);
         return;
