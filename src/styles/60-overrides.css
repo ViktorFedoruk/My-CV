@@ -172,6 +172,16 @@ html.nav-syncing .nav-menu .nav-link .nav-label{
 /* шум слегка осветляет сцену — компенсируем базой ровно на ту же величину */
 .bg-scene{ background-color: #07080c; }
 
+/* ===== LQIP баннеров проектов: фон-заглушка (inline style на .project-banner) + плавное проявление фото =====
+   Пока <img> не загружен (onload добавляет .is-loaded), виден размытый фон; фото проявляется за .35s.
+   На первом экране/в critical не нужно: секции проектов скрыты до html.css-ready, полный CSS уже применён. */
+.project-banner{ background-size: cover; background-position: center; background-repeat: no-repeat; }
+html.js #projects .project-banner img:not(.is-loaded){ opacity: 0; }
+html.js #projects .project-banner img.is-loaded{ opacity: 1; transition: opacity .35s ease, transform .6s var(--ease); }
+@media (prefers-reduced-motion: reduce){
+  html.js #projects .project-banner img.is-loaded{ transition: none; }
+}
+
 /* ===== FX-7: tabular-nums поверх shorthand font: =====
    #experience .exp-date/.timeline-duration (40-deck) и мобильный .timeline-duration
    (50-mobile) заданы через font: и сбрасывали font-variant-numeric из effects.css.

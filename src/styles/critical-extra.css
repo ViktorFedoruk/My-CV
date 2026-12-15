@@ -1,0 +1,44 @@
+/* ===== Курируемые доводки critical CSS (дописываются scripts/build-critical.mjs после сгенерированной части) ===== */
+
+/* --- Загрузка: пока style.css не пришёл (html.css-loading) --- */
+html.css-loading{ overflow: hidden !important; }
+html.css-loading #mainContent > .landing-section:not(#hero){ visibility: hidden; }
+html.css-loading .main-footer, html.css-loading .avatar-overlay{ display: none !important; }
+html.css-loading .fx-progress{ display: none !important; }
+@media screen and (max-width:1080px){
+  html.css-loading #mainContent{ overflow: hidden !important; touch-action: none; }
+}
+
+/* --- полоса загрузки: видна только пока css-loading; без JS/после — скрыта --- */
+#load-bar{ display: none; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 80; pointer-events: none; overflow: hidden; }
+html.css-loading #load-bar{ display: block; }
+#load-bar > i{ display: block; width: 34%; height: 100%; opacity: .85;
+  background: linear-gradient(90deg, rgba(103,232,249,0), #67e8f9 35%, #67e8f9 65%, rgba(103,232,249,0));
+  transform: translateX(-110%); animation: load-slide 1.15s cubic-bezier(.45,0,.35,1) infinite; }
+@keyframes load-slide{ 0%{ transform: translateX(-110%); } 100%{ transform: translateX(310%); } }
+@media (prefers-reduced-motion: reduce){ #load-bar > i{ animation: none; transform: none; width: 100%; opacity: .5; } }
+
+/* --- подсказка при попытке уйти с hero до готовности style.css --- */
+#load-hint{
+  position: fixed; left: 50%; bottom: 22px; z-index: 81; transform: translate(-50%, 8px);
+  padding: 9px 16px; border-radius: 999px; font-family: var(--font-b); font-size: 13px; line-height: 1;
+  letter-spacing: .02em; color: var(--ink); background: rgba(13,15,22,.88);
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 8px 24px rgba(0,0,0,.42);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+#load-hint.show{ opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (max-width: 768px){ #load-hint{ bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce){ #load-hint{ transition: none; } }
+
+/* --- плавное появление мобильной нижней «щели», создаваемой во время загрузки --- */
+@keyframes mslit-in{ from{ opacity: 0; transform: translateY(10px); } to{ opacity: 1; transform: none; } }
+html.css-loading .m-slit{ animation: mslit-in .28s ease both; }
+@media (prefers-reduced-motion: reduce){ html.css-loading .m-slit{ animation: none; } }
+
+/* --- LQIP аватара: размытая заглушка = inline background-image на .avatar-container (работает и при position:static
+       на мобиле) + плавное проявление фото --- */
+.avatar-container{ background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 50%; }
+html.js .avatar-image:not(.is-loaded){ opacity: 0; }
+html.js .avatar-image.is-loaded{ opacity: 1; transition: opacity .35s ease, transform .5s var(--ease), border-color .3s; }
+@media (prefers-reduced-motion: reduce){ html.js .avatar-image.is-loaded{ transition: none; } }

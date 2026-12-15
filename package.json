@@ -6,6 +6,9 @@
   "type": "module",
   "scripts": {
     "build:css": "node scripts/build-css.mjs",
+    "build:critical": "node scripts/build-critical.mjs",
+    "build:critical:check": "node scripts/build-critical.mjs --check",
+    "build:all": "node scripts/build-css.mjs && node scripts/build-critical.mjs --apply",
     "serve": "node scripts/serve.mjs"
   },
   "engines": {

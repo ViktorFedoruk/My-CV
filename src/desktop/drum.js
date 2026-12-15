@@ -190,6 +190,9 @@
 
   function open() {
     if (gameActive()) return;
+    // пока грузится style.css (страница на critical CSS) — раскрытое меню не стилизовано;
+    // откроется после html.css-ready (клики по пунктам в это время очередятся inline-скриптом)
+    if (root.classList.contains('css-loading')) return;
     if (!mq.matches || opened) return;
     var h0 = menu.getBoundingClientRect().height;
     var t0 = nav.getBoundingClientRect().top;

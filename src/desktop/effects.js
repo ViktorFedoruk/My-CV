@@ -109,23 +109,43 @@
   (function () {
     var hero = document.getElementById('hero');
     if (!hero || REDUCED || !mq.matches) return;
-    root.classList.add('fx-hero');           // начальное состояние — до первой отрисовки
-    var started = false;
-    function start() { if (started) return; started = true; root.classList.add('fx-entered'); }
-    function whenFonts() {
-      if (document.fonts && document.fonts.ready) {
-        Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 350); })])
-          .then(function () { requestAnimationFrame(function () { requestAnimationFrame(start); }); });
-      } else { requestAnimationFrame(start); }
+    function alreadyPainted() {
+      // Если первый кадр уже есть (critical CSS / медленная сеть) — не прячем видимый герой.
+      try { return performance.getEntriesByType('paint').length > 0; } catch (e) { return false; }
     }
-    if (root.classList.contains('i18n-ready')) whenFonts();
-    else {
-      var mo = new MutationObserver(function () {
-        if (root.classList.contains('i18n-ready')) { mo.disconnect(); whenFonts(); }
+    function run() {
+      if (alreadyPainted()) return;
+      root.classList.add('fx-hero');           // начальное состояние — до первой отрисовки
+      var started = false;
+      function start() { if (started) return; started = true; root.classList.add('fx-entered'); }
+      function whenFonts() {
+        if (document.fonts && document.fonts.ready) {
+          Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 350); })])
+            .then(function () { requestAnimationFrame(function () { requestAnimationFrame(start); }); });
+        } else { requestAnimationFrame(start); }
+      }
+      if (root.classList.contains('i18n-ready')) whenFonts();
+      else {
+        var mo = new MutationObserver(function () {
+          if (root.classList.contains('i18n-ready')) { mo.disconnect(); whenFonts(); }
+        });
+        mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      }
+      setTimeout(start, 1600);                 // страховка
+    }
+    if (root.classList.contains('css-loading')) {
+      // Ждём style.css не дольше 450 мс: на быстрой сети успеваем до первого кадра и делаем стаггер;
+      // на медленной — страница уже видна по critical CSS, стаггер пропускаем (без мигания).
+      var decided = false;
+      var mo3 = new MutationObserver(function () {
+        if (decided || root.classList.contains('css-loading')) return;
+        decided = true; mo3.disconnect(); clearTimeout(to3); run();
       });
-      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      mo3.observe(root, { attributes: true, attributeFilter: ['class'] });
+      var to3 = setTimeout(function () { if (decided) return; decided = true; mo3.disconnect(); }, 450);
+      return;
     }
-    setTimeout(start, 1600);                 // страховка
+    run();
   })();
 
   /* ===================== FX-2. появление секций ===================== */

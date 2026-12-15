@@ -106,9 +106,14 @@
     }
 
     function setLanguage(lang) {
-        root.lang = lang;
-        root.classList.remove('lang-ru', 'lang-en');
-        root.classList.add('lang-' + lang);
+        // Идемпотентно: ранняя i18n (inline до первого кадра) уже могла выставить язык и классы.
+        // Не мутируем DOM/классы без нужды — иначе на медленной сети script.js в конце загрузки
+        // запускает лишний репейнт (и LCP-запись обновляется на его время).
+        if (root.lang !== lang) root.lang = lang;
+        var langClass = 'lang-' + lang;
+        var otherLangClass = lang === 'ru' ? 'lang-en' : 'lang-ru';
+        if (root.classList.contains(otherLangClass)) root.classList.remove(otherLangClass);
+        if (!root.classList.contains(langClass)) root.classList.add(langClass);
 
         document.querySelectorAll('.lang-option').forEach(btn => {
             const active = btn.dataset.lang === lang;
@@ -170,9 +175,9 @@
         if (!langData) return;
 
         if (langData.meta) {
-            if (langData.meta.title) document.title = langData.meta.title;
+            if (langData.meta.title && document.title !== langData.meta.title) document.title = langData.meta.title;
             const metaDesc = document.querySelector('meta[name="description"]');
-            if (metaDesc && langData.meta.description) metaDesc.setAttribute('content', langData.meta.description);
+            if (metaDesc && langData.meta.description && metaDesc.getAttribute('content') !== langData.meta.description) metaDesc.setAttribute('content', langData.meta.description);
         }
 
         const year = new Date().getFullYear();
@@ -183,19 +188,19 @@
             let text = String(val);
             if (el.dataset.i18nYear === 'true') text = text.replace(/\{year\}/g, year);
             const target = el.dataset.i18nTarget;
-            if (target === 'placeholder') el.placeholder = text;
-            else if (target === 'title') el.title = text;
-            else el.textContent = text;
+            if (target === 'placeholder') { if (el.placeholder !== text) el.placeholder = text; }
+            else if (target === 'title') { if (el.title !== text) el.title = text; }
+            else if (el.textContent !== text) el.textContent = text;
         });
 
         document.querySelectorAll('[data-i18n-alt]').forEach(el => {
             const val = getNested(langData, el.dataset.i18nAlt);
-            if (val !== undefined && val !== null) el.setAttribute('alt', String(val));
+            if (val !== undefined && val !== null && el.getAttribute('alt') !== String(val)) el.setAttribute('alt', String(val));
         });
 
         document.querySelectorAll('[data-i18n-aria]').forEach(el => {
             const val = getNested(langData, el.dataset.i18nAria);
-            if (val !== undefined && val !== null) el.setAttribute('aria-label', String(val));
+            if (val !== undefined && val !== null && el.getAttribute('aria-label') !== String(val)) el.setAttribute('aria-label', String(val));
         });
     }
 
@@ -697,10 +702,13 @@
     }
 
     function setupDurations() {
+        // Идемпотентно: ранняя i18n уже посчитала даты/стаж и выставила dataset-ы; повторная запись
+        // тех же атрибутов в hero (stat-pill) давала лишний репейнт в конце загрузки.
         document.querySelectorAll('.timeline-duration[data-start]').forEach(el => {
             const d = calcDuration(el.dataset.start, el.dataset.end);
-            el.dataset.ru = formatDuration(d, 'ru');
-            el.dataset.en = formatDuration(d, 'en');
+            const ru = formatDuration(d, 'ru'), en = formatDuration(d, 'en');
+            if (el.dataset.ru !== ru) el.dataset.ru = ru;
+            if (el.dataset.en !== en) el.dataset.en = en;
         });
 
         const expPill = document.querySelector('.stat-pill[data-experience-start]');
@@ -708,8 +716,9 @@
             const valueEl = expPill.querySelector('.status-value');
             if (valueEl) {
                 const d = calcDuration(expPill.getAttribute('data-experience-start'), null);
-                valueEl.dataset.ru = compactDuration(d, 'ru');
-                valueEl.dataset.en = compactDuration(d, 'en');
+                const ru = compactDuration(d, 'ru'), en = compactDuration(d, 'en');
+                if (valueEl.dataset.ru !== ru) valueEl.dataset.ru = ru;
+                if (valueEl.dataset.en !== en) valueEl.dataset.en = en;
             }
         }
 
@@ -718,7 +727,7 @@
 
     function applyDurationLanguage(lang) {
         document.querySelectorAll('.timeline-duration, .status-value').forEach(el => {
-            if (el.dataset[lang]) el.textContent = el.dataset[lang];
+            if (el.dataset[lang] && el.textContent !== el.dataset[lang]) el.textContent = el.dataset[lang];
         });
     }
 
@@ -844,16 +853,21 @@
         const backdrop = document.querySelector('.overlay-backdrop');
         if (!avatar || !overlay || !overlayImage || !closeBtn || !backdrop) return;
 
-        // Entrance fade once loaded
+        // Entrance fade once loaded. Только если первый кадр ещё не показан: при progressive-загрузке
+        // (critical CSS + LQIP) аватар уже виден, и повторный fade в конце загрузки = мигание + поздняя LCP-запись.
         function showAvatar() {
             avatar.style.opacity = '1';
             avatar.style.transform = 'scale(1)';
         }
-        avatar.addEventListener('load', showAvatar);
-        avatar.style.opacity = '0';
-        avatar.style.transform = 'scale(.85)';
-        avatar.style.transition = 'opacity .8s ease, transform .8s ease';
-        if (avatar.complete) showAvatar();
+        var alreadyPainted = false;
+        try { alreadyPainted = performance.getEntriesByType('paint').length > 0; } catch (e) {}
+        if (!alreadyPainted) {
+            avatar.addEventListener('load', showAvatar);
+            avatar.style.opacity = '0';
+            avatar.style.transform = 'scale(.85)';
+            avatar.style.transition = 'opacity .8s ease, transform .8s ease';
+            if (avatar.complete) showAvatar();
+        }
 
         // Offline-safe fallback
         avatar.addEventListener('error', function onError() {
