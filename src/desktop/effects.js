@@ -26,7 +26,16 @@
     bar.innerHTML = '<i></i>';
     document.body.appendChild(bar);
     var fill = bar.firstChild, max = 1, raf = 0;
-    function measure() { max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+    function measure() {
+      // 100% — ровно когда верх последнего раздела на верху экрана (позиция дека),
+      // даже если снизу есть технический запас прокрутки/скроллбар: иначе на
+      // «Контактах» линия не доходила до конца.
+      var d = document.documentElement;
+      var full = d.scrollHeight - window.innerHeight;
+      var secs = document.querySelectorAll('.landing-section');
+      var lastTop = secs.length ? secs[secs.length - 1].offsetTop : 0;
+      max = Math.max(1, lastTop > 0 ? Math.min(full, lastTop) : full);
+    }
     function paint() {
       raf = 0;
       if (!mq.matches) return;
