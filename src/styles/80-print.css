@@ -11,7 +11,6 @@
 
 @media print {
     /* Reveal-on-scroll cards must be visible when printing */
-    .reveal { opacity: 1; translate: none; }
 
     /* LQIP-фейд — экранный: при печати lazy-баннеры могли не получить .is-loaded; не скрываем их */
     html.js #projects .project-banner img:not(.is-loaded){ opacity: 1 !important; }
@@ -72,7 +71,6 @@
 
     }
 
-    .resp-tag:last-child::after { content: ''; }
 
     /* Skills */
 
@@ -81,15 +79,12 @@
 
     .skill-list { gap: 3px; }
 
-    .skill-item i, .skill-marker { display: none; }
     .item-header {  margin-bottom: 0; }
-    .item-desc { display: none; }
 
     /* Projects */
 
     .project-title a { font-size: 12px; }
     .project-title a i { display: none; }
-    .project-title a::after { content: ''; }
 
     .project-role {
 
@@ -108,10 +103,9 @@
     /* Links */
     a { text-decoration: none; }
     a[href^="http"]::after {  font-size: 8.5px; color: #666; }
-}
+
 
 /* ============ PDF / ПЕЧАТЬ: под текущий UI ============ */
-@media print{
   @page{
     size:A4;
     margin:14mm 15mm;
@@ -128,8 +122,8 @@
   }
   html{scroll-snap-type:none;}
   html, body{ background:#fff !important; color:#111 !important; }.site-header, .main-nav, .language-switcher, .bg-scene, .skip-link,
-  .avatar-overlay, #dustCanvas, .rail,
-  .hero-badge, .hero-tags, .hero-actions, .avatar-container, .hero-stats,
+  .avatar-overlay, #dustCanvas,
+  .hero-badge, .hero-actions, .avatar-container, .hero-stats,
   .main-footer, #why, #contact, .availability-card, .contact-cards,
   .bug-trigger, .bug-toasts, .bug-popup, .bug-hud-bottom, .bug-layer,
   .copy-btn, .edu-icon, .overlay-frame, .main-nav *, .m-slit *{ display:none !important; }
@@ -218,7 +212,6 @@
     display:grid; grid-template-columns:16mm minmax(0,1fr); column-gap:5mm;
     border-top:.5pt solid #d5d5d5; padding:3pt 0 4pt;
   }
-  .experience-card:first-of-type{ border-top:0; padding-top:0; }
   .exp-year{ grid-column:1; grid-row:1; font-family:Jost, sans-serif; font-weight:300; font-size:14pt; line-height:1; color:#8a8a8a !important; }
   .exp-header{ grid-column:2; grid-row:1; display:block; }
   .project-description{ grid-column:2; grid-row:2;  line-height:1.45;   max-width:none; }
@@ -243,7 +236,6 @@
   .project-banner{ display:none; }
   .project-title{ font-family:Jost, sans-serif; font-weight:500; font-size:11pt; margin:0; }
   .project-title a{ color:#111; text-decoration:none; }
-  .project-title i{ display:none; }
   .project-tags{ display:flex; flex-wrap:wrap; gap:1.2mm 3mm; margin:1.5pt 0 2pt; }
   .project-tags .tag{ font-family:ui-monospace, monospace; font-size:6.6pt; letter-spacing:.06em; text-transform:uppercase; color:#666 !important; border:0 !important; background:none; padding:0; }
   .project-tags .tag i{ display:none; }

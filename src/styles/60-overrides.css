@@ -23,7 +23,6 @@
     letter-spacing:.12em; text-transform:uppercase;
     color:rgba(232,240,248,.26);
   }
-  .main-footer p + p{ color:rgba(232,240,248,.16); }
 }
 
 /* ============ Копирайт: в контактах на всех ширинах, без линии ============ */
@@ -70,10 +69,6 @@
 .avatar-overlay.active .overlay-close{ letter-spacing:.2em; }
 
 /* ============ Просмотр аватара: скрыть мобильную панель ============ */
-html.avatar-open .m-slit{
-  opacity:0; pointer-events:none;
-  transition:opacity .25s ease;
-}
 .m-slit{ transition:opacity .25s ease; }
 
 /* ============ Просмотр аватара: крестик без рамки ============ */

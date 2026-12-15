@@ -36,10 +36,9 @@ html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
     display:block; height:100%; background:var(--accent); opacity:.9;
     transform-origin:0 50%; transform:scaleX(0);
   }
-}
+
 
 /* ---------- FX-2. появление секций: header → content, один раз (IO) ---------- */
-@media screen and (min-width:1081px){
   /* Заголовок: opacity+translate (малая площадь). Контент: ТОЛЬКО transform.
      Опыт: opacity на большом блоке (сетка секции ~1180×600) заставляет Chrome
      растеризовать его отдельным слоем в момент старта reveal → длинный кадр
@@ -58,10 +57,9 @@ html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
     transform:none;
     transition:transform var(--fx-content) var(--fx-ease) var(--fx-delay);
   }
-}
+
 
 /* ---------- FX-3. стаггер загрузки героя (L0; аватар и h1 не гасим — LCP) ---------- */
-@media screen and (min-width:1081px){
   html.fx-hero:not(.fx-entered) #hero .hero-badge,
   html.fx-hero:not(.fx-entered) #hero .hero-subtitle,
   html.fx-hero:not(.fx-entered) #hero .hero-description,

@@ -4,29 +4,24 @@ window.__I18N__ = {
   "ru": {
     "meta": {
       "title": "Виктор Федорук — QA Game Tester",
-      "description": "Портфолио QA Game Tester / QA Engineer Виктора Федорука. Тестирование мобильных, ПК и консольных игр."
+      "description": "Портфолио QA Game Tester / QA Engineer Виктора Федорука. Тестирование мобильных, ПК и консольных игр.",
+      "og_description": "Портфолио QA Tester / QA Engineer Виктора Федорука. Ручное тестирование мобильных, ПК и консольных игр.",
+      "og_image_alt": "Виктор Федорук — QA Game Tester / QA Engineer"
     },
     "a11y": {
       "skip": "Перейти к содержимому",
       "nav_label": "Основная навигация",
       "lang_label": "Выбор языка",
+      "lang_en": "Переключить язык на английский",
+      "lang_ru": "Переключить язык на русский",
+      "slit_label": "Разделы резюме",
       "avatar_alt": "Фото Виктора Федорука",
       "avatar_open": "Увеличить фотографию",
       "overlay_alt": "Увеличенное фото",
       "overlay_close": "Закрыть"
     },
-    "badges": {
-      "advantages": "КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ",
-      "skills": "QA-ЭКСПЕРТИЗА",
-      "experience": "КАРЬЕРНАЯ ТРАЕКТОРИЯ",
-      "projects": "ИЗБРАННЫЕ ПРОЕКТЫ",
-      "tools": "ТЕХНОЛОГИЧЕСКИЙ СТЕК",
-      "education": "ОБРАЗОВАНИЕ",
-      "contact": "СВЯЗАТЬСЯ"
-    },
     "nav": {
       "title": "CV-PORTAL",
-      "status": "Открыт к предложениям",
       "profile": "Профиль",
       "advantages": "Преимущества",
       "skills": "Навыки",
@@ -45,15 +40,7 @@ window.__I18N__ = {
       "projects_label": "Проекты",
       "platforms_label": "Платформы",
       "cta_contact": "Связаться",
-      "cta_experience": "Опыт работы",
-      "download_pdf": "Скачать PDF",
-      "tags": {
-        "game_testing": "Тестирование игр",
-        "mobile": "Мобильные платформы",
-        "consoles": "Консоли",
-        "pc": "ПК",
-        "qa_control": "Контроль качества"
-      }
+      "download_pdf": "Скачать PDF"
     },
     "advantages": {
       "title": "ПОЧЕМУ Я",
@@ -154,10 +141,12 @@ window.__I18N__ = {
       "subtitle": "Мои основные игровые проекты",
       "project1": {
         "desc": "UFL — футбольный симулятор для Xbox, PlayStation и PC.",
+        "banner_alt": "UFL — баннер футбольного симулятора",
         "role": "Моя роль: тестирование игровых механик (физика мяча, поведение игроков, правила матчей), сетевых функций матчей и матчмейкинга, UI/UX и звукового сопровождения (комментаторы, атмосфера стадиона), проверка контента (анимации, формы, логотипы), тестирование игровых ботов, проведение регрессионных тестов и проверка совместимости на разных платформах."
       },
       "project2": {
         "desc": "Battle Prime — мобильный шутер для iOS/Android с динамичными PvP‑сражениями.",
+        "banner_alt": "Battle Prime — баннер мобильного шутера",
         "role": "Моя роль: проверка контента (модели, анимации, скины), тестирование игровых механик, боевых режимов, UI/UX и внутриигровых транзакций, проверка локализации, тестирование игровых ботов и игровых квестов."
       }
     },
@@ -197,8 +186,7 @@ window.__I18N__ = {
       "copied": "Скопировано"
     },
     "footer": {
-      "copyright": "© {year} Виктор Федорук. Все права защищены.",
-      "subtitle": "Портфолио QA инженера, специализирующегося на тестировании игр"
+      "copyright": "© {year} Виктор Федорук. Все права защищены."
     },
     "bugs": {
       "names": {
@@ -255,29 +243,24 @@ window.__I18N__ = {
   "en": {
     "meta": {
       "title": "Viktor Fedoruk — QA Game Tester",
-      "description": "Portfolio of Viktor Fedoruk, QA Game Tester / QA Engineer. Testing mobile, PC and console games."
+      "description": "Portfolio of Viktor Fedoruk, QA Game Tester / QA Engineer. Testing mobile, PC and console games.",
+      "og_description": "Portfolio of Viktor Fedoruk, QA Tester / QA Engineer. Manual testing of mobile, PC and console games.",
+      "og_image_alt": "Viktor Fedoruk — QA Game Tester / QA Engineer"
     },
     "a11y": {
       "skip": "Skip to content",
       "nav_label": "Main navigation",
       "lang_label": "Language selection",
+      "lang_en": "Switch language to English",
+      "lang_ru": "Switch language to Russian",
+      "slit_label": "Resume sections",
       "avatar_alt": "Portrait of Viktor Fedoruk",
       "avatar_open": "Enlarge photo",
       "overlay_alt": "Enlarged photo",
       "overlay_close": "Close"
     },
-    "badges": {
-      "advantages": "CORE COMPETENCIES",
-      "skills": "QA EXPERTISE",
-      "experience": "CAREER TIMELINE",
-      "projects": "PORTFOLIO SHOWCASE",
-      "tools": "TECH STACK",
-      "education": "ACADEMIC BACKGROUND",
-      "contact": "GET IN TOUCH"
-    },
     "nav": {
       "title": "CV-PORTAL",
-      "status": "Open to offers",
       "profile": "Profile",
       "advantages": "Advantages",
       "skills": "Skills",
@@ -296,15 +279,7 @@ window.__I18N__ = {
       "projects_label": "Projects",
       "platforms_label": "Platforms",
       "cta_contact": "Get In Touch",
-      "cta_experience": "View Experience",
-      "download_pdf": "Download PDF",
-      "tags": {
-        "game_testing": "Game Testing",
-        "mobile": "Mobile Platforms",
-        "consoles": "Consoles",
-        "pc": "PC",
-        "qa_control": "Quality Control"
-      }
+      "download_pdf": "Download PDF"
     },
     "advantages": {
       "title": "WHY ME",
@@ -405,10 +380,12 @@ window.__I18N__ = {
       "subtitle": "My main game projects",
       "project1": {
         "desc": "UFL is a football simulator for Xbox, PlayStation and PC.",
+        "banner_alt": "UFL — football simulator banner",
         "role": "My role: testing gameplay mechanics (ball physics, player behavior, match rules), match networking and matchmaking functions, UI/UX and audio support (commentary, stadium atmosphere), content validation (animations, kits, logos), testing game bots, performing regression tests, and verifying cross‑platform compatibility."
       },
       "project2": {
         "desc": "Battle Prime is a mobile shooter for iOS/Android with dynamic PvP battles.",
+        "banner_alt": "Battle Prime — mobile shooter banner",
         "role": "My role: content validation (models, animations, skins), testing gameplay mechanics, combat modes, UI/UX, and in‑game transactions, localization testing, testing game bots and game quests."
       }
     },
@@ -448,8 +425,7 @@ window.__I18N__ = {
       "copied": "Copied"
     },
     "footer": {
-      "copyright": "© {year} Viktor Fedoruk. All rights reserved.",
-      "subtitle": "Portfolio of a QA engineer specializing in game testing"
+      "copyright": "© {year} Viktor Fedoruk. All rights reserved."
     },
     "bugs": {
       "names": {

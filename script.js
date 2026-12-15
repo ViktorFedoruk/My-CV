@@ -149,6 +149,12 @@
         
         // Если язык русский, добавляем параметр, иначе оставляем чистый URL
         const currentUrl = (lang === 'ru') ? baseUrl + '?lang=ru' : baseUrl;
+        const meta = (translations[lang] && translations[lang].meta) || {};
+        const setMeta = (selector, value) => {
+            if (!value) return;
+            const el = document.querySelector(selector);
+            if (el && el.getAttribute('content') !== value) el.setAttribute('content', value);
+        };
 
         // 1. Обновляем canonical (главную ссылку для Google)
         const canonicalTag = document.querySelector('link[rel="canonical"]');
@@ -168,6 +174,16 @@
         document.querySelectorAll('meta[property="og:locale:alternate"]').forEach(function (el) {
             el.setAttribute('content', lang === 'ru' ? 'en_US' : 'ru_RU');
         });
+
+        // 4. Заголовок/описание для соцсетей и превью — на текущем языке
+        //    (title совпадает с meta.title, описание — с meta.og_description).
+        setMeta('meta[property="og:site_name"]', meta.title);
+        setMeta('meta[property="og:title"]', meta.title);
+        setMeta('meta[name="twitter:title"]', meta.title);
+        setMeta('meta[property="og:description"]', meta.og_description);
+        setMeta('meta[name="twitter:description"]', meta.og_description);
+        setMeta('meta[property="og:image:alt"]', meta.og_image_alt);
+        setMeta('meta[name="twitter:image:alt"]', meta.og_image_alt);
     }
 
     function applyDOMTranslations(lang) {
@@ -1233,7 +1249,9 @@
         if (bar) bar.remove();
         bar = document.createElement('nav');
         bar.className = 'm-slit';
-        bar.setAttribute('aria-label', 'Разделы резюме');
+        // Подпись навигации — на текущем языке (словарь; при смене языка лента пересобирается).
+        var slitDict = (window.__I18N__ && window.__I18N__[document.documentElement.lang === 'ru' ? 'ru' : 'en']) || {};
+        bar.setAttribute('aria-label', (slitDict.a11y && slitDict.a11y.slit_label) || (document.documentElement.lang === 'ru' ? 'Разделы резюме' : 'Resume sections'));
         menu = document.createElement('ul');
         menu.className = 'm-slit-menu';
         items = [];
@@ -1565,7 +1583,7 @@
         if (!src) return;
         var el = document.createElement("p");
         el.className = "m-copyright";
-        el.textContent = src.textContent.replace(/s+/g, " ").trim();
+        el.textContent = src.textContent.replace(/\s+/g, " ").trim();
         contact.appendChild(el);
     }
 

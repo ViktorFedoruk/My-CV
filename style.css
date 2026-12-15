@@ -306,7 +306,6 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; }
     padding: 60px 48px 128px 24px;
 }
 
-.landing-section { padding: 58px 0; }
 
 /* ===== SECTION HEADERS ===== */
 .section-header { margin-bottom: 38px; }
@@ -379,7 +378,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 
 
 /* ===== HERO ===== */
-.hero-card { border-radius: var(--r-xl); padding: 48px; }
 .hero-grid {
     display: grid;
     grid-template-columns: 264px 1fr;
@@ -446,12 +444,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     color: var(--ink-2);
     font-weight: 600;
 }
-.status-value {
-    font-family: var(--font-d);
-    font-size: .82rem;
-    font-weight: 600;
-    color: var(--ink);
-}
 
 .hero-badge {
     display: inline-flex;
@@ -505,12 +497,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     color: rgba(238, 241, 248, .86);
 }
 
-.hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 26px;
-}
 .tag {
     display: inline-flex;
     align-items: center;
@@ -548,18 +534,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     transform: translate(var(--mx, 0px), var(--my, 0px));
     transition: transform .3s var(--ease), box-shadow .4s, background .4s, border-color .4s;
 }
-.btn-primary {
-    background: linear-gradient(120deg, var(--spec-1), var(--spec-2), var(--spec-3));
-    color: #0a0b10;
-    box-shadow: 0 14px 34px -14px rgba(56, 189, 248, .8);
-}
 .btn-primary:hover { box-shadow: 0 20px 44px -14px rgba(56, 189, 248, .95); }
-.btn-secondary {
-    background: var(--glass-2);
-    color: var(--ink);
-    border: 1px solid var(--line);
-}
-.btn-secondary:hover { background: rgba(255, 255, 255, .13); border-color: var(--line-bright); }
 .btn-ghost {
     background: transparent;
     color: var(--ink);
@@ -601,10 +576,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
     gap: 20px;
-}
-.skill-category {
-    padding: 30px;
-    
 }
 .skill-category-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .cat-icon {
@@ -661,7 +632,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 }
 
 .item-header { font-size: .95rem; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
-.item-desc { font-size: .85rem; color: var(--ink-3); line-height: 1.55; }
 
 /* ===== EXPERIENCE TIMELINE ===== */
 .vertical-timeline-container {
@@ -681,9 +651,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     background: linear-gradient(to bottom, var(--spec-1), var(--spec-2), var(--spec-3));
     opacity: .6;
     box-shadow: 0 0 18px rgba(56, 189, 248, .5);
-}
-.experience-card.timeline-card {
-    padding: 30px;
 }
 .timeline-node {
     position: absolute;
@@ -727,9 +694,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     border: 1px solid var(--line);
 }
 .exp-location { font-size: .85rem; color: var(--ink-3); }
-.project-description { margin-top: 6px; font-size: .98rem; color: rgba(238, 241, 248, .85); }
 
-.responsibilities { margin-top: 18px; }
 .responsibilities h4 {
     font-family: var(--font-d);
     font-size: .78rem;
@@ -778,12 +743,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 
 .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 
-.project-role {
-    margin-top: 10px;
-    font-size: .86rem;
-    color: var(--ink-3);
-    line-height: 1.6;
-}
 
 .project-banner {
     margin-top: 20px;
@@ -805,10 +764,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
-}
-.tool-card {
-    padding: 24px;
-    
 }
 .tool-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .tool-card-header i { color: var(--spec-2); font-size: 1.2rem; }
@@ -865,7 +820,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     border: 1px solid var(--line);
     margin-bottom: 10px;
 }
-.education-card p { font-size: .9rem; color: var(--ink-2); }
 
 /* ===== CONTACTS ===== */
 .contact-grid {
@@ -1075,7 +1029,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
         transition-duration: .001ms !important;
     }
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; translate: none; }
 }
 
 /* ===== DESKTOP-ONLY PERF REFINEMENTS (mobile ≤768px untouched) =====
@@ -1095,7 +1048,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1280px) {
     .main-content { padding-right: 32px; }
-    .hero-card { padding: 40px; }
 }
 
 /* ============================================================================
@@ -1108,7 +1060,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 /* ---------- хедер ---------- */
 .site-header{position:fixed;z-index:950;display:flex;align-items:center;gap:10px;pointer-events:auto}
 .site-header .nav-logo{display:block}
-.site-header .logo-icon{display:none}
 .site-header .nav-title{
   display:block;font-family:var(--font-m);font-weight:500;line-height:1;
   text-transform:uppercase;
@@ -1134,7 +1085,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   color:rgba(226,236,245,.3);transition:color .3s ease;
   text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 12px rgba(0,0,0,.5);
 }
-.lang-option i{display:none}
 .lang-option:hover:not(.active){color:rgba(226,236,245,.58);background:none}
 .lang-option.active{color:#fff;background:none;box-shadow:none}
 .lang-option::before{content:'';position:absolute;left:50%;top:50%;width:86px;height:46px;
@@ -1177,7 +1127,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     background:none;border:0;box-shadow:none;
     -webkit-backdrop-filter:none;backdrop-filter:none;
   }
-  .nav-header,.nav-status,.nav-footer{display:none}
+  .nav-header{display:none}
   .main-nav::before,.main-nav::after{
     content:'';position:absolute;left:-8px;right:-8px;height:44px;pointer-events:none;z-index:2;
     -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:.9;
@@ -1230,10 +1180,8 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   .nav-menu.is-open .nav-link:hover{color:rgba(226,236,245,.8);background:none}
   .nav-menu.is-open .nav-link:hover i{color:var(--accent)}
-  .nav-link.reveal-in{animation:drum-in .46s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
 }
 
-@keyframes drum-in{from{opacity:.15;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.035);opacity:1}}
 
 /* ---------- дек и разделы ---------- */
@@ -1259,72 +1207,40 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
 
   /* преимущества */
-  .advantages-grid{display:grid;grid-template-columns:1fr 1fr;counter-reset:adv;margin-top:4px}
   .advantage-card{position:relative;display:block;padding:13px 0 13px 38px;
     border-top:1px solid var(--line-soft);counter-increment:adv;min-height:0}
   .advantage-card::before{content:counter(adv,decimal-leading-zero);position:absolute;left:0;top:15px;
     font-family:var(--font-m);font-size:10px;letter-spacing:.12em;color:var(--accent);opacity:.8}
-  .advantage-icon{display:none}
   .advantage-card .card-content h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-  .advantage-card .card-content p{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
 
   /* навыки */
-  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:4px}
-  .skill-category{padding:0}
   .skill-category-header{padding:0 0 10px;border:0}
-  .skill-category-header .cat-icon{display:none}
-  .skill-category-header h3{font-size:18px;}
-  .skill-category-header p{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
   .skill-list{margin-top:8px}
   .skill-item{display:grid;grid-template-columns:12px 1fr;column-gap:10px;padding:7px 0;
     border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none}
-  .skill-item:last-child{border-bottom:1px solid var(--line-soft)}
   .skill-marker{width:5px;height:5px;border-radius:1px;background:var(--accent);opacity:.65;
     transform:rotate(45deg) translateY(2px)}
-  .item-header{font-size:13.5px;font-weight:600}
-  .item-desc{margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
 
   /* опыт */
-  .timeline{display:block;max-width:1180px}
-  .timeline::before,.timeline-laser-line,.timeline-node,.timeline-duration{content:none;display:none}
+  .timeline-laser-line,.timeline-node,.timeline-duration{content:none;display:none}
   .experience-card{position:relative;padding:22px 0;border-top:1px solid var(--line-soft);margin:0}
-  .exp-header{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px}
   
-  .position-title{margin-top:6px;}
   .exp-date{font-family:var(--font-m);letter-spacing:.1em;text-transform:uppercase;}
-  .responsibilities{margin-top:14px}
   .resp-tag{display:inline-flex;align-items:center;gap:8px;border:0;background:none;border-radius:0;padding:0;
     }
   .resp-tag::before{content:'·';color:var(--accent)}
 
   /* проекты */
-  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:4px}
   .project-card{padding:18px 0;border-top:1px solid var(--line-soft)}
-  .project-card img{display:none}
-  .project-title{font-size:19px;}
-  .project-role{margin-top:5px;font-size:13px;color:var(--ink-3)}
-  .project-desc{margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-  .project-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-  .project-tags .tag{border:0;background:none;padding:0;font-size:12px;color:var(--ink-3)}
 
   /* инструменты */
-  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:4px}
-  .tool-card{padding:18px 0;border-top:1px solid var(--line-soft)}
-  .tool-card-header h3{font-size:15px;font-weight:600}
-  .tool-pill{border:0;background:none;padding:0;font-size:13px;color:var(--ink-3)}
 
   /* образование */
-  .education-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:4px}
-  .education-card{padding:18px 0;border-top:1px solid var(--line-soft)}
-  .education-card h3{font-size:17px}
   .edu-year{display:inline-block;margin-top:6px;border:0;padding:0;background:none;
     font-family:var(--font-m);font-size:10px;letter-spacing:.12em;color:var(--accent)}
 
   /* контакты */
   .contact-cards{display:grid;grid-template-columns:1.1fr .9fr;gap:0 64px;align-items:start;margin-top:4px}
-  .contact-card{padding:16px 0;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr auto;align-items:center}
-  .card-link{font-size:15px}
-  .availability-card{padding:18px 0 0;border-top:1px solid var(--line-soft)}
   .availability-card .avail-status{border:0;background:none;padding:0;
     font-family:var(--font-m);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7fe7c4}
   .avail-time{margin-top:10px;border:0;padding:0;background:none;font-size:12px;color:var(--ink-3)}
@@ -1333,13 +1249,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   #hero .hero-card{background:none;border:0;box-shadow:none;padding:0;max-width:1180px}
   #hero .hero-grid{display:grid;}
   #hero .hero-avatar-col{display:flex;flex-direction:column;align-items:center;gap:0}
-  #hero .avatar{position:relative;margin:0}
   
-  #hero .avatar-glow{display:none}
-  #hero .avatar::before,#hero .avatar::after{content:'';position:absolute;border-radius:50%;
-    border:1px solid rgba(103,232,249,.32);pointer-events:none}
-  #hero .avatar::before{inset:-16px;animation:pulse 7s ease-in-out infinite}
-  #hero .avatar::after{inset:-38px;border-color:rgba(103,232,249,.16);animation:pulse 7s ease-in-out infinite;animation-delay:-2.3s}
   
   #hero .stat-pill{flex-direction:column;gap:5px;background:none;border:0;padding:0;box-shadow:none;border-radius:0}
   #hero .stat-pill-header{font-family:var(--font-m);text-transform:uppercase;}
@@ -1352,22 +1262,15 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
   
-  #hero .hero-tags .tag{border-bottom:1px solid rgba(255,255,255,.14);
-    font-family:var(--font-m);}
-  #hero .hero-tags .tag i{color:var(--accent);opacity:.7;}
   #hero .hero-actions{display:flex;align-items:center}
   #hero .btn{border-radius:var(--r);font-weight:600;}
   #hero .btn-primary{background:rgba(103,232,249,.08);color:#fff;border:1px solid rgba(160,235,250,.5);
     box-shadow:0 0 30px -18px rgba(103,232,249,.9)}
   #hero .btn-primary:hover{background:rgba(103,232,249,.14)}
-  #hero .btn-secondary{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.2);border-radius:0;
-    padding:0 0 3px;color:var(--ink-2)}
   #hero .btn-ghost{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;
     padding:0 0 3px;color:var(--ink-3)}
   #hero .hero-actions .btn i{margin-right:8px}
-}
 
-@media (min-width:1081px){
   /* рельс: короче и растворяется книзу */
   
   
@@ -1383,27 +1286,20 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     
   }
   #hero .hero-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-}
 
-@media (min-width:1081px){
   
   #hero .stat-pill{align-items:flex-start;text-align:left}
   
   
-  #hero .hero-tags .tag i{margin-right:5px}
   
   
-}
 
-
-@media (min-width:1081px){
   /* рельс ниже и с большим отступом от номера */
   
   
 
   /* контент крупнее и читаемее */
   
-  #hero .avatar{width:300px;height:300px}
   
   
   
@@ -1411,13 +1307,9 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
   
-  #hero .btn-secondary,#hero .btn-ghost{font-size:15.5px}
   #hero .hero-badge{color:#c3ccd8}
   
-}
 
-@media (min-width:1081px){
-  .main-footer{display:none}
   .main-nav{border-radius:0 !important}
   
   
@@ -1440,9 +1332,8 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   #hero .btn{font-size:16px;padding:15px 28px}
   
-}
+
 /* ---------- чистка визуала: кнопки, рельс, выравнивание, пилюли ---------- */
-@media (min-width:1081px){
   /* 1. кнопки строго по тексту */
   #hero .btn{width:max-content;flex:0 0 auto}
   
@@ -1462,8 +1353,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   #hero .hero-info{padding-top:0}
 
 /* шаг: убрать свечение у гравировки в хедере */
-.site-header .nav-title,
-.site-header .nav-title span{
+.site-header .nav-title{
   background:none;
   -webkit-background-clip:initial;background-clip:initial;
   
@@ -1475,8 +1365,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 .site-header::after{box-shadow:none}
 
 /* шаг: гравировка прозрачнее и без тиснения */
-.site-header .nav-title,
-.site-header .nav-title span{
+.site-header .nav-title{
   color:rgba(232,240,248,.2);
   text-shadow:none;
   -webkit-text-fill-color:currentColor !important;
@@ -1525,7 +1414,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
 
   #hero .hero-actions{flex-wrap:nowrap;gap:clamp(16px,1.6vw,28px)}
-  #hero .hero-actions .btn-secondary,
   #hero .hero-actions .btn-ghost{
     display:inline-flex;align-items:center;
     width:auto;flex:0 0 auto;
@@ -1534,9 +1422,7 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     white-space:nowrap;
     text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;
   }
-  #hero .hero-actions .btn-secondary i,
   #hero .hero-actions .btn-ghost i{display:none}
-  #hero .hero-actions .btn-secondary{text-decoration-color:rgba(255,255,255,.26)}
   #hero .hero-actions .btn-ghost{text-decoration-color:rgba(255,255,255,.18)}
   #hero .hero-actions .btn-primary{border-radius:var(--r)}
 
@@ -1545,7 +1431,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
     }
   #hero .stat-pill-header{display:block}
   
-  #hero .hero-tags{white-space:nowrap}
   
   
 
@@ -1555,9 +1440,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
   .company-name{color:#fff;}
-  .position-title{color:#c6d0dc}
-  .exp-date{color:#93a0ae}
-  .resp-tag{color:#c6d0dc}
 
 
 /* шаг: заголовки на Jost */
@@ -1577,8 +1459,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   #hero .status-value{font-weight:500}
   
-  #hero .hero-tags .tag{
-    border-bottom-color:rgba(255,255,255,.14)}
   
 
   
@@ -1587,7 +1467,6 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
   
-  #hero .hero-tags .tag i{font-size:clamp(9px,.6vw,11px)}
   #hero .hero-actions .btn-primary{font-size:clamp(14px,.95vw,18px)}
   
   #hero .hero-badge{font-size:clamp(10px,.62vw,12.5px)}
@@ -1609,12 +1488,10 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
   
-  #hero .hero-tags{ max-width: 100%;  }
   
-  #hero .hero-actions .btn-secondary, #hero .hero-actions .btn-ghost{ font-size: 15px; color: #9aa6b4; }
+  #hero .hero-actions .btn-ghost{ font-size: 15px; color: #9aa6b4; }
 
   .aurora{ opacity: .22; }
-  .bg-grain{ opacity: .06; }
   .site-header .nav-title{ color: rgba(236,243,250,.5) !important; }
 
   
@@ -1642,30 +1519,13 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
   
   
 
-  #hero .hero-tags{
-      align-items:center;
-     margin-top:24px;
-  }
-  #hero .hero-tags .tag{
-    border:0; padding:0; background:none;
-    font-size:12.5px; letter-spacing:.04em; color:#9aa6b4;
-    display:inline-flex; align-items:center; white-space:nowrap;
-  }
-  #hero .hero-tags .tag + .tag::before{
-     margin:0 12px; color:rgba(255,255,255,.22);
-  }
 
   
   #hero .stat-pill{display:block;width:auto !important;flex:0 0 auto;min-width:0}
   #hero .status-value{white-space:nowrap;display:block}
 
-  #hero .hero-tags{ flex-wrap:wrap; row-gap:8px; }
-  #hero .hero-tags .tag{ flex:0 0 auto; }
 
-  #hero .hero-tags{ gap:10px 22px; }
-  #hero .hero-tags .tag + .tag::before{ content:none; }
 
-  #hero .hero-tags{ display:none; }
 
   #hero .hero-stats{
     display:flex; flex-wrap:nowrap;
@@ -1703,40 +1563,11 @@ html.perf-lite .bugs-active .cursor-glow{ display:none !important; }
 /* страховка: в печати цифры всегда видимы */
 
 /* правка: анимация волны не должна перебивать :hover */
-.nav-link.reveal-in{ animation-fill-mode: backwards; }
 
 /* просмотр аватара */
 #hero .avatar-container{ cursor: zoom-in; }
 #hero .avatar-container:focus-visible{ outline: 1px solid rgba(103,232,249,.6); outline-offset: 6px; border-radius: 50%; }
-.avatar-view__backdrop{
-  position: absolute; inset: 0; 
-   
-  opacity: 0; transition: opacity .35s ease;
-}
-.avatar-view__img{
-  position: fixed; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 40px 120px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(160,235,250,.22);
-  will-change: transform;
-}
-.avatar-view__close{
-  position: fixed; top: 26px; right: 34px;
-  background: none; border: 0; padding: 6px 2px;
-  font: 500 11px/1 ui-monospace, monospace; letter-spacing: .24em; text-transform: uppercase;
-  color: rgba(236,243,250,.55); cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity .3s ease, color .2s ease;
-  border-bottom: 1px solid rgba(255,255,255,.18);
-}
-.avatar-view__close:hover{ color: #e8f0f8; }
-html.avatar-open{ overflow: hidden; }
-.avatar-view__backdrop{ background: rgba(4,6,10,.93); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-html.avatar-open .main-nav,
-html.avatar-open .language-switcher,
-html.avatar-open .site-header{
-   pointer-events: none;
-  
-}
 .main-nav, .language-switcher, .site-header{ transition: opacity .3s ease; }
-.avatar-view__close{ z-index: 9001; }
 
 /* редизайн просмотра аватара: полноформат из миниатюры */
 .avatar-overlay{
@@ -1746,6 +1577,15 @@ html.avatar-open .site-header{
   
 }
 
+/* В JS-режиме перекрывается 60-overrides (.overlay-frame .overlay-image), но в no-JS
+   разметка без .overlay-frame — правило нужно для паритета скрытого оверлея. */
+.avatar-overlay .overlay-image{
+  position: fixed; object-fit: cover;
+  box-shadow: 0 40px 120px -28px rgba(0,0,0,.85), 0 0 0 1px rgba(160,235,250,.18);
+  max-width: none; max-height: none;
+  margin: 0;
+}
+
 .avatar-overlay .overlay-backdrop{
   position: absolute; inset: 0;
   background: rgba(4,6,10,.93);
@@ -1753,13 +1593,6 @@ html.avatar-open .site-header{
   opacity: 0; transition: opacity .35s ease;
 }
 
-.avatar-overlay .overlay-image{
-  position: fixed; object-fit: cover;
-  box-shadow: 0 40px 120px -28px rgba(0,0,0,.85), 0 0 0 1px rgba(160,235,250,.18);
-  
-  max-width: none; max-height: none;
-  margin: 0;
-}
 .avatar-overlay .overlay-close{
   position: fixed; top: 26px; right: 34px;
   left: auto; bottom: auto;
@@ -1781,18 +1614,13 @@ html.avatar-open .site-header{
 
 /* закрытие — нейтральная иконка вместо слова */
 .avatar-overlay .overlay-close{ font-size: 16px; letter-spacing: 0 !important; color: rgba(236,243,250,.6); border-bottom: 0; padding: 8px; }
-.avatar-overlay .overlay-close i{ display: inline-block; font-size: 15px; }
-.avatar-overlay .overlay-close::after{ content: none; }
-html.avatar-open .main-nav, html.avatar-open .language-switcher, html.avatar-open .site-header{ opacity: 0; transition: opacity .3s ease; }
 
 /* видимость оверлея */
 .avatar-overlay{ visibility: hidden; pointer-events: none; opacity: 1; }
-.avatar-overlay.active, .avatar-overlay.closing{ visibility: visible; }
+.avatar-overlay.active{ visibility: visible; }
 .avatar-overlay.active{ pointer-events: auto; }
 .avatar-overlay.active .overlay-backdrop{ opacity: 1; }
-.avatar-overlay.closing .overlay-backdrop{ opacity: 0; }
-.avatar-overlay:not(.active):not(.closing) .overlay-image{ opacity: 0 !important; }
-.avatar-overlay.closing .overlay-close{ opacity: 0; }
+.avatar-overlay:not(.active) .overlay-image{ opacity: 0 !important; }
 
 /* правка: у миниатюры нет своей рамки — только кольца контейнера */
 #hero .avatar-image{ border: 0; box-shadow: none; }
@@ -1818,15 +1646,6 @@ html.avatar-open .main-nav, html.avatar-open .language-switcher, html.avatar-ope
   #hero .hero-stats{ width: clamp(440px, 33vw, 690px); max-width: none; }
 
   
-  .landing-section::after{
-    
-    
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    
-    letter-spacing: 0;
-    
-  }
   
   
   
@@ -1837,13 +1656,6 @@ html.avatar-open .main-nav, html.avatar-open .language-switcher, html.avatar-ope
   
 
   
-  .landing-section::after{
-    left: calc(var(--pad-l) - 68px - 7px);
-    top: 22px;
-    width: 14px; text-align: center;
-    font-size: 13px;
-    color: rgba(160,235,250,.7);
-  }
 
   
   #hero::after, #why::after, #skills::after, #experience::after,
@@ -1885,13 +1697,7 @@ html.snap-off{ scroll-snap-type: none; }
   .section-subtitle{ font-size: clamp(15px, 1.05vw, 18px); color: #a7b3c1; margin-top: 16px; }
   .section-header{ margin-bottom: clamp(36px, 3.2vw, 60px); }
 
-  .advantages-grid{ gap: clamp(26px, 2.4vw, 46px) clamp(48px, 5vw, 110px); }
-  .advantage-card h3{ font-size: clamp(16px, 1.15vw, 20px); color: #f2f6fb; }
-  .advantage-card p{ font-size: clamp(13.5px, .95vw, 16px); line-height: 1.62; color: #a7b3c1; }
 
-  .company-name{ font-size: clamp(21px, 1.5vw, 27px); }
-  .position-title{ font-size: clamp(14px, .95vw, 16px); }
-  .resp-tag{ font-size: clamp(12.5px, .88vw, 15px); }
   .exp-date, .exp-location{ font-size: clamp(11px, .75vw, 13px); }
  html{ scroll-behavior: auto !important; } 
   .nav-link.active{  opacity: 1; }
@@ -1909,7 +1715,6 @@ html.snap-off{ scroll-snap-type: none; }
 /* при раскрытии пункты не проявляются каскадом — список просто растёт */
 
 /* раскрытие: короткое проявление всего списка */
-@keyframes navListFade{ from{ opacity: .25 } to{ opacity: 1 } }
   .nav-menu.is-open .nav-link.active{ opacity: 1;  }
 
   .nav-link, .nav-link *{ filter: none; }
@@ -1949,13 +1754,12 @@ html.snap-off{ scroll-snap-type: none; }
   .nav-menu.is-open, .nav-menu.is-open .nav-link, .nav-menu.is-open .nav-link .nav-label{
     -webkit-mask-image: none; mask-image: none;
   }
-  .main-nav.is-open, .main-nav:has(.nav-menu.is-open){ -webkit-mask-image: none; mask-image: none; }
+  .main-nav:has(.nav-menu.is-open){ -webkit-mask-image: none; mask-image: none; }
 
   .nav-menu .nav-link{ transform: translateZ(0) !important; backface-visibility: hidden; }
 
 
 /* источник мыльности: transform: scale() на подписи — снимаем полностью */
-.nav-link .nav-label, .nav-link .nav-label *{ transform: none; }
   .nav-menu .nav-link .nav-label{ transform: none !important;  }
 
   .main-nav{ transition: background-color .2s ease, box-shadow .2s ease; }
@@ -2035,21 +1839,11 @@ html.snap-off{ scroll-snap-type: none; }
   
 
   /* раскрытие через трансформ, без анимации высоты */
-  @keyframes drumOpen{ from{ transform: scaleY(.9); opacity: .35; } to{ transform: scaleY(1); opacity: 1; } }
   .nav-menu.is-open{ transform-origin: 50% 50%;  }
 
-  @keyframes drumOpenSoft{
-    from{ transform: translateY(10px) scale(.985); opacity: .25; }
-    60%{ opacity: 1; }
-    to{ transform: translateY(0) scale(1); opacity: 1; }
-  }
   
   .nav-menu.is-open .nav-link{ animation: none; }
 
-  @keyframes drumReveal{
-    from{ clip-path: inset(0 0 100% 0); opacity: .55; }
-    to{ clip-path: inset(0 0 0 0); opacity: 1; }
-  }
   
   
 
@@ -2204,7 +1998,6 @@ html.snap-off{ scroll-snap-type: none; }
   
   #experience .vertical-timeline-container{ padding-left:0; }
   
-  #experience .experience-card:first-of-type{ border-top:0; padding-top:0; }
   #experience .exp-header{ display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start; }
   #experience .company-name{ font-family:var(--font-d); font-weight:500;  display:flex; align-items:center; gap:10px; }
   #experience .company-name i{ color:#67e8f9; font-size:14px; }
@@ -2219,10 +2012,6 @@ html.snap-off{ scroll-snap-type: none; }
   
   #experience .resp-tag::before{  flex:0 0 4px;     transform:translateY(-3px); }
 
-  #experience [class*="respons"]{ display:block; }
-  #experience [class*="resp-tags"], #experience [class*="resp-list"]{
-    display:grid; grid-template-columns:1fr 1fr; gap:9px 44px; margin-top:12px;
-  }
   
 
   #experience .responsibilities{ display:block; margin-top:18px; }
@@ -2696,13 +2485,10 @@ html.snap-off{ scroll-snap-type: none; }
   color:#ffffff; filter:none;
 }
 .bug-popup-btn:not(.bug-popup-primary):hover{ border-color:rgba(255,255,255,.24); color:#e9eff6; background:none; }
-  .main-nav .nav-link{ transition:scale .3s cubic-bezier(.22,1,.36,1), filter .25s ease, opacity .25s ease; }
-  .main-nav .nav-link .nav-label{ transition:font-size .2s ease, color .2s ease; }
 
   .nav-menu.is-open .nav-link{ transition: opacity .22s ease, filter .22s ease, scale .22s ease !important; }
   
 
-@keyframes navListIn{ from{ opacity:.25; } to{ opacity:1; } }
   .nav-menu .nav-link.active,
   .nav-menu.is-open .nav-link.active,
   .nav-menu:not(.is-open) .nav-link.active{ scale: 1.08; transition: none !important; font-weight: 600; }
@@ -2717,13 +2503,10 @@ html.snap-off{ scroll-snap-type: none; }
   .nav-link.active .nav-label,
   .nav-menu.is-open .nav-link.active i,
   .nav-menu.is-open .nav-link.active .nav-label{ transform: scale(1.07) !important; }
-  .nav-menu .nav-link i,
-  .nav-menu .nav-link .nav-label{ transition: none; }
  .main-nav{ height:220px; }  .main-nav:has(.nav-menu.is-open){ height:528px; } 
-}
+
 
 /* маркеры списков на экране: выравниваем по центру первой строки (em, а не фиксированные px) */
-@media (min-width:1081px){
   #tools .tool-pill{ align-items:start; }
   #tools .tool-pill::before{ margin-top:calc(.65em - 2px); }
   #experience .resp-tag{ align-items:start; }
@@ -2739,7 +2522,6 @@ html.snap-off{ scroll-snap-type: none; }
   html body #mainContent .hero-badge span{ font-size:12.5px; }
   html body #mainContent .project-tags .tag{ font-size:12px; }
   html body #mainContent .m-copyright{ font-size:12.5px; }
-  html body #mainContent .exp-date{ font-size:13px; line-height:1.4; }
   html body #mainContent .exp-location span{ font-size:13px; }
   html body #mainContent .contact-card .card-body h3{ font-size:13px; }
   html body #mainContent .avail-status span{ font-size:13px; }
@@ -2748,16 +2530,14 @@ html.snap-off{ scroll-snap-type: none; }
   html body #mainContent .item-desc{ font-size:15px; line-height:1.55; }
   html body #mainContent .resp-tag{ font-size:15px; line-height:1.55; }
   html body #mainContent .project-role{ font-size:14.5px; line-height:1.5; }
-  html body #mainContent .card-sub{ font-size:14.5px; }
   html body #mainContent .avail-location span, html body #mainContent .avail-time span{ font-size:14.5px; }
   html body #mainContent #experience .exp-meta{ width:158px; }
   
-}
+
 
 /* ===== P1-P5: РЕЙЛ БЕЗ МЫЛА, БАЛАНС HERO, ВОЗВРАТ ДЛИТЕЛЬНОСТЕЙ =====
    Глубину в барабане делают масштаб и цвет, а не filter: blur() (мыло по тексту + растр
    на каждый пролёт). Контраст неактивных пунктов поднят с ~2.1:1 до 4.6-7.4:1. */
-@media screen and (min-width:1081px){
   html body .nav-menu:not(.is-open) .nav-link:not(.active){ opacity:1 !important; filter:none; }
   html body .nav-menu:not(.is-open) .nav-link:not(.active) .nav-label{ color:rgba(226,236,245,.66) !important; }
   html body .nav-menu:not(.is-open) .nav-link[data-dist="2"]{ scale:.95; }
@@ -2806,7 +2586,6 @@ html.snap-off{ scroll-snap-type: none; }
     font-size:11.5px; letter-spacing:.12em; opacity:.9 !important;
   }
 
-  html body .landing-section{  justify-content:safe center; }
   html body #skills .skill-item{ padding: clamp(7px, 1.05vh, 15px) 0; }
   html body #skills .skills-grid{ margin-top: clamp(18px, 4.2vh, 40px); }
   html body #experience .experience-card{ padding: clamp(10px, 2vh, 20px) 0; }
@@ -2842,8 +2621,7 @@ html.snap-off{ scroll-snap-type: none; }
   html body #experience .project-description{ display:none; }
   html body #experience .exp-location{ display:none; }
   html body #why .advantage-card{ padding:8px 0; }
-  html body #why .card-desc, html body #why .advantage-card p{ line-height:1.4; margin-top:4px; }
-  html body #why .card-title{ font-size:17px; }
+  html body #why .advantage-card p{ line-height:1.4; margin-top:4px; }
 }
 
 /* ===== P5b: ДАТА ОПЫТА В ОДНУ СТРОКУ =====
@@ -2853,11 +2631,10 @@ html.snap-off{ scroll-snap-type: none; }
   html body #mainContent #experience .exp-date{
     white-space:nowrap;  
   }
-}
+
 
 /* ===== P2b: ФОЛИО С ОБЩИМ ЧИСЛОМ =====
    Правила ниже перебивают нумерацию по id (у неё специфичность выше), добавляя "/ 08". */
-@media screen and (min-width:1081px){
   html body #hero::after,
   html body #why::after,
   html body #skills::after,
@@ -2870,29 +2647,26 @@ html.snap-off{ scroll-snap-type: none; }
     font-size: 11.5px; letter-spacing: .12em;
     color: rgba(103,232,249,.9);
   }
-}
+
 
 /* дата опыта: 12 px, чтобы 153-px строка гарантированно влезала в колонку 158 px */
-@media screen and (min-width:1081px){
   html body #mainContent #experience .exp-date{ font-size:13px; letter-spacing:.06em; }
-}
+
 
 /* ===== P6: ЕДИНЫЙ УРОВЕНЬ ЗАГОЛОВКОВ =====
    Секции центрировали контент по вертикали, поэтому заголовки вставали на разной высоте
    (от 46 до 203 px на 1440x900) и «прыгали» при переходе. Теперь контент прижат к одной
    линии сверху; hero остаётся центрированным, у него вместо заголовка аватар и имя. */
-@media screen and (min-width:1081px){
   html body .landing-section:not(#hero){
     
     justify-content:safe flex-start;
     padding-top:clamp(48px, 8vh, 96px);
   }
-}
+
 
 /* ===== P6b: КОНТАКТЫ НЕ ПРИЖАТЫ К ПОТОЛКУ =====
    У контактов всего один блок контента и копирайт, прижатый к низу: при общем выравнивании
    сверху между ними оставалась дыра. Тело секции центрируем в остатке под заголовком. */
-@media screen and (min-width:1081px){
   html body #contact > .contact-grid{ margin-top:auto; margin-bottom:auto; }
 }
 
@@ -2934,10 +2708,9 @@ html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
     display:block; height:100%; background:var(--accent); opacity:.9;
     transform-origin:0 50%; transform:scaleX(0);
   }
-}
+
 
 /* ---------- FX-2. появление секций: header → content, один раз (IO) ---------- */
-@media screen and (min-width:1081px){
   /* Заголовок: opacity+translate (малая площадь). Контент: ТОЛЬКО transform.
      Опыт: opacity на большом блоке (сетка секции ~1180×600) заставляет Chrome
      растеризовать его отдельным слоем в момент старта reveal → длинный кадр
@@ -2956,10 +2729,9 @@ html.fx-ready .timeline-duration{ font-variant-numeric: tabular-nums; }
     transform:none;
     transition:transform var(--fx-content) var(--fx-ease) var(--fx-delay);
   }
-}
+
 
 /* ---------- FX-3. стаггер загрузки героя (L0; аватар и h1 не гасим — LCP) ---------- */
-@media screen and (min-width:1081px){
   html.fx-hero:not(.fx-entered) #hero .hero-badge,
   html.fx-hero:not(.fx-entered) #hero .hero-subtitle,
   html.fx-hero:not(.fx-entered) #hero .hero-description,
@@ -3187,15 +2959,12 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     /* skip-link/nav focus targets: не прятаться под фиксированным свитчером языка */
     .landing-section, .hero-card { scroll-margin-top: 72px; }
 
-    .hero-card { padding: 26px 20px; }
     .hero-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
     .hero-avatar-col { margin: 0 auto; }
     .hero-stats { width: 100%; max-width: 340px; margin: 0 auto; }
-    .hero-tags, .hero-actions { justify-content: center; }
+    .hero-actions { justify-content: center; }
     .hero-actions { flex-direction: column; width: 100%; }
     .hero-actions .btn { width: 100%; justify-content: center; }
-    .hero-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
-    .avatar-container { width: 204px; height: 204px; }
 
     /* Сохраняем видимый фокус в верхней части hero-карточки (аватар, стат-пилюли, кнопки):
        выносим интерактивные элементы выше декор-слоёв .glass и задаём явное кольцо фокуса */
@@ -3224,12 +2993,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     .vertical-timeline-container { padding-left: 26px; }
     .timeline-node { left: -19px; }
 
-    .section-title { font-size: 1.7rem; }
 }
 
 @media (max-width: 420px) {
-    .main-content { padding: 20px 14px calc(92px + env(safe-area-inset-bottom, 0px)); }
-    .hero-card { padding: 22px 16px; }
     .avatar-container { width: 180px; height: 180px; }
     .hero-actions .btn { padding: 13px 18px; }
 }
@@ -3273,10 +3039,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     scroll-behavior:auto;
   }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: разделы в новом языке ============ */
-@media screen and (max-width:1080px){
   /* общее: убираем стекло, карточки и скругления */
   .glass, .hero-card, .advantage-card, .skill-category, .experience-card,
   .project-card, .tool-card, .education-card, .contact-card{
@@ -3311,7 +3076,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   
   
-  #hero .hero-tags{ display:none; }
   
   #hero .stat-pill{
      align-items:baseline; justify-content:space-between;
@@ -3354,7 +3118,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #experience .vertical-timeline-container{ padding:0; }
   #experience .timeline-laser-line, #experience .timeline-node{ display:none; }
   #experience .experience-card{ border-top:1px solid rgba(255,255,255,.09); padding:16px 0; }
-  #experience .experience-card:first-of-type{ border-top:0; padding-top:0; }
   #experience .exp-header{ display:block; }
   #experience .company-name{  font-weight:500;  display:flex; align-items:center; gap:8px; }
   #experience .company-name i{ display:none; }
@@ -3435,10 +3198,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #education .education-card h3{  font-weight:500;  margin:0; }
   #education .edu-sub{  color:#a7b3c1; margin-top:3px; }
   #education .education-card p{  line-height:1.5; color:#7b8794; margin-top:8px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фиксы хрома и типографики ============ */
-@media screen and (max-width:1080px){
   #hero .hero-card{ display:block; text-align:left; }#hero .hero-grid{ display:block; text-align:left; align-items:flex-start; }
   #hero .hero-description, #hero .hero-subtitle, #hero .hero-title{ text-align:left; }
 
@@ -3449,20 +3211,18 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   #experience .timeline-duration::after{ content:'  ·  '; color:#3f4a56; }
   #experience .exp-location{ margin-top:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 2 ============ */
-@media screen and (max-width:1080px){
   .landing-section{ border:0; }
   .section-title::after, .section-title::before{ content:none; }
   .section-title{ border-bottom:1px solid rgba(255,255,255,.09); }
   .section-header::after{ content:none; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: собственная нижняя «Щель» ============ */
 /* .main-nav на мобиле скрыт (display:none): вся мобильная навигация — .m-slit ниже.
    Прежние mobile-правила .main-nav/.nav-menu/.nav-link/.nav-label удалены как мёртвые. */
-@media screen and (max-width:1080px){
   .main-nav{ display:none; }
 
   .m-slit{
@@ -3496,20 +3256,17 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
      display:block; width:22px; height:1px; margin:8px auto 0;
     background:rgba(103,232,249,.8); box-shadow:0 0 10px rgba(103,232,249,.55);
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 3 (hero + служебные линии) ============ */
-@media screen and (max-width:1080px){
   #hero .avatar-container{ display:block;  }
   
   #hero .hero-title::after, #hero .hero-title::before{ content:none; }
   #experience .exp-meta{ white-space:normal; }
   #experience .exp-location{ display:inline; }
-  .landing-section > .section-header + *{ margin-top:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 4 ============ */
-@media screen and (max-width:1080px){
   /* навыки: строки вместо карточек */
   #skills .skill-item{
     display:block; background:none; border:0; border-radius:0;
@@ -3541,10 +3298,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #projects .project-title{ order:0; }
   #projects .project-description{ order:2; }
   #projects .project-role{ order:3; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 5 ============ */
-@media screen and (max-width:1080px){
   #hero .avatar-container{
     margin-left:0; margin-right:auto; 
     align-self:flex-start; justify-self:start; position:static;
@@ -3552,17 +3308,13 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   #hero .hero-card{ border:0; padding-top:0; }
   #hero .hero-card > *:first-child{ margin-top:0; }
-  #hero .section-title{ border-bottom:0; }
-}
 
-/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 6 (убираем свечения hero) ============ */
-@media screen and (max-width:1080px){#hero .avatar-glow{ display:none; }
-  #hero .avatar-container::before, #hero .avatar-container::after{ content:none; }
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 6 (убираем свечения hero) ============ */  #hero .avatar-container::before, #hero .avatar-container::after{ content:none; }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 7 (контакты, год образования) ============ */
-@media screen and (max-width:1080px){
   #education .edu-year{
     border:0; background:none; border-radius:0; padding:0;
     box-shadow:none;
@@ -3581,20 +3333,19 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     border:0; background:none; border-radius:0; padding:0;
      
   }
-  #contact .avail-time i, #contact .avail-status i{ display:none; }
+  #contact .avail-time i{ display:none; }
   #contact .contact-card, #contact .contact-link{
      grid-template-columns:1fr auto; align-items:center;
     border:0; border-top:1px solid rgba(255,255,255,.08);
     border-radius:0;  padding:12px 0; gap:10px;
   }
   #contact .contact-card:first-child, #contact .contact-link:first-child{ border-top:0; padding-top:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 8 (фон, шапка, кнопки hero) ============ */
-@media screen and (max-width:1080px){
   /* шапка: без фона и обводки у лого */
   .site-header{ background:none; border:0; box-shadow:none; }
-  .site-header .nav-title, .site-header .logo{
+  .site-header .nav-title{
      -webkit-text-stroke:0;
       
     background:none;
@@ -3626,12 +3377,10 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   #hero .hero-actions > *:first-child{ border-top:0; }
   #hero .hero-actions > *:last-child{ border-bottom:1px solid rgba(255,255,255,.09); }
-  #hero .hero-actions i{ width:14px; height:14px; font-size:12px; color:rgba(103,232,249,.8); }
   #hero .hero-actions .btn-primary, #hero .hero-actions a:first-child{ color:#fff; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 9 (шрифты, кнопки, переключатель языка) ============ */
-@media screen and (max-width:1080px){
   /* реальный Jost вместо наследованного Unbounded */
   .section-title,
   #hero .hero-title,
@@ -3648,55 +3397,36 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
 
   /* кнопки hero: текст слева, иконка справа */
-  #hero .hero-actions > *{
-    justify-content:flex-start; gap:10px;
-  }
-  #hero .hero-actions > * i{ order:2; margin-left:auto; }
   #hero .hero-actions > *:hover{ color:#67e8f9; }
 
   /* переключатель языка: без плашки */
   .language-switcher{ background:none; border:0; box-shadow:none; padding:0; }
-  .language-switcher button, .language-switcher a, .language-switcher .lang{
+  .language-switcher button{
     background:none; border:0; box-shadow:none; border-radius:0;
      font:400 9px/1 "Manrope", sans-serif; 
     
   }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 10 (подчёркивания, кольцо аватара) ============ */
-@media screen and (max-width:1080px){
-  #hero .hero-actions > *, #hero .hero-actions a{ text-decoration:none; }
   #hero .hero-actions > *::after{ content:none; }
-  .language-switcher::after, .language-switcher .active::after, .language-switcher .lang::after{ content:none; }
+  .language-switcher::after, .language-switcher .active::after{ content:none; }
   
   #hero .avatar-container img, #hero .avatar-image{ border:0; box-shadow:none; }
-}
 
-/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 11 (контакты, инструменты) ============ */
-@media screen and (max-width:1080px){ #contact a{
-    color:#fff;  border-bottom:0;
-  }
-  #contact i{ display:none; }
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 11 (контакты, инструменты) ============ */  #contact i{ display:none; }
 
   
   #tools .tool-pill{ margin-right:10px; }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 12 (ссылки в контактах) ============ */
-@media screen and (max-width:1080px){
-  #contact [class*="     "],
-  #contact [class*="     "] *{
-    color:#fff; text-decoration:none; border:0;
-    background:none; box-shadow:none;
-  }
-  #contact a{ text-decoration:none; } #contact [class*="     "] a:hover{ color:#67e8f9; }
-  #contact .contact-card, #contact .contact-link{ background:none; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 13 (контакты: снять градиентный текст и подчёркивание) ============ */
-@media screen and (max-width:1080px){
   #contact .contact-card, #contact .contact-card *{
     color:#fff;
     -webkit-text-fill-color:#fff;
@@ -3707,10 +3437,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     box-shadow:none;
   }
   #contact .contact-card *::before, #contact .contact-card *::after{ content:none; background:none; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 14 (иерархия контактов) ============ */
-@media screen and (max-width:1080px){
   #contact .contact-link{  flex-direction:column; gap:2px; }
   #contact .contact-link > *:first-child{
     font:400 9px/1.7 "ui-monospace", monospace; letter-spacing:.16em;
@@ -3720,15 +3449,11 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     font-family:"Jost", sans-serif; font-weight:400; font-size:16px;
     color:#fff; -webkit-text-fill-color:#fff;
   }
-  #contact .contact-link > *:nth-child(3){
-    font-size:12px; color:#7b8794; -webkit-text-fill-color:#7b8794;
-  }
   
   #contact .copy-btn{ margin-top:2px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фикс 15 (контакты: иерархия по card-body) ============ */
-@media screen and (max-width:1080px){
   #contact .contact-link{ display:block; text-align:left; }
   #contact .card-body{ display:block; text-align:left; font-size:12px; }
   #contact .card-body h3{
@@ -3741,14 +3466,10 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     color:#fff; text-decoration:none;
   }
   #contact .card-link:hover{ color:#67e8f9; }
-  #contact .card-body p, #contact .card-body small{
-    display:block; font-size:12px; color:#7b8794; margin-top:2px;
-  }
   #contact .contact-card{ grid-template-columns:1fr auto; align-items:start; text-align:left; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero по мотивам E1 (круглый аватар, без лишних линий) ============ */
-@media screen and (max-width:1080px){
   #hero .hero-card{ padding:0; }
   #hero .avatar-container{
       
@@ -3771,8 +3492,7 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
      flex-wrap:wrap; gap:4px 14px; margin-top:10px;
      color:#8b97a5;
   }
-  #hero .hero-contacts a, #hero .hero-contacts span{ color:#8b97a5; font-size:12px; text-decoration:none; }
-  #hero .hero-contacts i{ display:none; }
+  #hero .hero-contacts span{ color:#8b97a5; font-size:12px; text-decoration:none; }
   #hero .hero-description{  line-height:1.55; color:#a7b3c1;  }
 
   /* цифры: три колонки без рамок и линий */
@@ -3790,13 +3510,11 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     border-radius:10px; font-family:"Jost", sans-serif; font-weight:500; font-size:13px;
     line-height:1; text-decoration:none; border:0; box-shadow:none;
   }
-  #hero .hero-actions .btn i{ font-size:12px; }
   
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — доводка цифр и кнопок ============ */
-@media screen and (max-width:1080px){
   #hero .status-value{
       
     white-space:nowrap; 
@@ -3806,10 +3524,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #hero .hero-actions .btn i{ margin-left:0;  }
   
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — иконки в кнопках ============ */
-@media screen and (max-width:1080px){
   #hero .hero-actions .btn i{
     display:inline-block; color:inherit; margin:0; order:0;
     width:auto; height:auto; line-height:1; opacity:1;
@@ -3817,10 +3534,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #hero .hero-actions .btn-ghost{ justify-content:flex-start;  }
   #hero .hero-actions .btn-ghost i{  margin-left:0;  }
   #hero .hero-actions .btn-ghost span{ order:1; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — крупный аватар по центру, кнопки как на ПК, канвас фона ============ */
-@media screen and (max-width:1080px){
   /* канвас/зерно возвращаем, градиентные «пятна» нет */
   
   
@@ -3844,7 +3560,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     font-family:"Manrope", system-ui, sans-serif; font-weight:600; 
     color:#fff; text-decoration:none;
   }
-  #hero .hero-actions .btn-secondary,
   #hero .hero-actions .btn-ghost{
      display:inline-flex; align-items:center; gap:8px;
     width:auto; height:auto; padding:0 0 4px; margin:0;
@@ -3854,33 +3569,29 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     text-decoration-thickness:1px;
   }
   #hero .hero-actions .btn-primary i,
-  #hero .hero-actions .btn-secondary i,
   #hero .hero-actions .btn-ghost i{
     display:inline-block; margin:0; order:0;
     font-size:12px; color:inherit;
   }
   #hero .hero-actions .btn-primary i{ color:#67e8f9; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ссылки в один ряд ============ */
-@media screen and (max-width:1080px){
   
   
   #hero .hero-actions .btn-primary{ margin-bottom:2px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — строка кнопок ============ */
-@media screen and (max-width:1080px){
   #hero .hero-actions{
      flex-direction:row; flex-wrap:wrap;
       
   }
   
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: фон как на ПК + масштаб под iPhone 16 (393×852) ============ */
-@media screen and (max-width:1080px){
   /* вернуть свечение авроры — иначе фон темнее десктопа */
   .bg-scene .aurora{  opacity:1; }
 
@@ -3905,28 +3616,25 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #hero .hero-title{ font-size:var(--m-name); }
   #hero .hero-subtitle{ font-size:var(--m-body); }
   #hero .hero-description{ font-size:var(--m-body); }
-  #hero .hero-contacts, #hero .hero-contacts a{ font-size:var(--m-small); }
+  #hero .hero-contacts{ font-size:var(--m-small); }
   
   #hero .hero-stats{ gap:0 clamp(8px, 2.6vw, 12px); }
   
   
-  #hero .hero-actions .btn-secondary, #hero .hero-actions .btn-ghost{ font-size:clamp(13px, 3.6vw, 14.5px); }
+  #hero .hero-actions .btn-ghost{ font-size:clamp(13px, 3.6vw, 14.5px); }
 
   #why .advantage-card h3{ font-size:clamp(15px, 4.1vw, 17px); }
   #why .advantage-card p{ font-size:var(--m-small); }
 
   #skills .skill-category-header h3{ font-size:clamp(17px, 4.8vw, 20px); }
   #skills .item-header{ font-size:clamp(13px, 3.6vw, 14.5px); }
-  #skills .item-desc{ font-size:var(--m-small); }
 
   #experience .company-name{ font-size:clamp(19px, 5.4vw, 22px); }
   #experience .position-title{ font-size:var(--m-small); }
   #experience .project-description{ font-size:clamp(13px, 3.6vw, 14.5px); }
-  #experience .resp-tag{ font-size:var(--m-small); }
 
   #projects .project-title{ font-size:clamp(19px, 5.4vw, 23px); }
   #projects .project-description{ font-size:clamp(13px, 3.6vw, 14.5px); }
-  #projects .project-role{ font-size:var(--m-small); }
 
   
   #education .education-card h3{ font-size:clamp(16px, 4.6vw, 19px); }
@@ -3934,59 +3642,52 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #education .education-card p{ font-size:var(--m-small); }
 
   #contact .card-link{ font-size:clamp(15px, 4.1vw, 16.5px); }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: свой ровный фон вместо десктопных аврор ============ */
-@media screen and (max-width:1080px){
   .bg-scene .aurora{ display:none; }
   .bg-scene{ display:block; }
   .bg-scene::before{
     content:''; position:absolute; inset:0; pointer-events:none;
     
   }
-}
 
-/* ============ МОБИЛЬНАЯ ВЕРСИЯ: убираем тонированную подложку hero ============ */
-@media screen and (max-width:1080px){#hero, #hero .hero-card, #hero .hero-grid, #hero .hero-avatar-col{
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ: убираем тонированную подложку hero ============ */#hero, #hero .hero-card, #hero .hero-grid, #hero .hero-avatar-col{
     background:none; background-image:none; box-shadow:none;
     backdrop-filter:none; -webkit-backdrop-filter:none;
   }#hero .hero-card::before, #hero .hero-card::after,
   #hero .hero-grid::before, #hero .hero-grid::after{
     content:none; background:none; background-image:none;
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: чуть ярче фон, как на ПК ============ */
-@media screen and (max-width:1080px){
   .bg-scene::before{
     background:
       radial-gradient(72% 46% at 26% 9%, rgba(103,232,249,.19), transparent 64%),
       radial-gradient(62% 42% at 80% 58%, rgba(52,211,153,.10), transparent 68%),
       radial-gradient(90% 60% at 50% 102%, rgba(103,232,249,.07), transparent 72%);
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — центр нижних кнопок, основная чуть меньше ============ */
-@media screen and (max-width:1080px){
   #hero .hero-actions{  gap:12px 18px; }
   
   
-  #hero .hero-actions .btn-secondary,
   #hero .hero-actions .btn-ghost{ flex:0 0 auto; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — основная кнопка не во всю ширину ============ */
-@media screen and (max-width:1080px){
   #hero .hero-actions .btn-primary{
     flex:0 0 auto;  
      font-size:14px; border-radius:18px;
      gap:9px;
   }
   #hero .hero-actions .btn-primary i{ font-size:12px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ровная сетка кнопок на любой ширине ============ */
-@media screen and (max-width:1080px){
   #hero .hero-actions{
     display:grid; grid-template-columns:auto auto;
     justify-content:center; align-items:center;
@@ -3997,42 +3698,35 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     width:auto; min-width:clamp(196px, 58vw, 240px);
     padding:15px 34px; margin:0;
   }
-  #hero .hero-actions .btn-secondary,
   #hero .hero-actions .btn-ghost{ justify-self:center; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — ссылки в одной строке сетки ============ */
-@media screen and (max-width:1080px){
-  #hero .hero-actions .btn-secondary{ grid-column:1; grid-row:2; }
   #hero .hero-actions .btn-ghost{ grid-column:2; grid-row:2; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты только в PDF, кнопки ниже ============ */
-@media screen and (max-width:1080px){
   #hero .hero-contacts{ display:none; }
   #hero .hero-description{ margin-top:14px; }
   #hero .hero-actions{ margin-top:clamp(28px, 7vw, 38px); }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero ниже и аватар крупнее ============ */
-@media screen and (max-width:1080px){
   
   #hero{ padding-top:clamp(24px, 6.5vw, 42px); }
   #hero .avatar-container{ margin-top:0; }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: hero — по-настоящему большой аватар ============ */
-@media screen and (max-width:1080px){
   :root{ --m-ava: clamp(220px, 70vw, 320px); }
   #hero .avatar-container{
     width:var(--m-ava); height:var(--m-ava);
     margin-bottom:clamp(22px, 6vw, 30px);
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: air под «Щелью» + компакт для невысоких экранов ============ */
-@media screen and (max-width:1080px){
   .landing-section{ padding-bottom:clamp(84px, 11vh, 112px); }
 }
 @media screen and (max-width:1080px) and (max-height:820px){
@@ -4041,7 +3735,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #hero .avatar-container{ margin-bottom:18px; }
   #hero .hero-title{ font-size:clamp(26px, 7.4vw, 30px); }
   #hero .hero-description{ font-size:13.5px; line-height:1.5; }
-  #hero .hero-stats{ margin-top:14px; }
   #hero .hero-actions{ margin-top:20px; }
   #hero .hero-actions .btn-primary{ padding:13px 30px; }
 }
@@ -4073,42 +3766,38 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   #hero .status-value{ letter-spacing:-.015em; }
   #hero .stat-pill{ min-width:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: ссылки hero чуть ниже ============ */
-@media screen and (max-width:1080px){
-  #hero .hero-actions .btn-secondary,
   #hero .hero-actions .btn-ghost{ margin-top:3px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка — лого крупнее, выше и прозрачнее ============ */
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка как на ПК ============ */
-@media screen and (max-width:1080px){
   
-  .site-header .nav-title, .site-header .logo{
+  .site-header .nav-title{
     font-family:ui-monospace, "SF Mono", Menlo, monospace;
      font-weight:500; 
     text-transform:uppercase; 
      text-shadow:none;
   }
   
-  .language-switcher button, .language-switcher a, .language-switcher .lang{
+  .language-switcher button{
     font-family:ui-monospace, "SF Mono", Menlo, monospace;
     font-size:13px; letter-spacing:.1em; font-weight:500;
       line-height:1.35;
   }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: шапка — выше, прозрачнее, с градиентными полосками ============ */
-@media screen and (max-width:1080px){
   .site-header{
     height:44px; padding:0 16px; align-items:flex-start;
     
   }
   
-  .site-header .nav-title, .site-header .logo{
+  .site-header .nav-title{
     font-size:16px; letter-spacing:.26em;
     color:rgba(236,243,250,.38) !important;
     position:relative; top:-4px; line-height:1.25;
@@ -4117,33 +3806,30 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     align-items:flex-start; padding-top:0; height:44px; gap:14px;
     position:fixed; top:0; right:16px;
   }
-  .language-switcher button, .language-switcher a, .language-switcher .lang{
+  .language-switcher button{
     position:relative; 
     color:rgba(226,236,245,.28); 
   }
-  .language-switcher .active, .language-switcher [aria-current], .language-switcher button.active{
+  .language-switcher .active, .language-switcher button.active{
     color:#fff;
   }
   .language-switcher .active::after,
-  .language-switcher [aria-current]::after,
   .language-switcher button.active::after{
     content:''; position:absolute; left:0; right:0; 
     height:1px;
     background:linear-gradient(270deg, rgba(190,245,254,.98), rgba(103,232,249,.55) 38%, rgba(103,232,249,0));
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: язык в одну линию с заголовком ============ */
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: язык на линии заголовка ============ */
-@media screen and (max-width:1080px){
-  .language-switcher button, .language-switcher a, .language-switcher .lang{
+  .language-switcher button{
     top:14px; padding:0 3px 6px;
   }
   .language-switcher .active::after,
-  .language-switcher [aria-current]::after,
   .language-switcher button.active::after{ bottom:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого по ширине текста ============ */
 
@@ -4152,7 +3838,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого как на ПК ============ */
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: полоска под лого ближе к тексту ============ */
-@media screen and (max-width:1080px){
   .site-header{ position:relative; }
   .site-header::after{
     content:''; position:absolute;
@@ -4161,43 +3846,30 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     background:linear-gradient(90deg, rgba(160,235,250,.5), rgba(0,0,0,0));
     pointer-events:none;
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: без блюра-подложки и без reveal-прыжков ============ */
-@media screen and (max-width:1080px){
   .glass, .advantage-card, .skill-category, .experience-card, .project-card,
   .tool-card, .education-card, .contact-card, .card-body{
     backdrop-filter:none; -webkit-backdrop-filter:none;
   }
-  .reveal, .reveal.is-in, .is-vis, .landing-section .reveal{
-      
-    filter:none; 
-  }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: без полос прокрутки внутри разделов ============ */
-@media screen and (max-width:1080px){
-  .landing-section{  -ms-overflow-style:none; }
   
   .main-content{ scrollbar-width:none; }
   .main-content::-webkit-scrollbar{ display:none; width:0; height:0; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: отключаем reveal через translate ============ */
-@media screen and (max-width:1080px){
-  .reveal, .reveal.is-visible, .reveal.is-in, .is-vis, .landing-section .reveal{
-    opacity:1; translate:none; transform:none;
-    transition:none; animation:none;
-  }
   html.has-js #hero:not(.is-in) .hero-stats,
   html.has-js #hero:not(.is-in) .stat-pill{
     opacity:1; translate:none; transition:none;
   }
   .landing-section, .landing-section *{ translate:none; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: структура инструментов + скроллбар разделов ============ */
-@media screen and (max-width:1080px){
   /* инструменты: две колонки с маркерами, как на десктопе */
   #tools .tool-card{ padding:14px 0; }
   #tools .tool-card-header{ display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
@@ -4225,15 +3897,13 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
 
   /* скроллбар раздела: тонкий, показывается при прокрутке контента */
   .landing-section{ scrollbar-width:thin; scrollbar-color:rgba(103,232,249,.45) transparent; }
-  .landing-section::-webkit-scrollbar{ width:2px; height:0; display:block; }
   .landing-section::-webkit-scrollbar-track{ background:transparent; }
   .landing-section::-webkit-scrollbar-thumb{ background:rgba(103,232,249,.42); border-radius:2px; }
   .main-content.is-switching .landing-section::-webkit-scrollbar{ display:none !important; }
   .main-content.is-switching .landing-section{ scrollbar-width:none !important; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: собственный индикатор прокрутки раздела ============ */
-@media screen and (max-width:1080px){
   .landing-section{ position:relative; }
   .m-scrollbar{
     position:absolute; top:10px;  bottom:10px; 
@@ -4252,22 +3922,19 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   .main-content.is-switching .m-scrollbar i{
     opacity:0 !important; visibility:hidden !important; transition:none !important;
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: индикатор прокрутки — тише ============ */
-@media screen and (max-width:1080px){
   .m-scrollbar{  width:2px; right:2px; }
   
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: индикатор в тон фона ============ */
-@media screen and (max-width:1080px){
   .m-scrollbar i{ background:rgba(176,198,214,.14); }
   .m-scrollbar{ background:none; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты в порядке ПК ============ */
-@media screen and (max-width:1080px){
   #contact .contact-grid{ display:flex; flex-direction:column; gap:0; }
   #contact .availability-card{ order:1; margin:0 0 6px; padding:0 0 14px; border-bottom:1px solid rgba(255,255,255,.09); }
   #contact .contact-cards{
@@ -4275,7 +3942,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     column-gap:16px; row-gap:0; margin:0;
   }
   #contact .contact-card{ display:block; padding:14px 0; border-top:1px solid rgba(255,255,255,.07); }
-  #contact .contact-card:first-child{ border-top:0; }
 
   /* почта — во всю ширину и крупно */
   #contact .contact-card:has(a[href^="mailto"]){
@@ -4298,19 +3964,16 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #contact .avail-location::after{  color:#3f4a56; margin-left:6px; }
   #contact .avail-time{ margin-top:0; color:#7b8794; }
   #contact .availability-card p{ font-size:13.5px; line-height:1.55; color:#a7b3c1;  }
-  #contact .avail-status{ margin:0 0 8px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — обе ссылки в одной строке ============ */
-@media screen and (max-width:1080px){
   #contact .contact-card:has(a[href*="t.me"]){ grid-column:1; grid-row:2; border-top:1px solid rgba(255,255,255,.07); padding-right:12px; }
   #contact .contact-card:has(a[href*="linkedin"]){ grid-column:2; grid-row:2; border-top:1px solid rgba(255,255,255,.07); }
   #contact .contact-cards{ align-items:start; }
   #contact .contact-card:has(a[href*="linkedin"]) .card-link{ word-break:break-word; font-size:15px; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — статус/локация/время и почта ============ */
-@media screen and (max-width:1080px){
   #contact .availability-card{
     display:grid; grid-template-columns:auto 1fr;  row-gap:10px;
     align-items:baseline;
@@ -4324,19 +3987,16 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   #contact .contact-card:has(a[href^="mailto"]) .card-link{
     font-size:clamp(19px, 5.9vw, 25px); overflow-wrap:anywhere;
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: контакты — явные строки сетки ============ */
-@media screen and (max-width:1080px){
   #contact .availability-card .avail-status{ grid-row:1; }
   #contact .availability-card p{ grid-row:2; }
   #contact .availability-card .avail-location{ grid-row:3; grid-column:1; }
   #contact .availability-card .avail-time{ grid-row:3; grid-column:2; justify-self:start; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт внизу контактов ============ */
-@media screen and (max-width:1080px){
-  .main-footer{ display:none; }
   .m-copyright{
     margin:clamp(24px, 7vw, 34px) 0 0; padding-top:12px;
     border-top:1px solid rgba(255,255,255,.06);
@@ -4344,31 +4004,23 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     text-transform:uppercase; text-align:center;
     color:rgba(232,240,248,.26);
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт прибит к низу контактов ============ */
-@media screen and (max-width:1080px){
   
-  #contact .m-copyright{
-      
-    
-    text-align:center;
-  }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт вплотную к навбару ============ */
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: копирайт без подложки ============ */
-@media screen and (max-width:1080px){
   #contact .m-copyright{
     
     -webkit-backdrop-filter:none; backdrop-filter:none;
     box-shadow:none;
   }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: анимации «Щели» и переходов (01 + B) ============ */
-@media screen and (max-width:1080px){
   .m-slit{ overflow:visible !important; }
   .m-slit-menu a{ transition:opacity .2s ease; }
   .m-slit-menu a.active::after{ content:none; }
@@ -4380,23 +4032,15 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   }
   .mtr-inner{  transform-origin:center center; }
   #contact .mtr-inner{ display:flex; flex-direction:column; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: плавность переходов ============ */
-@media screen and (max-width:1080px){
-  .mtr-inner{
-    
-    will-change:transform, opacity, filter;
-  }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: плавность переходов (v2) ============ */
-@media screen and (max-width:1080px){
-  .mtr-inner{ transition:transform .22s ease-out, opacity .22s ease-out, filter .22s ease-out; }
-}
+
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ: равные отступы в «Щели» ============ */
-@media screen and (max-width:1080px){
   .m-slit-menu{ column-gap:0; }
   .m-slit-menu li{
     flex:0 0 auto; width:auto; padding:0 clamp(14px, 4vw, 20px);
@@ -4422,10 +4066,9 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     top:0; will-change:transform;
     transition:none;
   }
-}
+
 
 /* ============ Мягкое перетекание подписей в «Щели» ============ */
-@media (max-width:1080px){
   .m-slit-menu a{
     display:inline-block; transform-origin:center bottom;
     transition: color .34s cubic-bezier(.4,0,.2,1), opacity .34s cubic-bezier(.4,0,.2,1),
@@ -4526,48 +4169,37 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     -webkit-text-fill-color: #7b8794;
   }
   html body #contact .card-link{ -webkit-text-fill-color: #fff; }
-}
+
 
 /* тап-зона 44px без сдвига текста: переключатель языка остаётся на линии
    заголовка, а увеличивается только область нажатия (псевдоэлемент). */
-@media screen and (max-width:1080px){
-  html body .language-switcher button,
-  html body .language-switcher a,
-  html body .language-switcher .lang{ position:relative; }
-  html body .language-switcher button::before,
-  html body .language-switcher a::before,
-  html body .language-switcher .lang::before{
+  html body .language-switcher button{ position:relative; }
+  html body .language-switcher button::before{
     content:""; position:absolute;
     left:50%; top:50%; transform:translate(-50%,-50%);
     width:44px; height:44px;
   }
-}
+
 
 /* линия языка на линии хедера: линия .site-header::after проходит по низу
    заголовка (top:20px от 14px). У переключателя она висела на 4px ниже —
    убираем этот зазор отступом снизу, не двигая сам текст. */
-@media screen and (max-width:1080px){
-  html body .language-switcher button,
-  html body .language-switcher a,
-  html body .language-switcher .lang{ padding:0 3px 2px; }
+  html body .language-switcher button{ padding:0 3px 2px; }
   html body .language-switcher .active::after,
-  html body .language-switcher [aria-current]::after,
   html body .language-switcher button.active::after{ bottom:0; }
-}
+
 
 /* секции на мобиле — свои скроллеры (overflow-y:auto) со своей полосой-индикатором
    .m-scrollbar. Нативная вертикальная полоса при переключении раздела вспыхивала
    поверх кадра: после того как кастомный ::-webkit-scrollbar остался только на
    десктопе, у секций стали видны системные полосы. Убираем их, индикатор остаётся. */
-@media screen and (max-width:1080px){
   html body .landing-section{ scrollbar-width:none !important; -ms-overflow-style:none !important; }
   html body .landing-section::-webkit-scrollbar{ width:0 !important; height:0 !important; display:none !important; }
-}
+
 
 /* маркер-слот по центру ленты: линия не ездит за пунктом, а стоит на месте,
    и под неё подъезжает список. Меньше движения — понятнее механика, и нет
    рассинхрона между линией и пунктом. */
-@media screen and (max-width:1080px){
   html body .m-slit .m-slit-accent{
     left:50%; right:auto;
     transform:translateX(-50%);
@@ -4577,21 +4209,19 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
   /* пункт, стоящий под маркером, подсвечивается — это и есть выбор */
   
   html body .m-slit-menu a.active::after{ content:none; }
-}
+
 
 /* подсветку даёт только пункт под маркером (.is-center). .active остаётся
    для aria-current и для состояния раздела, но не красит текст — иначе при
    расхождении подсвечивались два пункта сразу. */
-@media screen and (max-width:1080px){
   html body .m-slit-menu a.active{
     color:rgba(232,240,248,.5);
     text-shadow:none;
   }
-}
+
 
 /* приоритет подсветки: пункт под маркером белый, даже если у него же класс
    .active (правило .active выше гасит цвет и перебивало подсветку) */
-@media screen and (max-width:1080px){
   html body .m-slit-menu a.is-center,
   html body .m-slit-menu a.is-center.active{
     color:#fff;
@@ -4624,7 +4254,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
     letter-spacing:.12em; text-transform:uppercase;
     color:rgba(232,240,248,.26);
   }
-  .main-footer p + p{ color:rgba(232,240,248,.16); }
 }
 
 /* ============ Копирайт: в контактах на всех ширинах, без линии ============ */
@@ -4671,10 +4300,6 @@ html.fx-no-spot #projects .project-banner .fx-spot{ display:none !important; }
 .avatar-overlay.active .overlay-close{ letter-spacing:.2em; }
 
 /* ============ Просмотр аватара: скрыть мобильную панель ============ */
-html.avatar-open .m-slit{
-  opacity:0; pointer-events:none;
-  transition:opacity .25s ease;
-}
 .m-slit{ transition:opacity .25s ease; }
 
 /* ============ Просмотр аватара: крестик без рамки ============ */
@@ -4850,7 +4475,6 @@ html.scroll-native{ scroll-snap-type: none; }
 
 @media print {
     /* Reveal-on-scroll cards must be visible when printing */
-    .reveal { opacity: 1; translate: none; }
 
     /* LQIP-фейд — экранный: при печати lazy-баннеры могли не получить .is-loaded; не скрываем их */
     html.js #projects .project-banner img:not(.is-loaded){ opacity: 1 !important; }
@@ -4911,7 +4535,6 @@ html.scroll-native{ scroll-snap-type: none; }
 
     }
 
-    .resp-tag:last-child::after { content: ''; }
 
     /* Skills */
 
@@ -4920,15 +4543,12 @@ html.scroll-native{ scroll-snap-type: none; }
 
     .skill-list { gap: 3px; }
 
-    .skill-item i, .skill-marker { display: none; }
     .item-header {  margin-bottom: 0; }
-    .item-desc { display: none; }
 
     /* Projects */
 
     .project-title a { font-size: 12px; }
     .project-title a i { display: none; }
-    .project-title a::after { content: ''; }
 
     .project-role {
 
@@ -4947,10 +4567,9 @@ html.scroll-native{ scroll-snap-type: none; }
     /* Links */
     a { text-decoration: none; }
     a[href^="http"]::after {  font-size: 8.5px; color: #666; }
-}
+
 
 /* ============ PDF / ПЕЧАТЬ: под текущий UI ============ */
-@media print{
   @page{
     size:A4;
     margin:14mm 15mm;
@@ -4967,8 +4586,8 @@ html.scroll-native{ scroll-snap-type: none; }
   }
   html{scroll-snap-type:none;}
   html, body{ background:#fff !important; color:#111 !important; }.site-header, .main-nav, .language-switcher, .bg-scene, .skip-link,
-  .avatar-overlay, #dustCanvas, .rail,
-  .hero-badge, .hero-tags, .hero-actions, .avatar-container, .hero-stats,
+  .avatar-overlay, #dustCanvas,
+  .hero-badge, .hero-actions, .avatar-container, .hero-stats,
   .main-footer, #why, #contact, .availability-card, .contact-cards,
   .bug-trigger, .bug-toasts, .bug-popup, .bug-hud-bottom, .bug-layer,
   .copy-btn, .edu-icon, .overlay-frame, .main-nav *, .m-slit *{ display:none !important; }
@@ -5057,7 +4676,6 @@ html.scroll-native{ scroll-snap-type: none; }
     display:grid; grid-template-columns:16mm minmax(0,1fr); column-gap:5mm;
     border-top:.5pt solid #d5d5d5; padding:3pt 0 4pt;
   }
-  .experience-card:first-of-type{ border-top:0; padding-top:0; }
   .exp-year{ grid-column:1; grid-row:1; font-family:Jost, sans-serif; font-weight:300; font-size:14pt; line-height:1; color:#8a8a8a !important; }
   .exp-header{ grid-column:2; grid-row:1; display:block; }
   .project-description{ grid-column:2; grid-row:2;  line-height:1.45;   max-width:none; }
@@ -5082,7 +4700,6 @@ html.scroll-native{ scroll-snap-type: none; }
   .project-banner{ display:none; }
   .project-title{ font-family:Jost, sans-serif; font-weight:500; font-size:11pt; margin:0; }
   .project-title a{ color:#111; text-decoration:none; }
-  .project-title i{ display:none; }
   .project-tags{ display:flex; flex-wrap:wrap; gap:1.2mm 3mm; margin:1.5pt 0 2pt; }
   .project-tags .tag{ font-family:ui-monospace, monospace; font-size:6.6pt; letter-spacing:.06em; text-transform:uppercase; color:#666 !important; border:0 !important; background:none; padding:0; }
   .project-tags .tag i{ display:none; }

@@ -242,7 +242,7 @@ async function matchInBrowser(selectors) {
 }
 
 const EARLY_KEYS = [
-  'meta.title', 'a11y.skip', 'a11y.nav_label', 'a11y.lang_label',
+  'meta.title', 'a11y.skip', 'a11y.nav_label', 'a11y.lang_label', 'a11y.lang_en', 'a11y.lang_ru',
   'nav.title', 'nav.profile', 'nav.advantages', 'nav.skills', 'nav.experience', 'nav.projects', 'nav.tools', 'nav.education', 'nav.contacts',
   'a11y.avatar_alt', 'a11y.avatar_open', 'hero.badge', 'hero.title', 'hero.subtitle', 'hero.description',
   'hero.exp_label', 'hero.projects_label', 'hero.platforms_label', 'hero.cta_contact', 'hero.download_pdf', 'contact.location'
