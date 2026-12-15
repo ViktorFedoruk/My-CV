@@ -148,8 +148,18 @@ html.nav-syncing .nav-menu .nav-link .nav-label{
 
 /* ===== LQIP баннеров проектов: фон-заглушка (inline style на .project-banner) + плавное проявление фото =====
    Пока <img> не загружен (onload добавляет .is-loaded), виден размытый фон; фото проявляется за .35s.
-   На первом экране/в critical не нужно: секции проектов скрыты до html.css-ready, полный CSS уже применён. */
-.project-banner{ background-size: cover; background-position: center; background-repeat: no-repeat; }
+   На первом экране/в critical не нужно: секции проектов скрыты до html.css-ready, полный CSS уже применён.
+   Селектор #projects .project-banner обязателен: 40-deck задаёт background shorthand (#projects .project-banner),
+   который по специфичности перебивал .project-banner{background-size:cover} из этого файла → LQIP рисовался
+   в натуральную величину с повтором (плитка) и просвечивал сквозь полупрозрачную рамку/скруглённые углы.
+   background-clip/origin: padding-box — заглушка не рисуется под рамкой (чистые углы, как без LQIP). */
+#projects .project-banner{
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+  background-clip: padding-box;
+}
 html.js #projects .project-banner img:not(.is-loaded){ opacity: 0; }
 html.js #projects .project-banner img.is-loaded{ opacity: 1; transition: opacity .35s ease, transform .6s var(--ease); }
 @media (prefers-reduced-motion: reduce){
