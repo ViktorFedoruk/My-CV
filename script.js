@@ -281,6 +281,9 @@
             // страховочный таймаут: плавная прокрутка обычно < 800 мс
             lockedUntil = performance.now() + (REDUCED ? 0 : 1200);
             if (setActiveLink) setActive(id);
+            // на мобиле плавный переход идёт нативным scrollIntoView — прячем
+            // индикаторы разделов сразу, не дожидаясь первого scroll-события
+            if (window.__markSwitching) window.__markSwitching();
             target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
             requestAnimationFrame(releaseLockWhenArrived);
             // Браузеру нечего писать в URL: навигация уже сделана через scrollIntoView.
@@ -309,6 +312,9 @@
             if (ticking) return;
             ticking = true;
             requestAnimationFrame(() => {
+                // во время перехода разделов на десктопе подсветкой и барабаном
+                // управляет синхронизированный __drumSync (drum.js)
+                if (window.__deckTween) { ticking = false; return; }
                 // в раскрытом барабане подсветкой управляет сам барабан
                 if (window.__drumFlight) { ticking = false; return; }
                 // десктопный барабан на время пролёта фиксирует выбранный раздел
@@ -1156,12 +1162,25 @@
         goTo(k, true);
     }, true);
 
-    var switchingTimer = 0;
+    var switchingTimer = 0, touchSwitching = false;
     function markSwitching() {
         track.classList.add('is-switching');
         clearTimeout(switchingTimer);
+        // пока палец на ленте — не показываем индикаторы, даже если драг замер на паузу
+        if (!touchSwitching) {
+            switchingTimer = setTimeout(function () { track.classList.remove('is-switching'); }, 420);
+        }
+    }
+    function endTouchSwitching() {
+        touchSwitching = false;
+        clearTimeout(switchingTimer);
         switchingTimer = setTimeout(function () { track.classList.remove('is-switching'); }, 420);
     }
+    // касание/драг ленты: индикаторы разделов скрываются сразу, ещё до первого scroll-события
+    track.addEventListener('touchstart', function () { touchSwitching = true; markSwitching(); }, { passive: true });
+    track.addEventListener('touchend', endTouchSwitching, { passive: true });
+    track.addEventListener('touchcancel', endTouchSwitching, { passive: true });
+    window.__markSwitching = markSwitching;
 
     var t = 0;
     track.addEventListener('scroll', function () {
@@ -1330,6 +1349,8 @@
         navDurOverride = null;
         if (!smooth || RM.matches || Math.abs(to - from) < 2) { track.scrollLeft = to; return; }
         navLock = true;
+        // индикаторы разделов скрываем сразу при старте перехода (не ждём scroll)
+        track.classList.add('is-switching');
         track.style.setProperty('scroll-snap-type', 'none', 'important');
         var t0 = 0;
         function step(ts) {

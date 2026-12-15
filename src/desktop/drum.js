@@ -115,6 +115,35 @@
   window.__drumIsOpen = function () { return opened; };
   window.__drumFlightStart = startDrumFlight;
 
+  // Синхронизация закрытого «барабана» с переходом разделов: на время твина
+  // прокрутки список и активный пункт идут ровно по прогрессу перехода
+  // (та же кривая и длительность), без собственной 260-мс анимации recenter,
+  // которая раньше стартовала только в момент смены класса .active (в середине
+  // или конце пролёта) и визуально не совпадала с движением секции.
+  var syncDriving = false;
+  window.__drumSync = function (idxF) {
+    if (!mq.matches || opened) return;
+    if (!syncDriving) { syncDriving = true; stop(); }
+    var n = links().length;
+    var f = Math.max(0, Math.min(n - 1, idxF));
+    menu.scrollTop = Math.round(f * SLOT);
+    var idx = Math.round(f);
+    if (idx !== activeIndex()) setActiveOnly(idx);
+    updateDists();
+  };
+  window.__drumSyncEnd = function (to) {
+    if (!mq.matches) return;
+    syncDriving = false;
+    stop();
+    setActiveOnly(to);
+    updateDists();
+    if (opened) {
+      nav.style.top = Math.round(openTopFor(to)) + 'px';
+      return;
+    }
+    recenter(false);
+  };
+
   function open() {
     if (gameActive()) return;
     if (!mq.matches || opened) return;
@@ -214,8 +243,9 @@
   var obs = new MutationObserver(function () {
     updateDists();
     // в раскрытом состоянии не двигаем барабан: он уже показывает все пункты,
-    // а прыжок на 44px при смене активного и был тем самым «скачком»
-    if (!opened) recenter(true);
+    // а прыжок на 44px при смене активного и был тем самым «скачком».
+    // Во время синхронизированного перехода список ведёт __drumSync.
+    if (!opened && !syncDriving) recenter(true);
   });
   updateDists();
   links().forEach(function (a) { obs.observe(a, { attributes: true, attributeFilter: ['class'] }); });
@@ -376,10 +406,13 @@
     if (STEP_DIP) { dipTo(target, flush); return; }
     // в тихом режиме переход мгновенный: на слабом GPU анимированный скролл всё равно рвётся
     if (reduce.matches || STEP_INSTANT || liteMode()) {
+      cancelAnimationFrame(raf);
       window.scrollTo(0, target);
       // мгновенный путь не гоняет frame(), поэтому флаг сбрасываем вручную:
       // иначе обработчик клика навсегда выходит по if (animating) return
       if (window.__drumFlightEnd) window.__drumFlightEnd();
+      if (window.__drumSyncEnd) window.__drumSyncEnd(i);
+      window.__deckTween = false;
       animating = false;
       flush();
       return;
@@ -405,10 +438,15 @@
     var scene = document.querySelector('.main-content') || document.body;
     animating = true;
     root.classList.add('snap-off');
+    // на время твина подсветкой и прокруткой барабана управляет синхронизация ниже,
+    // а script.js не перебивает активный пункт своей логикой onScroll
+    window.__deckTween = true;
 
     function frame(t) {
       var p = Math.min(1, (t - t0) / dur);
-      window.scrollTo(0, start + delta * ease(p));
+      var e = ease(p);
+      window.scrollTo(0, start + delta * e);
+      if (window.__drumSync) window.__drumSync(from + (i - from) * e);
       var lite = liteMode();
       if (!lite && far) { var bp = Math.min(1, p / 0.82);
         scene.style.filter = 'blur(' + (10 * Math.sin(Math.PI * bp)).toFixed(2) + 'px)'; }
@@ -429,6 +467,9 @@
       if (p < 1) { raf = requestAnimationFrame(frame); return; }
       animating = false;
       if (window.__drumFlight && window.__drumFlightEnd) window.__drumFlightEnd();
+      // барабан приезжает ровно в конечную точку вместе с секцией
+      if (window.__drumSyncEnd) window.__drumSyncEnd(i);
+      window.__deckTween = false;
       window.__deckLockId = null;
       window.__deckLockUntil = 0;
       root.classList.remove('snap-off');

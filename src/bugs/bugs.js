@@ -26,12 +26,6 @@ window.BUGS.entry = (function () {
   var popup = window.BUGS.popup;
   var secret = window.BUGS.secret;
 
-  // ПЕРФ: в тихом режиме (html.perf-lite) жук не бегает и не крутит CSS-анимации,
-  // пока контакты не на экране; CSS-пауза — в bugs.css (play-state по :not(.show)/lite).
-  function liteMode() {
-    return document.documentElement.classList.contains('perf-lite');
-  }
-
   function init() {
     if (!window.matchMedia(DESKTOP_MQ).matches) return; // §12
     contacts = document.getElementById('contact');
@@ -42,7 +36,6 @@ window.BUGS.entry = (function () {
     setupTrigger();
     setupCursor();
     setupObserver();
-    setupLiteWatch();
     setupGlobalKeys();
     armAppear();
   }
@@ -110,8 +103,9 @@ window.BUGS.entry = (function () {
   };
 
   function startTriggerAnim() {
-    // В lite и при reduced-motion процедурный цикл не запускаем: жук стоит на месте.
-    if (REDUCED || liteMode() || trig.rafId) return;
+    // Процедурный цикл (ходьба/приседания) живёт, пока триггер показан (.show),
+    // в том числе в тихом режиме; при reduced-motion не запускаем.
+    if (REDUCED || trig.rafId) return;
     if (!trigger || !trigger.classList.contains('show')) return;
     trig.lastT = 0;
     trig.rafId = requestAnimationFrame(triggerLoop);
@@ -200,19 +194,6 @@ window.BUGS.entry = (function () {
       }
     }, { threshold: 0.1 });
     observer.observe(contacts);
-  }
-
-  // auto-lite включается/снимается классом на <html> (adaptToWeakGpu, ?lite=1):
-  // при включении lite останавливаем rAF-цикл жука, при снятии (если он на экране) — возобновляем.
-  function setupLiteWatch() {
-    if (!('MutationObserver' in window)) return;
-    new MutationObserver(function () {
-      if (liteMode()) {
-        stopTriggerAnim();
-      } else if (trigger && trigger.classList.contains('show') && inView) {
-        startTriggerAnim();
-      }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   }
 
   function setupGlobalKeys() {

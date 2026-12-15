@@ -81,16 +81,15 @@
 }
 
 /* ПЕРФ: бесконечные анимации жука (лапки ×6, глаза, зрачки, усики, тело, приседания)
-   не должны крутиться, когда триггер скрыт (вне вьюпорта контактов / до появления),
-   в тихом режиме (html.perf-lite) и при reduced-motion.
-   В обычном режиме, пока жук видим (.show), всё работает как раньше. */
+   не должны крутиться, когда триггер скрыт (вне вьюпорта контактов / до появления)
+   и при reduced-motion. В тихом режиме (html.perf-lite), пока триггер видим (.show),
+   анимации работают: это маленькая деталь в контактах, и владелец хочет её видеть
+   живой в любом режиме. */
 .bug-trigger:not(.show) .bug-leg,
 .bug-trigger:not(.show) .bug-body,
 .bug-trigger:not(.show) .bug-eye,
 .bug-trigger:not(.show) .bug-eye .pupil,
-.bug-trigger:not(.show) .bug-antennae span,
-html.perf-lite .bug-trigger,
-html.perf-lite .bug-trigger * {
+.bug-trigger:not(.show) .bug-antennae span {
     animation-play-state: paused !important;
 }
 
