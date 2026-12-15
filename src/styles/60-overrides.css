@@ -3,27 +3,7 @@
    Поздние глобальные/кросс-ширинные доводки, которые в исходном каскаде шли ПОСЛЕ мобильного слоя:
    футер и копирайт, морф аватар-оверлея, переходы барабана, «Время ответа» в контактах,
    антибандинг зерна, FX-7 tabular-nums, overflow-x: clip. Сохранены здесь, чтобы не менять
-   порядок каскада. Смежные @media-блоки одной ширины сведены (поведение то же).
-   ============================================================================ */
-
-/* ============ ПК: футер — прозрачная подпись внизу + точка снапа ============ */
-@media screen and (min-width:1081px){
-  .main-footer{
-    display:flex; flex-direction:column; align-items:center; gap:5px;
-    width:100%; max-width:1160px; margin:0 auto;
-    padding:44px 24px 30px;
-    border-top:1px solid rgba(255,255,255,.06);
-    background:none;
-    scroll-snap-align:end; scroll-snap-stop:normal;
-  }
-  .main-footer p{
-    margin:0; text-align:center;
-    font-family:ui-monospace, "SF Mono", Menlo, monospace;
-    font-size:10px; font-weight:400; line-height:1.7;
-    letter-spacing:.12em; text-transform:uppercase;
-    color:rgba(232,240,248,.26);
-  }
-}
+   порядок каскада. Смежные 
 
 /* ============ Копирайт: в контактах на всех ширинах, без линии ============ */
 .main-footer{ display:none; }
@@ -152,7 +132,6 @@ html.nav-syncing .nav-menu .nav-link .nav-label{
 #contact .availability-card{ column-gap:12px; }
 @media screen and (max-width:1080px){
   #contact .availability-card{ column-gap:11px; }
-  #contact .availability-card .avail-time i{ margin:0; }
 }
 
 #contact .availability-card .avail-time::before{ content:none; }

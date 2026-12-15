@@ -21,7 +21,6 @@
        mix-blend-mode:screen тоже снят: он заставляет браузер перерисовывать всю сцену
        в один слой каждый кадр; без него композит дешевле, картинка отличается на 0.5/255. */
     will-change: translate, transform;
-    opacity: .55;
 }
 .aurora-a {
     width: 58vmax; height: 58vmax;
@@ -78,7 +77,6 @@
 .bg-grain {
     position: absolute;
     inset: 0;
-    opacity: .05;
     pointer-events: none;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
 }
@@ -94,19 +92,6 @@
 
 /* ===== LANGUAGE SWITCHER ===== */
 .language-switcher {
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     transition: opacity .35s, transform .35s, visibility .35s, border-color .3s;
 }
 .language-switcher:hover { border-color: var(--line-bright); }
@@ -118,48 +103,19 @@
 }
 
 .lang-option {
-    
-    
     gap: 8px;
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
 }
-
-
 
 /* ===== MAIN LAYOUT ===== */
-.main-content {
-    max-width: 1240px;
-    margin-left: max(300px, calc((100% - 1240px) / 2));
-    margin-right: auto;
-    padding: 60px 48px 128px 24px;
-}
-
 
 /* ===== SECTION HEADERS ===== */
-.section-header { margin-bottom: 38px; }
 
 .section-title {
     margin-top: 0;
     font-family: var(--font-d);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 600;
-    letter-spacing: -.01em;
     color: var(--ink);
 }
 .section-subtitle {
-    margin-top: 12px;
-    font-size: 1rem;
-    color: var(--ink-2);
     max-width: 560px;
 }
 

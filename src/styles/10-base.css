@@ -32,13 +32,12 @@ body.landing-theme {
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
     min-height: 100vh;
 }
 
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; }
+h1, h2, h3, h4 { line-height: 1.2; }
 
 ::selection { background: rgba(56, 189, 248, .35); color: var(--ink); }
 
